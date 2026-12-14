@@ -20,7 +20,8 @@ export class TitleScene implements Scene {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
     const cx = SCREEN_W / 2;
-    drawText(ctx, 'B A T T L E T A N K S', cx, 70, '#e8c020', 'center');
+    drawText(ctx, 'B A T T L E T A N K S', cx, 56, '#e8c020', 'center');
+    drawText(ctx, 'GUERRA DE TANQUES', cx, 74, '#c8c8c8', 'center');
     drawText(ctx, 'ENTER  JUGAR', cx, 120, '#ffffff', 'center');
     drawText(ctx, 'E  EDITOR DE NIVELES', cx, 136, '#ffffff', 'center');
   }
