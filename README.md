@@ -187,7 +187,7 @@ src/
   editor/
     editor.ts        editor de niveles (pendiente)
 tests/               Vitest
-docs/PLAN.md         plan detallado de diseño e implementación
+docs/                plan general, planes por fase (phases/) y decisiones (decisions/)
 ```
 
 Los módulos marcados como pendientes ya existen con su firma definitiva y un comentario que describe su contrato; `world.step()` ya los llama en orden, de modo que cada fase consiste en rellenar su módulo.
@@ -229,7 +229,7 @@ Cubren el generador aleatorio, el movimiento del tanque (giro y alineación, cho
 
 ## Hoja de ruta
 
-El detalle de cada fase está en [docs/PLAN.md](docs/PLAN.md).
+El plan detallado de cada fase, las decisiones de diseño (ADR) y el tablero de seguimiento están en [docs/](docs/README.md).
 
 | # | Fase | Estado |
 | --- | --- | --- |

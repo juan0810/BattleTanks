@@ -1,5 +1,7 @@
 # Plan: BattleTanks — juego de tanques en rejilla (TypeScript + Canvas 2D)
 
+> Visión general. El detalle de cada fase está en [phases/](phases/), las decisiones en [decisions/](decisions/) y el seguimiento en el [tablero](README.md#tablero-de-seguimiento).
+
 ## Contexto
 
 Se quiere un juego de tanques con vista cenital del mismo género que el clásico de Namco: defender una base en un mapa de rejilla destructible contra oleadas de tanques enemigos.
@@ -69,19 +71,19 @@ tests/                    Vitest sobre sim/ y levels/
 
 ## Fases de implementación
 
-Estado: fases 1, 2 y 3 completadas. Siguiente: fase 4 (disparos y destrucción).
+Estado: fases 1, 2 y 3 completadas. Siguiente: fase 4 (disparos y destrucción). Cada fase enlaza a su plan detallado.
 
-1. **Andamiaje** ✅: Vite + TypeScript estricto + Vitest; canvas escalado; bucle de paso fijo; gestor de escenas; RNG; esqueleto de todos los módulos. (Pendiente: ESLint/Prettier.)
-2. **Mapa y render**: formato de nivel, atlas de sprites procedural (ladrillo y roca primero), dibujo del terreno de un nivel de prueba.
-3. **Tanque del jugador**: entrada de teclado → `InputCmd`, movimiento con alineación a rejilla, colisión con terreno y límites.
-4. **Disparos y destrucción**: balas, daño por cuartos al ladrillo, roca indestructible, colisión bala-bala, base destruible, explosiones.
-5. **Enemigos**: spawner, 4 tipos, IA, colisiones tanque-tanque, daño al jugador, vidas y reaparición.
-6. **Reglas y flujo**: victoria/derrota, HUD, escenas de título, intro de nivel, recuento, game over, pausa, récord.
-7. **Power-ups**: los 6 efectos + niveles de arma (incluido romper roca) + agua/arbustos/hielo completos.
-8. **Audio**: efectos sintetizados y música propia, enlazados a los eventos de la simulación; control de volumen.
-9. **Editor de niveles**: pintar, probar, guardar en `localStorage`, importar/exportar JSON; selección de niveles propios desde el título.
-10. **Contenido y pulido**: 10 niveles, ajuste de dificultad, partículas, README con controles.
-11. **(Futuro, fuera de este alcance) Online 2 jugadores**: segundo tanque ya soportado por `GameState.players[]`; añadir servidor WebSocket (Node) con lockstep determinista o servidor autoritativo que ejecute `sim/`. Preparado desde ahora mediante: entradas por tick, RNG con semilla, estado serializable y un test de determinismo.
+1. **[Andamiaje](phases/01-andamiaje.md)** ✅: Vite + TypeScript estricto + Vitest; canvas escalado; bucle de paso fijo; gestor de escenas; RNG; esqueleto de todos los módulos. (Pendiente: ESLint/Prettier.)
+2. **[Mapa y render](phases/02-mapa-render.md)** ✅: formato de nivel, atlas de sprites procedural (ladrillo y roca primero), dibujo del terreno de un nivel de prueba.
+3. **[Tanque del jugador](phases/03-tanque-jugador.md)** ✅: entrada de teclado → `InputCmd`, movimiento con alineación a rejilla, colisión con terreno y límites.
+4. **[Disparos y destrucción](phases/04-disparos.md)**: balas, daño por cuartos al ladrillo, roca indestructible, colisión bala-bala, base destruible, explosiones.
+5. **[Enemigos](phases/05-enemigos.md)**: spawner, 4 tipos, IA, colisiones tanque-tanque, daño al jugador, vidas y reaparición.
+6. **[Reglas y flujo](phases/06-reglas-flujo.md)**: victoria/derrota, HUD, escenas de título, intro de nivel, recuento, game over, pausa, récord.
+7. **[Power-ups](phases/07-powerups.md)**: los 6 efectos + niveles de arma (incluido romper roca) + agua/arbustos/hielo completos.
+8. **[Audio](phases/08-audio.md)**: efectos sintetizados y música propia, enlazados a los eventos de la simulación; control de volumen.
+9. **[Editor de niveles](phases/09-editor.md)**: pintar, probar, guardar en `localStorage`, importar/exportar JSON; selección de niveles propios desde el título.
+10. **[Contenido y pulido](phases/10-contenido-pulido.md)**: 10 niveles, ajuste de dificultad, partículas, README con controles.
+11. **[(Futuro, fuera de este alcance) Online 2 jugadores](phases/11-online.md)**: segundo tanque ya soportado por `GameState.players[]`; añadir servidor WebSocket (Node) con lockstep determinista o servidor autoritativo que ejecute `sim/`. Preparado desde ahora mediante: entradas por tick, RNG con semilla, estado serializable y un test de determinismo.
 
 ## Verificación
 
