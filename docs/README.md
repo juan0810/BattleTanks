@@ -7,6 +7,7 @@ Aquí está todo lo necesario para entender por qué el juego es como es y cómo
 | [PLAN.md](PLAN.md) | Visión general: diseño del juego, arquitectura y lista de fases |
 | [phases/](phases/) | Un plan detallado por fase (stream): diseño, tareas, criterios de aceptación y tests |
 | [decisions/](decisions/) | Registro de decisiones (ADR): qué se decidió, por qué y qué alternativas se descartaron |
+| [backlog/](backlog/README.md) | Mejoras para después de la 1.0 y qué falta para trocear el trabajo en tareas atómicas (opencode) |
 
 ## Tablero de seguimiento
 
