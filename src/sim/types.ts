@@ -1,0 +1,147 @@
+/**
+ * Tipos y constantes de la simulación.
+ * Todo lo que hay en `sim/` es determinista: sin DOM, sin Date, sin Math.random.
+ * El estado es JSON plano para poder serializarlo (guardado, red, hash).
+ */
+
+export const TICK_RATE = 60;
+
+/** Tamaño en píxeles de un sub-bloque (un cuarto de celda). */
+export const SUB = 8;
+/** Tamaño en píxeles de una celda (y de un tanque). */
+export const CELL = 16;
+export const GRID_CELLS = 13;
+export const GRID_SUBS = GRID_CELLS * 2;
+export const FIELD_PX = GRID_CELLS * CELL;
+
+export const Dir = { Up: 0, Right: 1, Down: 2, Left: 3 } as const;
+export type Dir = (typeof Dir)[keyof typeof Dir];
+
+export const DIR_DX = [0, 1, 0, -1] as const;
+export const DIR_DY = [-1, 0, 1, 0] as const;
+
+export const Terrain = {
+  Empty: 0,
+  Brick: 1,
+  Rock: 2,
+  Water: 3,
+  Bush: 4,
+  Ice: 5,
+} as const;
+export type Terrain = (typeof Terrain)[keyof typeof Terrain];
+
+export type EnemyKind = 'basic' | 'fast' | 'rapid' | 'armored';
+export type PowerUpKind = 'shield' | 'weapon' | 'freeze' | 'fortify' | 'bomb' | 'life';
+export type Side = 'player' | 'enemy';
+
+/** Entrada de un jugador para un tick. Es lo único que viajará por red. */
+export interface InputCmd {
+  dir: Dir | null;
+  fire: boolean;
+}
+
+export const NO_INPUT: InputCmd = { dir: null, fire: false };
+
+export interface TileMap {
+  /** GRID_SUBS × GRID_SUBS valores de Terrain, por filas. */
+  tiles: number[];
+}
+
+export interface Tank {
+  id: number;
+  side: Side;
+  /** Índice en `GameState.players`, o -1 si es enemigo. */
+  playerIndex: number;
+  kind: EnemyKind | null;
+  /** Esquina superior izquierda, en píxeles del campo. */
+  x: number;
+  y: number;
+  dir: Dir;
+  hp: number;
+  weaponLevel: number;
+  cooldown: number;
+  shieldTicks: number;
+  /** Ticks que seguirá resbalando sobre hielo al soltar la dirección. */
+  slideTicks: number;
+  /** Ticks que lleva moviéndose; anima las orugas. */
+  moveTicks: number;
+  carriesPowerUp: boolean;
+}
+
+export interface Bullet {
+  id: number;
+  ownerId: number;
+  side: Side;
+  x: number;
+  y: number;
+  dir: Dir;
+  speed: number;
+  breaksRock: boolean;
+}
+
+export interface PowerUp {
+  id: number;
+  kind: PowerUpKind;
+  x: number;
+  y: number;
+  ttl: number;
+}
+
+export interface PlayerState {
+  lives: number;
+  score: number;
+  weaponLevel: number;
+  tankId: number | null;
+  respawnTicks: number;
+}
+
+export type GameStatus = 'playing' | 'won' | 'lost';
+
+export interface GameState {
+  tick: number;
+  rng: { s: number };
+  levelName: string;
+  status: GameStatus;
+  map: TileMap;
+  baseAlive: boolean;
+  players: PlayerState[];
+  tanks: Tank[];
+  bullets: Bullet[];
+  powerUps: PowerUp[];
+  spawnQueue: EnemyKind[];
+  spawnTicks: number;
+  freezeTicks: number;
+  fortifyTicks: number;
+  nextId: number;
+}
+
+/** Eventos que la simulación emite en cada tick; los consumen render y audio. */
+export type SimEvent =
+  | { type: 'shot'; side: Side }
+  | { type: 'brickHit'; x: number; y: number }
+  | { type: 'rockHit'; x: number; y: number }
+  | { type: 'explosion'; x: number; y: number; big: boolean }
+  | { type: 'enemyKilled'; kind: EnemyKind; byPlayer: number }
+  | { type: 'playerKilled'; playerIndex: number }
+  | { type: 'powerUpSpawned'; kind: PowerUpKind }
+  | { type: 'powerUpTaken'; kind: PowerUpKind; byPlayer: number }
+  | { type: 'baseDestroyed' }
+  | { type: 'stageClear' }
+  | { type: 'gameOver' };
+
+/** Posiciones fijas del campo, en celdas. */
+export const BASE_CELL = { x: 6, y: 12 } as const;
+export const PLAYER_SPAWN_CELLS = [
+  { x: 4, y: 12 },
+  { x: 8, y: 12 },
+] as const;
+export const ENEMY_SPAWN_CELLS = [
+  { x: 0, y: 0 },
+  { x: 6, y: 0 },
+  { x: 12, y: 0 },
+] as const;
+
+export const MAX_ENEMIES_ON_FIELD = 4;
+export const ENEMIES_PER_LEVEL = 20;
+export const START_LIVES = 3;
+export const MAX_WEAPON_LEVEL = 3;

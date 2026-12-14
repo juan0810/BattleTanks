@@ -4,9 +4,9 @@ Juego de tanques con vista cenital para el navegador: defiende tu base en un cam
 
 Es un juego original dentro del género clásico de «tanques en rejilla con muros destructibles». Las mecánicas son las del género; los sprites, los niveles, la música y las pantallas son propios.
 
-> **Estado: en desarrollo (fase 1 de 10 completada).**
-> Hoy funciona: pantalla de título, carga del nivel 1 y dibujo del campo (ladrillo, roca, agua, arbustos, hielo, base y HUD).
-> Todavía **no** hay jugabilidad: el tanque no se mueve ni dispara y no aparecen enemigos. Consulta la [hoja de ruta](#hoja-de-ruta).
+> **Estado: en desarrollo (fases 1–3 de 10 completadas).**
+> Hoy funciona: pantalla de título, nivel 1 con todo el terreno, y el tanque del jugador se mueve (alineación a la rejilla, colisiones, hielo, escudo al aparecer).
+> Todavía **no** dispara y no aparecen enemigos. Consulta la [hoja de ruta](#hoja-de-ruta).
 
 ## Índice
 
@@ -159,7 +159,7 @@ src/
     types.ts         constantes, GameState, Tank, Bullet, InputCmd, SimEvent
     world.ts         createState, step, hashState
     map.ts           rejilla 26×26, colisiones, daño al terreno, anillo de la base
-    tank.ts          aparición del jugador; movimiento y disparo (pendiente)
+    tank.ts          aparición, movimiento y colisiones; disparo (pendiente)
     bullet.ts        balas y colisiones (pendiente)
     spawner.ts       aparición de enemigos (pendiente)
     ai.ts            IA enemiga (pendiente)
@@ -167,7 +167,7 @@ src/
     rules.ts         puntuación, vidas, victoria/derrota (pendiente)
   render/
     layout.ts        resolución lógica (256×224) y posición del campo y el HUD
-    sprites.ts       sprites generados por código (terreno y base; faltan tanques)
+    sprites.ts       sprites generados por código (terreno, base, tanques)
     renderer.ts      dibuja el estado por capas
     hud.ts           enemigos restantes, vidas, puntuación
     font.ts          texto (provisional; falta la fuente bitmap)
@@ -225,7 +225,7 @@ Para escribir niveles a mano hay un atajo, `levelFromCells()`, que acepta 13 fil
 npm test
 ```
 
-Cubren el generador aleatorio, el bucle de paso fijo, el formato de nivel, las reglas del terreno (ladrillo por sub-bloques, roca, agua, anillo de la base), que cada nivel incluido sea jugable y el **determinismo** de la simulación (misma semilla y mismas entradas ⇒ mismo hash de estado).
+Cubren el generador aleatorio, el movimiento del tanque (giro y alineación, choques con terreno, bordes, base y otros tanques, hielo), el bucle de paso fijo, el formato de nivel, las reglas del terreno (ladrillo por sub-bloques, roca, agua, anillo de la base), que cada nivel incluido sea jugable y el **determinismo** de la simulación (misma semilla y mismas entradas ⇒ mismo hash de estado).
 
 ## Hoja de ruta
 
@@ -234,8 +234,8 @@ El detalle de cada fase está en [docs/PLAN.md](docs/PLAN.md).
 | # | Fase | Estado |
 | --- | --- | --- |
 | 1 | Andamiaje: Vite, TypeScript, Vitest, bucle, escenas, RNG, esqueleto de módulos | ✅ Hecho |
-| 2 | Mapa y render: formato de nivel, sprites de terreno, dibujo del campo | 🟡 Adelantado |
-| 3 | Tanque del jugador: movimiento, alineación a rejilla, colisiones | Pendiente |
+| 2 | Mapa y render: formato de nivel, sprites de terreno, dibujo del campo | ✅ Hecho |
+| 3 | Tanque del jugador: movimiento, alineación a rejilla, colisiones | ✅ Hecho |
 | 4 | Disparos y destrucción del terreno, base destruible, explosiones | Pendiente |
 | 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | Pendiente |
 | 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | Pendiente |
