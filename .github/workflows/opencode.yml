@@ -29,15 +29,15 @@ jobs:
         if: github.event_name != 'issues'
         uses: anomalyco/opencode/github@latest
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         with:
-          model: openai/gpt-4o
+          model: opencode/big-pickle
 
       - name: Run OpenCode (issue)
         if: github.event_name == 'issues'
         uses: anomalyco/opencode/github@latest
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         with:
-          model: openai/gpt-4o
+          model: opencode/big-pickle
           prompt: ${{ github.event.issue.body }}
