@@ -1,6 +1,6 @@
 # T01-01 — ESLint + Prettier, con protección de `sim/`
 
-> **Estado**: ⬜ Pendiente · **Fase**: [01 — Andamiaje](../phases/01-andamiaje.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [01 — Andamiaje](../phases/01-andamiaje.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -39,9 +39,11 @@ Scripts en `package.json`:
 
 Dependencias de desarrollo nuevas (solo estas): `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-config-prettier`, `globals`, `prettier`.
 
+Dependencia modificada: `typescript` baja de `^7.0.2` a `~6.0`, porque `typescript-eslint` solo admite `typescript >=4.8.4 <6.1.0` y con TS 7 no arranca.
+
 ## Pasos
 
-1. `npm install -D eslint @eslint/js typescript-eslint eslint-config-prettier globals prettier`.
+1. `npm install -D typescript@~6.0 eslint @eslint/js typescript-eslint eslint-config-prettier globals prettier`.
 2. `.prettierrc.json`, que reproduce el estilo actual del código:
    ```json
    { "singleQuote": true, "semi": true, "trailingComma": "all", "printWidth": 120, "tabWidth": 2 }
@@ -65,10 +67,10 @@ Dependencias de desarrollo nuevas (solo estas): `eslint`, `@eslint/js`, `typescr
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` y `npm run format:check` terminan sin errores.
-- [ ] `Math.random`, `Date` o un `import` de `../render/...` dentro de `src/sim/` hacen fallar `npm run lint`.
-- [ ] Los mismos usos fuera de `src/sim/` (por ejemplo, `Date.now()` en `scenes/gameScene.ts`) no dan error.
-- [ ] `npm test` y `npm run build` siguen pasando.
+- [x] `npm run lint` y `npm run format:check` terminan sin errores.
+- [x] `Math.random`, `Date` o un `import` de `../render/...` dentro de `src/sim/` hacen fallar `npm run lint`.
+- [x] Los mismos usos fuera de `src/sim/` (por ejemplo, `Date.now()` en `scenes/gameScene.ts`) no dan error.
+- [x] `npm test` y `npm run build` siguen pasando.
 
 ## Tests obligatorios
 
@@ -87,3 +89,5 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-14 — Se baja TypeScript a `~6.0` por la incompatibilidad de `typescript-eslint` con TS 7 (decisión humana).
+- 2026-12-14 — Hecha: ESLint + Prettier, con protección de `src/sim/`.

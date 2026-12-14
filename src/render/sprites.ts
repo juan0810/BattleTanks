@@ -118,9 +118,23 @@ function bush(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = '#1e7a1e';
   ctx.fillRect(0, 0, SUB, SUB);
   ctx.fillStyle = '#0d4a0d';
-  for (const [x, y] of [[1, 1], [5, 0], [3, 3], [0, 5], [6, 4], [4, 6]] as const) ctx.fillRect(x, y, 1, 2);
+  for (const [x, y] of [
+    [1, 1],
+    [5, 0],
+    [3, 3],
+    [0, 5],
+    [6, 4],
+    [4, 6],
+  ] as const)
+    ctx.fillRect(x, y, 1, 2);
   ctx.fillStyle = '#58c038';
-  for (const [x, y] of [[2, 0], [6, 2], [1, 4], [5, 6]] as const) ctx.fillRect(x, y, 1, 1);
+  for (const [x, y] of [
+    [2, 0],
+    [6, 2],
+    [1, 4],
+    [5, 6],
+  ] as const)
+    ctx.fillRect(x, y, 1, 1);
 }
 
 function ice(ctx: CanvasRenderingContext2D): void {
@@ -148,7 +162,14 @@ function baseDestroyed(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = '#2a2a2a';
   ctx.fillRect(1, 6, CELL - 2, CELL - 7);
   ctx.fillStyle = '#5a5a5a';
-  for (const [x, y] of [[3, 8], [8, 7], [11, 10], [5, 12], [9, 13]] as const) ctx.fillRect(x, y, 2, 2);
+  for (const [x, y] of [
+    [3, 8],
+    [8, 7],
+    [11, 10],
+    [5, 12],
+    [9, 13],
+  ] as const)
+    ctx.fillRect(x, y, 2, 2);
 }
 
 /**
