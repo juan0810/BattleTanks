@@ -31,7 +31,11 @@ describe('rng', () => {
 describe('FixedLoop', () => {
   it('ejecuta un paso por cada stepMs acumulado y conserva el resto', () => {
     let updates = 0;
-    const loop = new FixedLoop(() => updates++, () => {}, 10);
+    const loop = new FixedLoop(
+      () => updates++,
+      () => {},
+      10,
+    );
     expect(loop.advance(35)).toBe(3);
     expect(updates).toBe(3);
     expect(loop.alpha).toBeCloseTo(0.5);
@@ -40,7 +44,11 @@ describe('FixedLoop', () => {
 
   it('limita los saltos de tiempo grandes', () => {
     let updates = 0;
-    const loop = new FixedLoop(() => updates++, () => {}, 10);
+    const loop = new FixedLoop(
+      () => updates++,
+      () => {},
+      10,
+    );
     loop.advance(10_000);
     expect(updates).toBe(25);
   });
