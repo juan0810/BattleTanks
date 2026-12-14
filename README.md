@@ -4,6 +4,8 @@ Juego de tanques con vista cenital para el navegador: defiende tu base en un cam
 
 Es un juego original dentro del género clásico de «tanques en rejilla con muros destructibles». Las mecánicas son las del género; los sprites, los niveles, la música y las pantallas son propios.
 
+Online Test: https://juan0810.github.io/BattleTanks/
+
 > **Estado: en desarrollo (fases 1–3 de 10 completadas).**
 > Hoy funciona: pantalla de título, nivel 1 con todo el terreno, y el tanque del jugador se mueve (alineación a la rejilla, colisiones, hielo, escudo al aparecer).
 > Todavía **no** dispara y no aparecen enemigos. Consulta la [hoja de ruta](#hoja-de-ruta).
