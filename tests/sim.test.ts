@@ -38,7 +38,9 @@ describe('formato de nivel', () => {
     const rows = Array.from({ length: GRID_SUBS }, () => '.'.repeat(GRID_SUBS));
     expect(() => validateLevel({ name: 'x', rows, wave: [] })).toThrow();
     expect(() => validateLevel({ name: 'x', rows, wave: ['dragon'] })).toThrow();
-    expect(() => validateLevel({ name: 'x', rows: [...rows.slice(1), 'X'.repeat(GRID_SUBS)], wave: ['basic'] })).toThrow();
+    expect(() =>
+      validateLevel({ name: 'x', rows: [...rows.slice(1), 'X'.repeat(GRID_SUBS)], wave: ['basic'] }),
+    ).toThrow();
   });
 });
 
