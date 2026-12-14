@@ -1,8 +1,24 @@
 # Backlog de mejoras y preparación para tareas atómicas
 
-> **Estado**: propuesta, pendiente de revisar (p. ej. con una sesión de preguntas para cerrar decisiones) · **Creado**: 2026-12-14
+> **Estado**: Parte A aceptada y en marcha · Parte B, backlog para después de la 1.0 · **Creado**: 2026-12-14
 >
 > Dos partes: qué falta en el proyecto para trocear cualquier fase o mejora en **tareas atómicas** que se resuelvan en una sesión individual de opencode (Parte A), y el **listado de mejoras** para después de la versión 1.0 (Parte B).
+
+## Decisiones tomadas (2026-12-14)
+
+Tras la sesión de preguntas, la Parte A queda así. Estas decisiones prevalecen sobre el texto original de más abajo.
+
+| Tema | Decisión |
+| --- | --- |
+| Dónde vive la ficha | En `docs/tasks/`. El issue es **corto**: solo `@opencode` y la ruta de la ficha. La ficha tiene que estar en `main` antes de abrir el issue. |
+| Tamaño máximo | **Solo S** (< 150 líneas de producción, sin contar tests). Se revisará tras el piloto. |
+| Primeras tareas | **Lint y CI primero**: [T01-01](../tasks/T01-01-lint-prettier.md), [T01-02](../tasks/T01-02-ci.md) y [T01-03](../tasks/T01-03-test-helpers.md). Después, la fase 04. |
+| Merge | Siempre **revisión humana** y merge manual. |
+| Ficha incompleta | opencode **para y comenta** en el issue; no inventa ni abre PR. |
+| Qué documentos edita opencode | Solo su ficha (estado, criterios y registro). La fase, los tableros y el README los actualizamos nosotros al fusionar o al cerrar la fase. Así se evitan conflictos entre PR paralelos. |
+| A2, A6 | Las hace opencode mediante fichas: A2 = T01-01 + T01-02; A6 = T01-03. |
+
+Hechos: A1 ([`AGENTS.md`](../../AGENTS.md)), A3 ([plantilla](../tasks/_plantilla.md) y [convenciones](../tasks/README.md)), A4 para la fase 04 y A7 (plantillas de issue y PR en `.github/`). Pendientes: A2 y A6 (fichas T01) y A5 (tras la 1.0).
 
 ## Contexto
 
@@ -226,3 +242,4 @@ Orden recomendado:
 ## Registro de cambios
 
 - 2026-12-14 — Documento creado a partir del análisis de la sesión de planificación.
+- 2026-12-14 — Sesión de preguntas: se cierran las decisiones de la Parte A (ver «Decisiones tomadas»). Se crean `AGENTS.md`, `docs/tasks/` con las fichas T01-01…03 y T04-01…06, y las plantillas de issue y PR.

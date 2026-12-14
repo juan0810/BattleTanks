@@ -40,7 +40,7 @@ Una tabla `WEAPON_STATS` en `sim/bullet.ts` guarda estos valores; los enemigos u
   - Con escudo (`shieldTicks > 0`), la bala se destruye sin daño.
   - Si no, `hp--`; con `hp === 0` el tanque se elimina con `explosion { big: true }`, y si no, `explosion { big: false }`.
   - Las balas de un jugador no dañan a otro jugador (en el cooperativo futuro, pregunta abierta).
-- **Bala contra bala**: si se solapan dos balas de bandos contrarios, desaparecen las dos (sin explosión).
+- **Bala contra bala**: si se solapan dos balas de bandos contrarios, desaparecen las dos (sin explosión). Se compara el rectángulo barrido en el tick (de la posición inicial a la final), para que dos balas rápidas no se crucen sin tocarse.
 - Orden dentro del tick: primero se mueven todas las balas px a px y se resuelven las colisiones con terreno y tanques; después se resuelve bala contra bala. Así, el resultado no depende del orden del array.
 
 ### Efectos visuales ([ADR-0009](../decisions/0009-efectos-fuera-de-sim.md))
@@ -50,25 +50,28 @@ Una tabla `WEAPON_STATS` en `sim/bullet.ts` guarda estos valores; los enemigos u
   - Explosión grande: 5 fotogramas × 4 ticks, 32×32.
   - Chispa (impacto contra terreno): 2 fotogramas.
 - Para posicionarlos, `explosion`, `brickHit` y `rockHit` llevan ya `x, y` (en píxeles del campo).
-- `GameScene` reenvía los eventos a `audio` y a `effects`. Se añade `effects` a `App` o se crea en `GameScene` (propuesta: en `GameScene`, porque los efectos pertenecen a una partida).
+- `GameScene` crea su propio `EffectsLayer` (los efectos pertenecen a una partida) y le reenvía los eventos además de a `audio`.
+- Las animaciones avanzan con `update()` una vez por **tick** (no por fotograma de pantalla), para que duren lo mismo a cualquier tasa de refresco; `draw()` solo pinta.
 
 ### Sprites
 
-- Bala: 3×4 px por dirección.
+- Bala: 4×4 px por dirección (la caja de colisión completa, con la punta redondeada).
 - Explosiones: círculos concéntricos de blanco → amarillo → naranja → rojo, generados por código.
 
-## Tareas
+## Tareas atómicas
 
-- [ ] `WEAPON_STATS` y la función `tryFire(state, tank, events)` en `tank.ts`
-- [ ] `updateBullets`: movimiento px a px y colisión con terreno (2 sub-bloques)
-- [ ] Colisión con bordes y base (+ `status = 'lost'` provisional)
-- [ ] Colisión con tanques (escudo, `hp`, eliminación)
-- [ ] Bala contra bala
-- [ ] `EffectsLayer` con explosiones y chispas
-- [ ] Sprites de bala y explosión; dibujar las balas en el renderer (capa bajo los arbustos)
-- [ ] Reenvío de eventos en `GameScene`
-- [ ] Tests (ver abajo)
-- [ ] Validar o ajustar [ADR-0009](../decisions/0009-efectos-fuera-de-sim.md) y pasarlo a *Aceptada*
+Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). La columna *Estado* se actualiza al fusionar el PR.
+
+| Ficha | Contenido | Tipo | Depende de | Estado |
+| --- | --- | --- | --- | --- |
+| [T04-01](../tasks/T04-01-disparo.md) | `WEAPON_STATS`, `tryFire`, `Bullet.ownerPlayer` | contrato | T01-02, T01-03 | ⬜ |
+| [T04-02](../tasks/T04-02-balas-terreno.md) | `updateBullets`: movimiento, terreno y bordes | secuencial | T04-01 | ⬜ |
+| [T04-03](../tasks/T04-03-base-tanques.md) | Impacto en la base y en los tanques | secuencial | T04-02 | ⬜ |
+| [T04-04](../tasks/T04-04-bala-contra-bala.md) | Bala contra bala (rectángulo barrido) | secuencial | T04-03 | ⬜ |
+| [T04-05](../tasks/T04-05-render-balas.md) | Sprites de bala y dibujo en el renderer | paralela | T04-01 | ⬜ |
+| [T04-06](../tasks/T04-06-efectos.md) | `EffectsLayer` + conexión en `GameScene` | paralela | T01-02, T01-03 | ⬜ |
+
+**Cierre de la fase** (lo hacemos nosotros, no opencode): jugar en `npm run dev` y comprobar los criterios de aceptación, pasar [ADR-0009](../decisions/0009-efectos-fuera-de-sim.md) a *Aceptada*, y poner la fase en ✅ aquí, en el tablero de `docs/README.md` y en la hoja de ruta del README principal (que también describe que ya se puede disparar).
 
 ## Criterios de aceptación
 
@@ -99,10 +102,20 @@ Una tabla `WEAPON_STATS` en `sim/bullet.ts` guarda estos valores; los enemigos u
 
 ## Preguntas abiertas
 
-- **Destrucción más fina**: ¿arrancar 4 px en vez de 8 por impacto (sub-bloques de 4 px)? Daría muros que se «muerden» poco a poco, a cambio de cambiar [ADR-0003](../decisions/0003-rejilla-sub-bloques.md) y el formato. Propuesta: jugar primero con 8 px.
-- **Fuego amigo** en el cooperativo: ¿atraviesa, o paraliza al compañero 2 s? Se decide en la fase 11.
-- **¿Rompe arbustos el arma de nivel 3?** Propuesta: no.
+- **Fuego amigo** en el cooperativo: ¿atraviesa, o paraliza al compañero 2 s? Se decide en la fase 11. En esta fase, las balas de un jugador atraviesan al otro sin efecto.
+
+### Resueltas (2026-12-14)
+
+- **Destrucción más fina**: se mantienen los 8 px por impacto ([ADR-0003](../decisions/0003-rejilla-sub-bloques.md) sin cambios). Si al jugar se queda corto, pasa al backlog.
+- **¿Rompe arbustos el arma de nivel 3?** No. Los arbustos son solo cobertura visual.
+- **¿Dónde vive `EffectsLayer`?** En `GameScene`.
+- **Detalles de contrato fijados al trocear**:
+  - `Bullet.ownerPlayer`, para puntuar aunque el tirador haya muerto;
+  - posición exacta de nacimiento de la bala (dentro del borde delantero del tanque);
+  - bala contra bala con **rectángulo barrido**, para que dos balas rápidas no se crucen sin chocar;
+  - la base destruida sigue parando balas.
 
 ## Registro de cambios
 
 - 2026-12-14 — Documento creado.
+- 2026-12-14 — Preguntas abiertas cerradas y fase troceada en las tareas atómicas T04-01…06. El sprite de bala pasa a 4×4. Los efectos avanzan por tick con `update()`. Se añade el rectángulo barrido en bala contra bala.
