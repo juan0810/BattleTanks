@@ -29,8 +29,12 @@ Tener un proyecto que arranca, compila, se testea y muestra una pantalla, con la
 - [x] `FixedLoop`, `SceneManager`, RNG
 - [x] Esqueleto de `sim/`, `render/`, `input/`, `audio/`, `levels/`, `scenes/` y `editor/`
 - [x] Tests de RNG y bucle
-- [ ] ESLint (`typescript-eslint`) + Prettier, con scripts `lint` y `format`
-- [ ] Regla de lint que prohíba `Math.random`, `Date` y `performance` dentro de `src/sim/` (`no-restricted-globals` / `no-restricted-properties` con override por carpeta)
+- [ ] ESLint (`typescript-eslint`) + Prettier, con scripts `lint` y `format` → [T01-01](../tasks/T01-01-lint-prettier.md)
+- [ ] Regla de lint que prohíba `Math.random`, `Date` y `performance` dentro de `src/sim/` (`no-restricted-globals` / `no-restricted-properties` con override por carpeta) → [T01-01](../tasks/T01-01-lint-prettier.md)
+- [ ] CI en los PR (typecheck, lint, formato, test, build) → [T01-02](../tasks/T01-02-ci.md)
+- [ ] Utilidades de test compartidas en `tests/helpers.ts` → [T01-03](../tasks/T01-03-test-helpers.md)
+
+Estas tres fichas son las primeras que ejecuta opencode: dejan listas las barreras automáticas antes de la fase 04 y sirven para probar el flujo de trabajo.
 
 ## Criterios de aceptación
 
@@ -48,9 +52,14 @@ Tener un proyecto que arranca, compila, se testea y muestra una pantalla, con la
 
 ## Preguntas abiertas
 
-- ¿Integración continua desde ya (GitHub Actions con `typecheck`, `test` y `build`)? Propuesta: sí, en la fase 10 como mínimo; antes si se colabora con más gente.
+Ninguna.
+
+### Resueltas (2026-12-14)
+
+- **¿CI desde ya?** Sí. Es imprescindible para trabajar con opencode: los PR tienen que llegar validados ([T01-02](../tasks/T01-02-ci.md)).
 
 ## Registro de cambios
 
 - 2026-12-11 — Fase implementada (commit `841abde`).
 - 2026-12-14 — Documento creado. Se añade la tarea de la regla de lint para proteger el determinismo de `sim/`.
+- 2026-12-14 — El trabajo pendiente se divide en las fichas T01-01…03. Se decide añadir la CI ya.

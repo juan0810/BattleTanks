@@ -1,0 +1,66 @@
+# Tareas atómicas
+
+Cada fase (`docs/phases/`) o mejora (`docs/backlog/`) se divide en **tareas atómicas**. Cada tarea se describe en una ficha que se resuelve en **una sola sesión de opencode** y produce **un PR**.
+
+Las reglas que sigue el agente están en [`AGENTS.md`](../../AGENTS.md). Este documento recoge lo que hacemos las personas.
+
+## Reglas
+
+- **Una tarea = una ficha = un PR = una sesión.**
+- **Tamaño S**: menos de 150 líneas de código de producción, sin contar los tests. Si sale más, se parte. Lo revisaremos tras el piloto (ver [backlog](../backlog/README.md#verificación-del-enfoque)).
+- **Sin preguntas abiertas**: una ficha no se lanza mientras quede algo por decidir. Las decisiones se toman en la fase, o en un ADR si condicionan otras fases.
+- **Contrato primero**: las fichas que cambian tipos de `sim/types.ts` o firmas compartidas son de tipo *contrato* y van solas. Las *paralelas* solo consumen contratos ya fusionados y no comparten archivos con otras paralelas abiertas.
+- **El estado vive en la ficha.** opencode solo edita su ficha. La fase y los tableros los actualizamos nosotros.
+
+## Nombres
+
+`docs/tasks/TNN-MM-titulo-corto.md`:
+- `NN`: número de fase (`04`) o de mejora (`M13`);
+- `MM`: orden dentro de la fase.
+
+Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
+
+## Ciclo de vida
+
+```
+1. Preparar   Cerrar las preguntas abiertas de la fase → escribir las fichas (copiar _plantilla.md)
+              → commit de las fichas en main.
+2. Lanzar     Crear un issue con la plantilla «Tarea para opencode». Solo cambia la ruta de la ficha.
+3. Ejecutar   opencode lee AGENTS.md y la ficha → abre un PR (o comenta en el issue si le falta algo).
+4. Validar    La CI pasa (typecheck, lint, format, test, build) → revisión humana.
+5. Fusionar   Merge del PR (la ficha queda en ✅ con el merge) → marcar la tarea en la tabla de la fase.
+6. Cerrar     Con todas las fichas de la fase hechas: estado de la fase, ADRs, tablero de docs/README.md
+              y hoja de ruta del README principal.
+```
+
+### Cosas a tener en cuenta con el workflow de opencode
+
+- La ficha **tiene que estar en `main`** antes de abrir el issue: opencode trabaja sobre la rama por defecto.
+- **No edites el cuerpo del issue**: editarlo vuelve a lanzar opencode (`issues: edited`). Para corregir algo, cambia la ficha en `main` y escribe un comentario con `@opencode`, por ejemplo `@opencode la ficha está actualizada, vuelve a intentarlo`.
+- Para pedir cambios en un PR, comenta en el propio PR con `@opencode` y di qué falta. Si el cambio implica una decisión de diseño, cámbiala primero en la ficha.
+- Si opencode responde con dudas en vez de abrir un PR, el problema está en la ficha y no en el modelo: complétala y vuelve a lanzarla.
+
+## Revisión de un PR (checklist humana)
+
+- [ ] Solo toca los archivos de la ficha.
+- [ ] Cumple el contrato (nombres y firmas exactos).
+- [ ] Incluye los tests obligatorios, y estos prueban lo que dicen.
+- [ ] La CI está en verde.
+- [ ] No hay decisiones de diseño inventadas. Si las hay: rechazar, decidir y actualizar la ficha.
+- [ ] La ficha está en `✅ Hecha`, con los criterios marcados y el registro actualizado.
+
+## Índice de fichas
+
+| Ficha | Fase | Tipo | Depende de |
+| --- | --- | --- | --- |
+| [T01-01 ESLint + Prettier](T01-01-lint-prettier.md) | 01 | contrato | — |
+| [T01-02 CI en los PR](T01-02-ci.md) | 01 | secuencial | T01-01 |
+| [T01-03 Utilidades de test](T01-03-test-helpers.md) | 01 | paralela | — |
+| [T04-01 Disparo y límite de balas](T04-01-disparo.md) | 04 | contrato | T01-02, T01-03 |
+| [T04-02 Movimiento de balas y terreno](T04-02-balas-terreno.md) | 04 | secuencial | T04-01 |
+| [T04-03 Impacto en base y tanques](T04-03-base-tanques.md) | 04 | secuencial | T04-02 |
+| [T04-04 Bala contra bala](T04-04-bala-contra-bala.md) | 04 | secuencial | T04-03 |
+| [T04-05 Dibujar las balas](T04-05-render-balas.md) | 04 | paralela | T04-01 |
+| [T04-06 Efectos: explosiones y chispas](T04-06-efectos.md) | 04 | paralela | T01-02, T01-03 |
+
+El estado de cada ficha está en su cabecera, y el de la fase, en la tabla «Tareas atómicas» de la fase.

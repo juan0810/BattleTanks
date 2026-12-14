@@ -7,7 +7,18 @@ Aquí está todo lo necesario para entender por qué el juego es como es y cómo
 | [PLAN.md](PLAN.md) | Visión general: diseño del juego, arquitectura y lista de fases |
 | [phases/](phases/) | Un plan detallado por fase (stream): diseño, tareas, criterios de aceptación y tests |
 | [decisions/](decisions/) | Registro de decisiones (ADR): qué se decidió, por qué y qué alternativas se descartaron |
-| [backlog/](backlog/README.md) | Mejoras para después de la 1.0 y qué falta para trocear el trabajo en tareas atómicas (opencode) |
+| [tasks/](tasks/README.md) | Fichas de tareas atómicas para opencode: convenciones, ciclo de vida e índice |
+| [backlog/](backlog/README.md) | Mejoras para después de la 1.0 y decisiones sobre el trabajo con tareas atómicas |
+| [../AGENTS.md](../AGENTS.md) | Instrucciones que opencode lee en cada sesión |
+
+## Cómo se implementa: tareas atómicas con opencode
+
+El código lo escribe opencode, una ficha cada vez. Nosotros escribimos la documentación, decidimos el diseño y revisamos. Ver [tasks/README.md](tasks/README.md).
+
+```
+fase → cerrar preguntas abiertas → fichas en docs/tasks/ (commit en main)
+     → issue «Tarea para opencode» → PR → CI → revisión → merge → tabla de la fase
+```
 
 ## Tablero de seguimiento
 
@@ -15,10 +26,10 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 
 | # | Stream | Estado | Depende de | Siguiente paso |
 | --- | --- | --- | --- | --- |
-| 01 | [Andamiaje](phases/01-andamiaje.md) | ✅ (falta lint) | — | Añadir ESLint + Prettier |
+| 01 | [Andamiaje](phases/01-andamiaje.md) | ✅ (falta lint y CI) | — | Fichas T01-01…03 listas para lanzar |
 | 02 | [Mapa y render](phases/02-mapa-render.md) | ✅ | 01 | — |
 | 03 | [Tanque del jugador](phases/03-tanque-jugador.md) | ✅ | 02 | — |
-| 04 | [Disparos y destrucción](phases/04-disparos.md) | ⬜ | 03 | Balas y daño al terreno |
+| 04 | [Disparos y destrucción](phases/04-disparos.md) | ⬜ | 03 | Fichas T04-01…06 listas (tras T01) |
 | 05 | [Enemigos e IA](phases/05-enemigos.md) | ⬜ | 04 | Spawner y velocidades en punto fijo |
 | 06 | [Reglas y flujo de partida](phases/06-reglas-flujo.md) | ⬜ | 05 | Victoria/derrota y escenas |
 | 07 | [Power-ups y terreno completo](phases/07-powerups.md) | ⬜ | 05 | Aparición y recogida |
