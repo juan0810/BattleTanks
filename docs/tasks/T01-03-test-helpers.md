@@ -1,6 +1,6 @@
 # T01-03 — Utilidades de test compartidas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [01 — Andamiaje](../phases/01-andamiaje.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [01 — Andamiaje](../phases/01-andamiaje.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -64,8 +64,8 @@ export function addTank(
 
 ## Criterios de aceptación
 
-- [ ] `tests/tank.test.ts` ya no define utilidades propias y todos sus tests pasan sin cambiar sus `expect`.
-- [ ] `helpers.ts` no tiene lógica de juego: solo monta escenarios.
+- [x] `tests/tank.test.ts` ya no define utilidades propias y todos sus tests pasan sin cambiar sus `expect`.
+- [x] `helpers.ts` no tiene lógica de juego: solo monta escenarios.
 
 ## Tests obligatorios
 
@@ -89,3 +89,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-14 — Implementadas utilidades compartidas de test y migrado `tank.test.ts`.
