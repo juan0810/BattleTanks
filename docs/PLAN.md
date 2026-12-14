@@ -1,6 +1,6 @@
 # Plan: BattleTanks — juego de tanques en rejilla (TypeScript + Canvas 2D)
 
-> Visión general. El detalle de cada fase está en [phases/](phases/), las decisiones en [decisions/](decisions/) y el seguimiento en el [tablero](README.md#tablero-de-seguimiento).
+> Visión general. El detalle de cada fase está en [phases/](phases/), las decisiones en [decisions/](decisions/), el seguimiento en el [tablero](README.md#tablero-de-seguimiento) y las mejoras posteriores a la 1.0 en [backlog/](backlog/README.md).
 
 ## Contexto
 
