@@ -107,22 +107,23 @@ function isOnIce(state: GameState, tank: Tank): boolean {
 
 /** Calcula la posición inicial de una bala (esquina superior izquierda de 4x4) desde un tanque de 16x16. */
 function bulletSpawnPos(tank: Tank): { x: number; y: number } {
+  const muzzleOffset = (CELL - BULLET_SIZE) / 2;
   switch (tank.dir) {
     case Dir.Up:
-      return { x: tank.x + 6, y: tank.y };
+      return { x: tank.x + muzzleOffset, y: tank.y };
     case Dir.Down:
-      return { x: tank.x + 6, y: tank.y + CELL - BULLET_SIZE };
+      return { x: tank.x + muzzleOffset, y: tank.y + CELL - BULLET_SIZE };
     case Dir.Left:
-      return { x: tank.x, y: tank.y + 6 };
+      return { x: tank.x, y: tank.y + muzzleOffset };
     case Dir.Right:
-      return { x: tank.x + CELL - BULLET_SIZE, y: tank.y + 6 };
+      return { x: tank.x + CELL - BULLET_SIZE, y: tank.y + muzzleOffset };
   }
 }
 
 /** Intenta disparar. Devuelve true si ha creado una bala. */
 export function tryFire(state: GameState, tank: Tank, events: SimEvent[]): boolean {
   if (state.status !== 'playing') return false;
-  if (tank.cooldown > 0) return false;
+  if (tank.cooldown !== 0) return false;
   const weapon = WEAPON_STATS[tank.weaponLevel];
   if (!weapon) return false;
   const ownBullets = state.bullets.filter((b) => b.ownerId === tank.id).length;
