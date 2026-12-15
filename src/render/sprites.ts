@@ -14,6 +14,10 @@ export interface Sprites {
   enemies: Record<EnemyKind, Record<EnemyPaletteKey, Canvas[][]>>;
   /** Sprite de BULLET_SIZE×BULLET_SIZE por dirección (índice = Dir). */
   bullets: Canvas[];
+  /** 4 fotogramas de 16×16, del más pequeño al más grande. */
+  spawnStar: Canvas[];
+  /** Icono de enemigo pendiente, 7×7. */
+  enemyIcon: Canvas;
 }
 
 interface TankPalette {
@@ -264,12 +268,32 @@ function baseDestroyed(ctx: CanvasRenderingContext2D): void {
     ctx.fillRect(x, y, 2, 2);
 }
 
+function spawnStarFrame(size: number): Canvas {
+  return make(CELL, CELL, (ctx) => {
+    ctx.fillStyle = '#ffffff';
+    const o = (CELL - size) / 2;
+    const mid = CELL / 2;
+    ctx.fillRect(mid - 1, o, 2, size);
+    ctx.fillRect(o, mid - 1, size, 2);
+  });
+}
+
+function enemyIconSprite(): Canvas {
+  return make(7, 7, (ctx) => {
+    ctx.fillStyle = '#202020';
+    ctx.fillRect(0, 1, 2, 6);
+    ctx.fillRect(5, 1, 2, 6);
+    ctx.fillRect(2, 2, 3, 4);
+    ctx.fillRect(3, 0, 1, 2);
+  });
+}
+
 const ENEMY_KINDS: EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
 const ENEMY_PALETTE_KEYS: EnemyPaletteKey[] = ['silver', 'red', 'armor4', 'armor3', 'armor2'];
 
 /**
  * Genera todos los sprites por código (sin archivos de imagen).
- * PENDIENTE: explosiones (fase 4), estrella de aparición e iconos HUD (fase 5/7), iconos de power-ups (fase 7).
+ * PENDIENTE: explosiones (fase 4), iconos de power-ups (fase 7).
  */
 export function createSprites(): Sprites {
   const enemies = {} as Record<EnemyKind, Record<EnemyPaletteKey, Canvas[][]>>;
@@ -293,5 +317,7 @@ export function createSprites(): Sprites {
     tanks: tankSet('player', PLAYER_PALETTE),
     enemies,
     bullets: bulletSet(),
+    spawnStar: [4, 8, 12, 16].map(spawnStarFrame),
+    enemyIcon: enemyIconSprite(),
   };
 }

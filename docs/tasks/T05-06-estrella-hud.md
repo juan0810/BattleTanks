@@ -1,6 +1,6 @@
 # T05-06 — Estrella de aparición y HUD de enemigos y vidas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: #34
 
 ## Objetivo
 
@@ -67,9 +67,9 @@ Se quita el texto `ENEM` con el número.
 
 ## Criterios de aceptación
 
-- [ ] Se ve la estrella antes de cada enemigo.
-- [ ] Al empezar, el HUD muestra 20 iconos y 2 vidas.
-- [ ] Las funciones puras se pueden importar en Node sin canvas.
+- [x] Se ve la estrella antes de cada enemigo.
+- [x] Al empezar, el HUD muestra 20 iconos y 2 vidas.
+- [x] Las funciones puras se pueden importar en Node sin canvas.
 
 ## Tests obligatorios
 
@@ -91,3 +91,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-15 — Implementado: `spawnStar`/`enemyIcon`, render de spawns, HUD con iconos y vidas de reserva, y tests puros (`npm run typecheck && npm run lint && npm run format:check && npm test && npm run build`).
