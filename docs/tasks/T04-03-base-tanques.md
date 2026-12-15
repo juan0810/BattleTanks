@@ -1,6 +1,6 @@
 # T04-03 — Impacto de bala en la base y en los tanques
 
-> **Estado**: ⬜ Pendiente · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -51,9 +51,9 @@ Solapamiento de rectángulos: `a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y +
 
 ## Criterios de aceptación
 
-- [ ] Disparar a la propia base la destruye y deja `status === 'lost'`. Tras eso, `step` no hace nada.
-- [ ] Un tanque con escudo no recibe daño.
-- [ ] Un enemigo de 4 `hp` necesita 4 impactos.
+- [x] Disparar a la propia base la destruye y deja `status === 'lost'`. Tras eso, `step` no hace nada.
+- [x] Un tanque con escudo no recibe daño.
+- [x] Un enemigo de 4 `hp` necesita 4 impactos.
 
 ## Tests obligatorios
 
@@ -77,3 +77,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-15 — Implementado impacto de bala en base y tanques (T04-03).
