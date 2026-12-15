@@ -1,5 +1,6 @@
 import { cellToPx, getTile, rectBlockedForTank } from './map';
 import { WEAPON_STATS } from './bullet';
+import { ENEMY_STATS } from './enemies';
 import {
   BASE_CELL,
   BULLET_SIZE,
@@ -19,8 +20,8 @@ import {
 
 /** Ticks de escudo al aparecer. */
 export const SPAWN_SHIELD_TICKS = 180;
-/** Píxeles por tick del jugador. */
-export const PLAYER_SPEED = 1;
+/** Velocidad del jugador en 1/16 px por tick (sustituye a PLAYER_SPEED). */
+export const PLAYER_SPEED16 = 16;
 /** Ticks que el tanque sigue resbalando sobre hielo al soltar la dirección. */
 export const ICE_SLIDE_TICKS = 24;
 
@@ -44,6 +45,10 @@ export function spawnPlayerTank(state: GameState, playerIndex: number): Tank {
     slideTicks: 0,
     moveTicks: 0,
     carriesPowerUp: false,
+    moveAcc: 0,
+    aiTicks: 0,
+    age: 0,
+    blocked: false,
   };
   state.tanks.push(tank);
   player.tankId = tank.id;
@@ -51,8 +56,9 @@ export function spawnPlayerTank(state: GameState, playerIndex: number): Tank {
 }
 
 function speedOf(tank: Tank): number {
-  // PENDIENTE (fase 5): velocidad por tipo de enemigo.
-  return tank.side === 'player' ? PLAYER_SPEED : PLAYER_SPEED;
+  if (tank.side === 'player') return PLAYER_SPEED16;
+  if (!tank.kind) throw new Error('Tanque enemigo sin tipo');
+  return ENEMY_STATS[tank.kind].speed16;
 }
 
 const isHorizontal = (dir: Dir): boolean => dir === Dir.Left || dir === Dir.Right;
@@ -68,6 +74,7 @@ export function turnTank(tank: Tank, dir: Dir): void {
     else tank.x = Math.round(tank.x / SUB) * SUB;
   }
   tank.dir = dir;
+  tank.moveAcc = 0;
 }
 
 const overlaps = (ax: number, ay: number, bx: number, by: number): boolean =>
@@ -85,17 +92,33 @@ function canOccupy(state: GameState, tank: Tank, x: number, y: number): boolean 
   return true;
 }
 
-/** Avanza píxel a píxel hasta `speed` o hasta chocar. Devuelve si se movió. */
-function moveTank(state: GameState, tank: Tank, speed: number): boolean {
+/** ¿Está libre de tanques el cuadrado de 16×16 con esquina en (x, y)? No mira el terreno. */
+export function isAreaFree(state: GameState, x: number, y: number): boolean {
+  for (const tank of state.tanks) {
+    if (overlaps(x, y, tank.x, tank.y)) return false;
+  }
+  return true;
+}
+
+/** Avanza según el acumulador de 1/16 px. Devuelve si se movió. */
+function moveTank(state: GameState, tank: Tank, speed16: number): boolean {
+  tank.moveAcc += speed16;
+  const steps = tank.moveAcc >> 4;
+  tank.moveAcc &= 15;
   let moved = false;
-  for (let i = 0; i < speed; i++) {
+  for (let i = 0; i < steps; i++) {
     const nx = tank.x + DIR_DX[tank.dir];
     const ny = tank.y + DIR_DY[tank.dir];
-    if (!canOccupy(state, tank, nx, ny)) break;
+    if (!canOccupy(state, tank, nx, ny)) {
+      tank.moveAcc = 0;
+      tank.blocked = true;
+      return moved;
+    }
     tank.x = nx;
     tank.y = ny;
     moved = true;
   }
+  tank.blocked = false;
   return moved;
 }
 
@@ -124,7 +147,14 @@ function bulletSpawnPos(tank: Tank): { x: number; y: number } {
 export function tryFire(state: GameState, tank: Tank, events: SimEvent[]): boolean {
   if (state.status !== 'playing') return false;
   if (tank.cooldown !== 0) return false;
-  const weapon = WEAPON_STATS[tank.weaponLevel];
+  const weapon =
+    tank.side === 'enemy'
+      ? {
+          speed: tank.kind ? ENEMY_STATS[tank.kind].bulletSpeed : 2,
+          maxBullets: 1,
+          breaksRock: false,
+        }
+      : WEAPON_STATS[tank.weaponLevel];
   if (!weapon) return false;
   const ownBullets = state.bullets.filter((b) => b.ownerId === tank.id).length;
   if (ownBullets >= weapon.maxBullets) return false;
@@ -154,6 +184,7 @@ export function tryFire(state: GameState, tank: Tank, events: SimEvent[]): boole
  *  - dispara con `cmd.fire` tras el movimiento.
  */
 export function updateTank(state: GameState, tank: Tank, cmd: InputCmd, events: SimEvent[]): void {
+  tank.age++;
   if (tank.shieldTicks > 0) tank.shieldTicks--;
   if (tank.cooldown > 0) tank.cooldown--;
 
@@ -168,8 +199,13 @@ export function updateTank(state: GameState, tank: Tank, cmd: InputCmd, events: 
     if (!wantsMove) tank.slideTicks = 0;
   }
 
-  if (wantsMove && moveTank(state, tank, speedOf(tank))) tank.moveTicks++;
-  else tank.slideTicks = 0;
+  if (wantsMove) {
+    if (moveTank(state, tank, speedOf(tank))) tank.moveTicks++;
+    else tank.slideTicks = 0;
+  } else {
+    tank.blocked = false;
+    tank.slideTicks = 0;
+  }
 
   if (cmd.fire) tryFire(state, tank, events);
 }

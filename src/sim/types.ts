@@ -66,6 +66,14 @@ export interface Tank {
   /** Ticks que lleva moviéndose; anima las orugas. */
   moveTicks: number;
   carriesPowerUp: boolean;
+  /** Resto de movimiento en 1/16 px (ADR-0008). */
+  moveAcc: number;
+  /** Ticks hasta que la IA se replantee la dirección. Solo enemigos. */
+  aiTicks: number;
+  /** Ticks desde que nació. */
+  age: number;
+  /** En el último tick intentó avanzar un píxel y chocó. */
+  blocked: boolean;
 }
 
 export const BULLET_SIZE = 4; // caja de colisión de 4×4 px
@@ -82,6 +90,16 @@ export interface Bullet {
   breaksRock: boolean;
   /** playerIndex del tanque que disparó, o -1 si es enemigo. Sirve para puntuar aunque el tirador ya no exista. */
   ownerPlayer: number;
+}
+
+/** Aparición en curso (estrella parpadeante). Reserva su punto de aparición. */
+export interface Spawn {
+  x: number;
+  y: number;
+  /** Ticks que faltan para que nazca el tanque. */
+  ticks: number;
+  kind: EnemyKind;
+  carrier: boolean;
 }
 
 export interface PowerUp {
@@ -113,6 +131,11 @@ export interface GameState {
   tanks: Tank[];
   bullets: Bullet[];
   powerUps: PowerUp[];
+  spawns: Spawn[];
+  /** Índice en ENEMY_SPAWN_ORDER del siguiente punto que se probará. */
+  spawnPoint: number;
+  /** Enemigos sacados ya de spawnQueue (apariciones incluidas). */
+  enemiesSpawned: number;
   spawnQueue: EnemyKind[];
   spawnTicks: number;
   freezeTicks: number;
@@ -150,3 +173,10 @@ export const MAX_ENEMIES_ON_FIELD = 4;
 export const ENEMIES_PER_LEVEL = 20;
 export const START_LIVES = 3;
 export const MAX_WEAPON_LEVEL = 3;
+export const SPAWN_ANIM_TICKS = 60;
+export const SPAWN_INTERVAL = 190;
+/** Índices de ENEMY_SPAWN_CELLS en orden de uso: centro → derecha → izquierda. */
+export const ENEMY_SPAWN_ORDER = [1, 2, 0] as const;
+/** Números (desde 1) de la oleada que llevan power-up. */
+export const CARRIER_NUMBERS = [4, 11, 18] as const;
+export const PLAYER_RESPAWN_TICKS = 60;
