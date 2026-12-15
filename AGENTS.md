@@ -76,6 +76,17 @@ docs/               plan, fases, decisiones (ADR), tareas y backlog
 - El código de render y audio no se puede probar en Node. Separa su lógica (contadores, duraciones, selección) de lo que pinta o suena para poder probar la lógica.
 - No borres ni debilites un test existente para que pase. Si un test existente choca con la ficha, para y comenta.
 
+## Identidad Git (obligatorio, estricto)
+
+- **Solo se permite commitear como `juan0810`** (`juan0810 <martinengojuanpablo@gmail.com>`).
+- **Prohibido** commitear con cualquier otro usuario (por ejemplo `Juan Martinengo` / correo de Rindus/Stroeer u otros).
+- Antes de commitear, verifica la identidad activa:
+  ```bash
+  git config user.name && git config user.email
+  ```
+- Si la identidad no es `juan0810`, no hagas commit: corrígela primero.
+- Esta regla aplica a **todas las ramas** y a todos los commits del repositorio.
+
 ## Prohibido
 
 - Tocar archivos que no estén en la lista de la ficha. Tampoco reformatear archivos ajenos ni hacer «mejoras de paso».
@@ -83,6 +94,7 @@ docs/               plan, fases, decisiones (ADR), tareas y backlog
 - Añadir, quitar o actualizar dependencias salvo que la ficha lo pida.
 - Tocar `.github/` salvo que la ficha lo pida.
 - Desactivar reglas de lint o usar `@ts-ignore`, `@ts-expect-error`, `any` o `eslint-disable` para hacer pasar la verificación.
+- Commitear con un usuario distinto de `juan0810`.
 
 ## Estilo
 
