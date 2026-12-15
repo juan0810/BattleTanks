@@ -47,9 +47,10 @@ export function addTank(
   overrides: Partial<Omit<Tank, 'id' | 'side'>> = {},
 ): Tank {
   const id = state.nextId++;
+  const defaultEnemyKind: EnemyKind = 'basic';
   const tank: Tank = {
     playerIndex: side === 'enemy' ? -1 : 0,
-    kind: side === 'enemy' ? ('basic' as EnemyKind) : null,
+    kind: side === 'enemy' ? defaultEnemyKind : null,
     x,
     y,
     dir: Dir.Up,

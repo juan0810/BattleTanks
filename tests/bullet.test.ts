@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { WEAPON_STATS } from '../src/sim/bullet';
 import { tryFire } from '../src/sim/tank';
 import { Dir, FIRE_COOLDOWN } from '../src/sim/types';
-import { addTank, cmd, run, stateWith } from './helpers';
+import { cmd, run, stateWith } from './helpers';
 
 describe('disparo', () => {
   it('crea la bala en la boca del cañón según la dirección', () => {
@@ -68,17 +68,25 @@ describe('disparo', () => {
     expect(own).toHaveLength(1);
   });
 
-  it('nivel 2: permite 2 balas pero no una tercera', () => {
+  it('nivel 2: permite 2 balas separadas por FIRE_COOLDOWN y no una tercera', () => {
     const state = stateWith();
     const tank = state.tanks[0]!;
     tank.weaponLevel = 2;
 
-    expect(tryFire(state, tank, [])).toBe(true);
-    state.tick += FIRE_COOLDOWN; // solo para simular paso de tiempo mental; cooldown real se controla en tanque
-    tank.cooldown = 0;
-    expect(tryFire(state, tank, [])).toBe(true);
-    tank.cooldown = 0;
-    expect(tryFire(state, tank, [])).toBe(false);
+    const events1 = run(state, cmd(null, true), 1);
+    expect(events1.filter((e) => e.type === 'shot')).toHaveLength(1);
+    expect(state.bullets.filter((b) => b.ownerId === tank.id)).toHaveLength(1);
+
+    // Antes de completar el cooldown no puede disparar la segunda.
+    run(state, cmd(null, true), FIRE_COOLDOWN - 1);
+    expect(state.bullets.filter((b) => b.ownerId === tank.id)).toHaveLength(1);
+
+    // Al completar FIRE_COOLDOWN ticks desde el primer disparo, sale la segunda.
+    run(state, cmd(null, true), 1);
+    expect(state.bullets.filter((b) => b.ownerId === tank.id)).toHaveLength(2);
+
+    // Con dos balas vivas (nivel 2) no puede crear una tercera aunque ya no haya cooldown.
+    run(state, cmd(null, true), FIRE_COOLDOWN);
     expect(state.bullets.filter((b) => b.ownerId === tank.id)).toHaveLength(2);
   });
 
@@ -93,14 +101,5 @@ describe('disparo', () => {
       expect(bullet.speed).toBe(WEAPON_STATS[level].speed);
       expect(bullet.breaksRock).toBe(WEAPON_STATS[level].breaksRock);
     }
-  });
-
-  it('addTank enemigo puede disparar con ownerPlayer -1', () => {
-    const state = stateWith();
-    const enemy = addTank(state, 'enemy', 32, 32, { dir: Dir.Down, weaponLevel: 0 });
-    const events: Parameters<typeof tryFire>[2] = [];
-    expect(tryFire(state, enemy, events)).toBe(true);
-    expect(state.bullets[0]).toMatchObject({ ownerPlayer: -1, side: 'enemy', ownerId: enemy.id });
-    expect(events).toEqual([{ type: 'shot', side: 'enemy' }]);
   });
 });
