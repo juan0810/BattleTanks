@@ -1,10 +1,13 @@
 import { cellToPx, getTile, rectBlockedForTank } from './map';
+import { WEAPON_STATS } from './bullet';
 import {
   BASE_CELL,
+  BULLET_SIZE,
   CELL,
   DIR_DX,
   DIR_DY,
   Dir,
+  FIRE_COOLDOWN,
   PLAYER_SPAWN_CELLS,
   SUB,
   Terrain,
@@ -102,14 +105,54 @@ function isOnIce(state: GameState, tank: Tank): boolean {
   return getTile(state.map, sx, sy) === Terrain.Ice;
 }
 
+/** Calcula la posición inicial de una bala (esquina superior izquierda de 4x4) desde un tanque de 16x16. */
+function bulletSpawnPos(tank: Tank): { x: number; y: number } {
+  switch (tank.dir) {
+    case Dir.Up:
+      return { x: tank.x + 6, y: tank.y };
+    case Dir.Down:
+      return { x: tank.x + 6, y: tank.y + CELL - BULLET_SIZE };
+    case Dir.Left:
+      return { x: tank.x, y: tank.y + 6 };
+    case Dir.Right:
+      return { x: tank.x + CELL - BULLET_SIZE, y: tank.y + 6 };
+  }
+}
+
+/** Intenta disparar. Devuelve true si ha creado una bala. */
+export function tryFire(state: GameState, tank: Tank, events: SimEvent[]): boolean {
+  if (state.status !== 'playing') return false;
+  if (tank.cooldown > 0) return false;
+  const weapon = WEAPON_STATS[tank.weaponLevel];
+  if (!weapon) return false;
+  const ownBullets = state.bullets.filter((b) => b.ownerId === tank.id).length;
+  if (ownBullets >= weapon.maxBullets) return false;
+
+  const pos = bulletSpawnPos(tank);
+  state.bullets.push({
+    id: state.nextId++,
+    ownerId: tank.id,
+    ownerPlayer: tank.playerIndex,
+    side: tank.side,
+    x: pos.x,
+    y: pos.y,
+    dir: tank.dir,
+    speed: weapon.speed,
+    breaksRock: weapon.breaksRock,
+  });
+  tank.cooldown = FIRE_COOLDOWN;
+  events.push({ type: 'shot', side: tank.side });
+  return true;
+}
+
 /**
  * Mueve el tanque según `cmd`.
  *  - al cambiar de eje se alinea a la rejilla (`turnTank`);
  *  - no atraviesa terreno, bordes, la base ni otros tanques;
  *  - sobre hielo sigue resbalando unos ticks al soltar la dirección.
- * PENDIENTE (fase 4): disparo con `cmd.fire` (crear Bullet y emitir 'shot').
+ *  - dispara con `cmd.fire` tras el movimiento.
  */
-export function updateTank(state: GameState, tank: Tank, cmd: InputCmd, _events: SimEvent[]): void {
+export function updateTank(state: GameState, tank: Tank, cmd: InputCmd, events: SimEvent[]): void {
   if (tank.shieldTicks > 0) tank.shieldTicks--;
   if (tank.cooldown > 0) tank.cooldown--;
 
@@ -126,4 +169,6 @@ export function updateTank(state: GameState, tank: Tank, cmd: InputCmd, _events:
 
   if (wantsMove && moveTank(state, tank, speedOf(tank))) tank.moveTicks++;
   else tank.slideTicks = 0;
+
+  if (cmd.fire) tryFire(state, tank, events);
 }
