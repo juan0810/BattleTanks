@@ -1,6 +1,6 @@
 # T04-05 — Dibujar las balas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -54,9 +54,9 @@ Las otras 3 direcciones se obtienen con `rotated(up, dir)`.
 
 ## Criterios de aceptación
 
-- [ ] Con `npm run dev`, al disparar se ve la bala (la comprobación visual la hace quien revisa).
-- [ ] Una bala bajo un arbusto queda oculta.
-- [ ] No hay ningún cambio en `sim/`.
+- [x] Con `npm run dev`, al disparar se ve la bala (la comprobación visual la hace quien revisa).
+- [x] Una bala bajo un arbusto queda oculta.
+- [x] No hay ningún cambio en `sim/`.
 
 ## Tests obligatorios
 
@@ -75,3 +75,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-15 — Sprites de bala por dirección y dibujo en el renderer, por debajo de los arbustos.

@@ -1,4 +1,4 @@
-import { CELL, SUB, Terrain, type Side } from '../sim/types';
+import { BULLET_SIZE, CELL, Dir, SUB, Terrain, type Side } from '../sim/types';
 
 type Canvas = HTMLCanvasElement;
 
@@ -9,6 +9,8 @@ export interface Sprites {
   baseDestroyed: Canvas;
   /** tanks[bando][dirección][fotograma de oruga 0|1] */
   tanks: Record<Side, Canvas[][]>;
+  /** Sprite de BULLET_SIZE×BULLET_SIZE por dirección (índice = Dir). */
+  bullets: Canvas[];
 }
 
 interface TankPalette {
@@ -58,6 +60,18 @@ function tankSet(side: Side): Canvas[][] {
   const frames = [0, 1].map((f) => make(CELL, CELL, tankUp(TANK_PALETTES[side], f)));
   // Dir: 0 arriba, 1 derecha, 2 abajo, 3 izquierda → giros de 90° en sentido horario.
   return [0, 1, 2, 3].map((d) => frames.map((frame) => rotated(frame, d)));
+}
+
+/** Bala mirando arriba: punta de 2 px y cola de 4 px. */
+function bulletUp(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#e8e8e8';
+  ctx.fillRect(1, 0, 2, 1);
+  ctx.fillRect(0, 1, BULLET_SIZE, BULLET_SIZE - 1);
+}
+
+function bulletSet(): Canvas[] {
+  const up = make(BULLET_SIZE, BULLET_SIZE, bulletUp);
+  return [Dir.Up, Dir.Right, Dir.Down, Dir.Left].map((dir) => rotated(up, dir));
 }
 
 function make(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void): Canvas {
@@ -174,7 +188,7 @@ function baseDestroyed(ctx: CanvasRenderingContext2D): void {
 
 /**
  * Genera todos los sprites por código (sin archivos de imagen).
- * PENDIENTE: un aspecto por tipo de enemigo (fase 5), balas y explosiones (fase 4),
+ * PENDIENTE: un aspecto por tipo de enemigo (fase 5), explosiones (fase 4),
  * iconos de power-ups (fase 7).
  */
 export function createSprites(): Sprites {
@@ -189,5 +203,6 @@ export function createSprites(): Sprites {
     base: make(CELL, CELL, base),
     baseDestroyed: make(CELL, CELL, baseDestroyed),
     tanks: { player: tankSet('player'), enemy: tankSet('enemy') },
+    bullets: bulletSet(),
   };
 }
