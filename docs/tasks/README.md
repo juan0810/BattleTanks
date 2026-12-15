@@ -69,5 +69,13 @@ Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 | [T05-05 Sprites por tipo de enemigo](T05-05-sprites-enemigos.md) | 05 | paralela | T05-01 |
 | [T05-06 Estrella de aparición y HUD](T05-06-estrella-hud.md) | 05 | secuencial | T05-05 |
 | [T05-07 Partida completa (integración)](T05-07-partida-completa.md) | 05 | final | T05-02, T05-03, T05-04 |
+| [T06-01 Contrato de estado y campaña](T06-01-contrato-estado-campana.md) | 06 | contrato | — |
+| [T06-02 Reglas: puntuación y retardos](T06-02-reglas-puntuacion-retardos.md) | 06 | secuencial | T06-01 |
+| [T06-03 Campaña y récord](T06-03-campana-hiscore.md) | 06 | paralela | T06-01 |
+| [T06-04 Fuente bitmap 8×8](T06-04-fuente-bitmap.md) | 06 | paralela | — |
+| [T06-05 HUD definitivo](T06-05-hud-definitivo.md) | 06 | paralela | T06-01 |
+| [T06-06 Escena de recuento](T06-06-escena-recuento.md) | 06 | paralela | T06-01, T06-03, T06-04 |
+| [T06-07 Intro, game over y título](T06-07-escenas-intro-gameover-titulo.md) | 06 | paralela | T06-03, T06-04 |
+| [T06-08 Integración del flujo de juego](T06-08-integracion-flujo-juego.md) | 06 | secuencial | T06-02, T06-03, T06-05, T06-06, T06-07 |
 
 El estado de cada ficha está en su cabecera, y el de la fase, en la tabla «Tareas atómicas» de la fase.
