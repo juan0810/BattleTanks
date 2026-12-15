@@ -36,7 +36,8 @@ export function run(state: GameState, input: InputCmd, ticks: number): SimEvent[
 /**
  * Añade un tanque a `state.tanks` con id = state.nextId++ y lo devuelve.
  * Valores por defecto: dir Up, hp 1, weaponLevel 0, cooldown 0, shieldTicks 0, slideTicks 0,
- * moveTicks 0, carriesPowerUp false; playerIndex -1 y kind 'basic' si side es 'enemy'.
+ * moveTicks 0, carriesPowerUp false, moveAcc 0, aiTicks 0, age 0, blocked false;
+ * playerIndex -1 y kind 'basic' si side es 'enemy'.
  * `overrides` sobrescribe cualquier campo salvo id y side.
  */
 export function addTank(
@@ -61,6 +62,10 @@ export function addTank(
     slideTicks: 0,
     moveTicks: 0,
     carriesPowerUp: false,
+    moveAcc: 0,
+    aiTicks: 0,
+    age: 0,
+    blocked: false,
     ...overrides,
     id,
     side,
