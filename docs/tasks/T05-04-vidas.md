@@ -1,6 +1,6 @@
 # T05-04 — Muerte, reaparición y derrota por vidas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -48,8 +48,8 @@ La firma no cambia: `updateRules(state: GameState, events: SimEvent[]): void`. C
 
 ## Criterios de aceptación
 
-- [ ] Al recibir un disparo, el jugador pierde una vida y reaparece con escudo tras `PLAYER_RESPAWN_TICKS` ticks.
-- [ ] Sin vidas, `status === 'lost'` y `step` ya no avanza.
+- [x] Al recibir un disparo, el jugador pierde una vida y reaparece con escudo tras `PLAYER_RESPAWN_TICKS` ticks.
+- [x] Sin vidas, `status === 'lost'` y `step` ya no avanza.
 
 ## Tests obligatorios
 
@@ -73,3 +73,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-15 — Implementado en `src/sim/rules.ts`: vidas/respawn/derrota por vidas y cuenta atrás de `freezeTicks`; tests en `tests/rules.test.ts`.
