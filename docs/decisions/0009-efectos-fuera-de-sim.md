@@ -1,6 +1,6 @@
 # ADR-0009: Efectos visuales fuera de la simulación
 
-- **Estado**: Propuesta (validar en la fase 04)
+- **Estado**: Aceptada (validada en la fase 04, 2026-12-15)
 - **Fecha**: 2026-12-14
 - **Fases afectadas**: 04, 10
 

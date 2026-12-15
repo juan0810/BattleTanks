@@ -1,6 +1,6 @@
 # Fase 01 — Andamiaje
 
-> **Estado**: ✅ Hecho (falta lint) · **Depende de**: — · **Última revisión**: 2026-12-14
+> **Estado**: ✅ Hecho · **Depende de**: — · **Última revisión**: 2026-12-15
 
 ## Objetivo
 
@@ -29,10 +29,10 @@ Tener un proyecto que arranca, compila, se testea y muestra una pantalla, con la
 - [x] `FixedLoop`, `SceneManager`, RNG
 - [x] Esqueleto de `sim/`, `render/`, `input/`, `audio/`, `levels/`, `scenes/` y `editor/`
 - [x] Tests de RNG y bucle
-- [ ] ESLint (`typescript-eslint`) + Prettier, con scripts `lint` y `format` → [T01-01](../tasks/T01-01-lint-prettier.md)
-- [ ] Regla de lint que prohíba `Math.random`, `Date` y `performance` dentro de `src/sim/` (`no-restricted-globals` / `no-restricted-properties` con override por carpeta) → [T01-01](../tasks/T01-01-lint-prettier.md)
-- [ ] CI en los PR (typecheck, lint, formato, test, build) → [T01-02](../tasks/T01-02-ci.md)
-- [ ] Utilidades de test compartidas en `tests/helpers.ts` → [T01-03](../tasks/T01-03-test-helpers.md)
+- [x] ESLint (`typescript-eslint`) + Prettier, con scripts `lint` y `format` → [T01-01](../tasks/T01-01-lint-prettier.md)
+- [x] Regla de lint que prohíba `Math.random`, `Date` y `performance` dentro de `src/sim/` (`no-restricted-globals` / `no-restricted-properties` con override por carpeta) → [T01-01](../tasks/T01-01-lint-prettier.md)
+- [x] CI en los PR (typecheck, lint, formato, test, build) → [T01-02](../tasks/T01-02-ci.md)
+- [x] Utilidades de test compartidas en `tests/helpers.ts` → [T01-03](../tasks/T01-03-test-helpers.md)
 
 Estas tres fichas son las primeras que ejecuta opencode: dejan listas las barreras automáticas antes de la fase 04 y sirven para probar el flujo de trabajo.
 
@@ -40,7 +40,7 @@ Estas tres fichas son las primeras que ejecuta opencode: dejan listas las barrer
 
 - `npm run dev` muestra la pantalla de título.
 - `npm run build` y `npm test` terminan sin errores.
-- *(Pendiente)* `npm run lint` sin errores.
+- `npm run lint` sin errores.
 
 ## Tests
 
@@ -63,3 +63,4 @@ Ninguna.
 - 2026-12-11 — Fase implementada (commit `841abde`).
 - 2026-12-14 — Documento creado. Se añade la tarea de la regla de lint para proteger el determinismo de `sim/`.
 - 2026-12-14 — El trabajo pendiente se divide en las fichas T01-01…03. Se decide añadir la CI ya.
+- 2026-12-15 — Fase cerrada: T01-01…03 fusionadas (PR #3, #5, #7).
