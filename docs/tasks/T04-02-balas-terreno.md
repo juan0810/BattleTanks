@@ -1,6 +1,6 @@
 # T04-02 — `updateBullets`: movimiento, terreno y bordes
 
-> **Estado**: ⬜ Pendiente · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -54,9 +54,9 @@ Las balas eliminadas se quitan de `state.bullets` conservando el orden de las de
 
 ## Criterios de aceptación
 
-- [ ] Dos disparos seguidos contra un muro de ladrillo de una celda abren un hueco de 16 px de ancho.
-- [ ] Una bala de 4 px/tick nunca atraviesa un muro de 8 px.
-- [ ] El test de determinismo sigue pasando.
+- [x] Dos disparos seguidos contra un muro de ladrillo de una celda abren un hueco de 16 px de ancho.
+- [x] Una bala de 4 px/tick nunca atraviesa un muro de 8 px.
+- [x] El test de determinismo sigue pasando.
 
 ## Tests obligatorios
 
@@ -82,3 +82,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-15 — Implementado movimiento de balas píxel a píxel, colisión con bordes y terreno en `src/sim/bullet.ts`, con tests en `tests/bullet.test.ts`.
