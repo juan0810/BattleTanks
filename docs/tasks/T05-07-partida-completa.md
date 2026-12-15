@@ -1,6 +1,6 @@
 # T05-07 — Tests de integración: partida completa con IA
 
-> **Estado**: ⬜ Pendiente · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -49,8 +49,9 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 
 ## Criterios de aceptación
 
-- [ ] Todos los tests de la ficha pasan sin tocar `src/`.
+- [x] Todos los tests de la ficha pasan sin tocar `src/`.
 
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-15 — Tests de integración añadidos; verificación completa en verde.
