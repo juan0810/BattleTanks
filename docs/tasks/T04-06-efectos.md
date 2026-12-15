@@ -1,6 +1,6 @@
 # T04-06 — `EffectsLayer`: explosiones y chispas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -83,7 +83,7 @@ export class EffectsLayer {
 
 ## Criterios de aceptación
 
-- [ ] `effects.ts` no accede al DOM al importarse: los tests en Node lo importan sin errores.
+- [x] `effects.ts` no accede al DOM al importarse: los tests en Node lo importan sin errores.
 - [ ] Con `npm run dev` y la fase 04 completa, se ven las explosiones y las chispas (lo comprueba quien revisa).
 
 ## Tests obligatorios
@@ -107,3 +107,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-15 — Implementado `EffectsLayer`, conectado en `GameScene` y añadidos tests.
