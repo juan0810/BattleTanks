@@ -68,6 +68,9 @@ export interface Tank {
   carriesPowerUp: boolean;
 }
 
+export const BULLET_SIZE = 4; // caja de colisión de 4×4 px
+export const FIRE_COOLDOWN = 8; // ticks tras cada disparo
+
 export interface Bullet {
   id: number;
   ownerId: number;
@@ -77,6 +80,8 @@ export interface Bullet {
   dir: Dir;
   speed: number;
   breaksRock: boolean;
+  /** playerIndex del tanque que disparó, o -1 si es enemigo. Sirve para puntuar aunque el tirador ya no exista. */
+  ownerPlayer: number;
 }
 
 export interface PowerUp {

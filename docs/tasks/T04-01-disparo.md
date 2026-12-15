@@ -1,6 +1,6 @@
 # T04-01 — Disparo: `WEAPON_STATS`, `tryFire` y límite de balas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -76,9 +76,9 @@ export function tryFire(state: GameState, tank: Tank, events: SimEvent[]): boole
 
 ## Criterios de aceptación
 
-- [ ] Mantener pulsado disparo con el arma de nivel 0 crea una sola bala viva.
-- [ ] Con el nivel 2 puede haber 2 balas, separadas al menos `FIRE_COOLDOWN` ticks.
-- [ ] El test de determinismo sigue pasando.
+- [x] Mantener pulsado disparo con el arma de nivel 0 crea una sola bala viva.
+- [x] Con el nivel 2 puede haber 2 balas, separadas al menos `FIRE_COOLDOWN` ticks.
+- [x] El test de determinismo sigue pasando.
 
 ## Tests obligatorios
 
@@ -103,3 +103,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-15 — Implementado disparo (`tryFire`), `WEAPON_STATS`, `ownerPlayer` en `Bullet` y tests (`tests/bullet.test.ts`).
