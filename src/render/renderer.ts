@@ -33,7 +33,10 @@ export class Renderer {
         ctx.strokeRect(x - 0.5, y - 0.5, CELL + 1, CELL + 1);
       }
     }
-    // PENDIENTE (fase 4): balas y explosiones. (fase 7): power-ups.
+    for (const b of state.bullets) {
+      ctx.drawImage(this.sprites.bullets[b.dir], FIELD_X + b.x, FIELD_Y + b.y);
+    }
+    // PENDIENTE (fase 7): power-ups.
 
     this.drawTerrain(ctx, state, true);
     drawHud(ctx, state);
