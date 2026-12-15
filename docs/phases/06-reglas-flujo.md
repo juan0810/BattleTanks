@@ -89,9 +89,14 @@ Clave `battletanks.hiScore` en `localStorage`, con `try/catch` (el modo privado 
 
 ## Preguntas abiertas
 
-- **Bonificación del recuento**: ¿premio por nivel sin perder vidas? Propuesta: 1 000 puntos si la base no ha recibido ningún impacto de ladrillo; hay que concretarlo.
-- **Continuar** tras el game over desde el mismo nivel, con la puntuación a 0: propuesta sí, una vez.
+Ninguna.
+
+### Resueltas (2026-12-15)
+
+- **Bonificación del recuento**: +1000 puntos si ningún sub-bloque de ladrillo del anillo de la base fue destruido durante el nivel. Se representa con `state.baseBrickDamaged` (booleano, por defecto `false`), que pasa a `true` cuando una bala destruye un ladrillo en cualquiera de los 8 sub-bloques del anillo de la base. La bonificación se aplica solo al ganar el nivel.
+- **Continuar tras game over**: no hay continuar. Tras el game over se vuelve al título y la siguiente partida empieza desde cero en el nivel 0, con puntuación, vidas y arma reiniciadas.
 
 ## Registro de cambios
 
+- 2026-12-15 — Preguntas abiertas resueltas (bonificación por anillo de base intacto; sin continuar tras game over).
 - 2026-12-14 — Documento creado.
