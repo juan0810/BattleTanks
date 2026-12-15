@@ -1,6 +1,6 @@
 # T05-01 — Contrato de enemigos: campos nuevos, `ENEMY_STATS` y punto fijo
 
-> **Estado**: ⬜ Pendiente · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -120,9 +120,9 @@ Valores de `ENEMY_STATS` (tabla de la fase):
 
 ## Criterios de aceptación
 
-- [ ] Los tests de `tank.test.ts`, `bullet.test.ts` y `sim.test.ts` pasan sin cambiar sus `expect`.
-- [ ] Todas las posiciones siguen siendo enteras.
-- [ ] `src/sim/` no importa nada de fuera de `sim/` y `core/`.
+- [x] Los tests de `tank.test.ts`, `bullet.test.ts` y `sim.test.ts` pasan sin cambiar sus `expect`.
+- [x] Todas las posiciones siguen siendo enteras.
+- [x] `src/sim/` no importa nada de fuera de `sim/` y `core/`.
 
 ## Tests obligatorios
 
@@ -147,3 +147,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-15 — Contrato de enemigos implementado (campos, ENEMY_STATS/spawnEnemy, punto fijo, disparo enemigo).
