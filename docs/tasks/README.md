@@ -62,5 +62,12 @@ Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 | [T04-04 Bala contra bala](T04-04-bala-contra-bala.md) | 04 | secuencial | T04-03 |
 | [T04-05 Dibujar las balas](T04-05-render-balas.md) | 04 | paralela | T04-01 |
 | [T04-06 Efectos: explosiones y chispas](T04-06-efectos.md) | 04 | paralela | T01-02, T01-03 |
+| [T05-01 Contrato de enemigos y punto fijo](T05-01-contrato-enemigos.md) | 05 | contrato | — |
+| [T05-02 Spawner](T05-02-spawner.md) | 05 | paralela | T05-01 |
+| [T05-03 IA enemiga](T05-03-ia.md) | 05 | paralela | T05-01 |
+| [T05-04 Muerte, reaparición y vidas](T05-04-vidas.md) | 05 | paralela | T05-01 |
+| [T05-05 Sprites por tipo de enemigo](T05-05-sprites-enemigos.md) | 05 | paralela | T05-01 |
+| [T05-06 Estrella de aparición y HUD](T05-06-estrella-hud.md) | 05 | secuencial | T05-05 |
+| [T05-07 Partida completa (integración)](T05-07-partida-completa.md) | 05 | final | T05-02, T05-03, T05-04 |
 
 El estado de cada ficha está en su cabecera, y el de la fase, en la tabla «Tareas atómicas» de la fase.

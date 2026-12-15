@@ -1,6 +1,6 @@
 # Fase 05 — Enemigos e IA
 
-> **Estado**: 🟡 En curso · **Depende de**: 04 · **Última revisión**: 2026-12-14
+> **Estado**: 🟡 En curso · **Depende de**: 04 · **Última revisión**: 2026-12-15
 
 ## Objetivo
 
@@ -38,7 +38,7 @@ Que aparezcan los 20 enemigos del nivel, se muevan, disparen y vayan a por el ju
   - Se elige el siguiente punto en el orden centro → derecha → izquierda (índice rotatorio en `state.spawnPoint`).
   - Si el punto está ocupado por un tanque, se prueba el siguiente; si los tres lo están, se espera al próximo tick.
   - Se crea una aparición con `ticks = 60` (1 s de estrella parpadeante). Al llegar a 0, nace el tanque mirando hacia abajo.
-- `spawnInterval = max(90, 190 − 8 × índiceDeNivel)` ticks. El primer enemigo aparece en el tick 1, sin esperar.
+- `spawnInterval = max(90, 190 − 8 × índiceDeNivel)` ticks. El primer enemigo aparece en el tick 1, sin esperar. **En esta fase el índice es siempre 0** (`SPAWN_INTERVAL = 190`): el estado no conoce todavía el número de nivel; la progresión llega con la campaña en la fase 06.
 - **Portadores**: los enemigos número 4, 11 y 18 de la oleada (deterministas, sin azar). Configurable por nivel en el futuro.
 
 ### IA (`sim/ai.ts`)
@@ -68,7 +68,23 @@ Que aparezcan los 20 enemigos del nivel, se muevan, disparen y vayan a por el ju
 - Estrella de aparición: 4 fotogramas que crecen y encogen.
 - HUD: iconos de tanque pequeños en 2 columnas, uno por enemigo pendiente.
 
-## Tareas
+## Tareas atómicas
+
+Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). La columna *Estado* se actualiza al fusionar el PR.
+
+| Ficha | Contenido | Tipo | Depende de | Estado |
+| --- | --- | --- | --- | --- |
+| [T05-01](../tasks/T05-01-contrato-enemigos.md) | Campos nuevos, `ENEMY_STATS`, `spawnEnemy`, punto fijo, disparo enemigo | contrato | — | ⬜ |
+| [T05-02](../tasks/T05-02-spawner.md) | Spawner: intervalo, máximo 4, rotación, estrella, portadores | paralela | T05-01 | ⬜ |
+| [T05-03](../tasks/T05-03-ia.md) | IA: modos, cambio de dirección, disparo, congelación | paralela | T05-01 | ⬜ |
+| [T05-04](../tasks/T05-04-vidas.md) | Muerte, reaparición y derrota por vidas | paralela | T05-01 | ⬜ |
+| [T05-05](../tasks/T05-05-sprites-enemigos.md) | Sprites por tipo, blindado por `hp`, portador parpadeante | paralela | T05-01 | ⬜ |
+| [T05-06](../tasks/T05-06-estrella-hud.md) | Estrella de aparición y HUD (iconos y vidas de reserva) | secuencial | T05-05 | ⬜ |
+| [T05-07](../tasks/T05-07-partida-completa.md) | Tests de integración: partida completa y determinismo | final | T05-02, T05-03, T05-04 | ⬜ |
+
+**Cierre de la fase** (lo hacemos nosotros): jugar en `npm run dev` y comprobar los criterios de aceptación, pasar [ADR-0008](../decisions/0008-velocidades-punto-fijo.md) a *Aceptada* (o ajustarlo) y poner la fase en ✅ aquí, en el tablero de `docs/README.md` y en la hoja de ruta del README principal.
+
+### Lista original
 
 - [ ] Punto fijo: `moveAcc` en `Tank` y `moveTank` con acumulador (sin romper los tests de la fase 03)
 - [ ] `sim/enemies.ts` con `ENEMY_STATS` y `spawnEnemy`
@@ -107,10 +123,22 @@ Que aparezcan los 20 enemigos del nivel, se muevan, disparen y vayan a por el ju
 
 ## Preguntas abiertas
 
-- **Dificultad de la IA**: los porcentajes y los tiempos de modo son un punto de partida; se ajustan jugando y se apuntan aquí.
-- **Choque entre enemigos**: ¿se bloquean entre ellos (así queda hoy con `canOccupy`) o se atraviesan? Propuesta: bloquearse; si se atascan a menudo, que la IA cambie de dirección.
-- **Contador de vidas**: ¿el HUD muestra 3 al empezar (incluida la actual) o 2 (solo reserva)? Propuesta: reserva, que es lo habitual en el género.
+Ninguna.
+
+### Resueltas (2026-12-15)
+
+- **Dificultad de la IA**: se usan los valores de este documento como constantes de `ai.ts`. El ajuste fino se hace jugando y se apunta aquí.
+- **Choque entre enemigos**: se bloquean entre ellos (como hoy en `canOccupy`). Al chocar, la IA cambia de dirección.
+- **Contador de vidas**: el HUD muestra solo la reserva, `max(lives − 1, 0)`. `lives` sigue contando la actual: empieza en 3 y se pierde con 0.
+- **Detalles de contrato fijados al trocear**:
+  - nuevos campos de `Tank`: `moveAcc`, `aiTicks`, `age` (ticks desde que nació, para los modos de la IA) y `blocked` (en el último tick intentó avanzar y chocó);
+  - nuevos campos de `GameState`: `spawns`, `spawnPoint` y `enemiesSpawned` (para saber qué número de la oleada es portador);
+  - `spawnTicks` (ya existía) es la cuenta atrás hasta la próxima aparición;
+  - la muerte del jugador ya la detecta `bullet.ts` (emite `playerKilled` y pone `tankId = null`); `rules.ts` lee ese evento del tick para restar la vida;
+  - al terminar la estrella, si hay un tanque encima del punto, la aparición espera;
+  - los enemigos disparan con `tryFire`: 1 bala, sin romper roca y con la velocidad de bala de su tipo.
 
 ## Registro de cambios
 
 - 2026-12-14 — Documento creado.
+- 2026-12-15 — Preguntas abiertas cerradas y fase troceada en las tareas atómicas T05-01…07. Se fijan los campos nuevos de `Tank` y `GameState`, y `SPAWN_INTERVAL = 190` hasta la fase 06.
