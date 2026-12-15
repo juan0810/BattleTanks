@@ -2,6 +2,7 @@ import { BASE_CELL, CELL, FIELD_PX, GRID_SUBS, SUB, Terrain, type GameState } fr
 import { drawHud } from './hud';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from './layout';
 import type { Sprites } from './sprites';
+import { enemyPaletteKey } from './tankLook';
 
 /**
  * Dibuja el estado de la partida. Orden de capas:
@@ -22,7 +23,12 @@ export class Renderer {
 
     for (const tank of state.tanks) {
       const frame = (tank.moveTicks >> 2) & 1;
-      const sprite = this.sprites.tanks[tank.side][tank.dir]?.[frame];
+      const sprite =
+        tank.side === 'player'
+          ? this.sprites.tanks[tank.dir]?.[frame]
+          : tank.kind
+            ? this.sprites.enemies[tank.kind][enemyPaletteKey(tank, state.tick)][tank.dir]?.[frame]
+            : undefined;
       const x = FIELD_X + tank.x;
       const y = FIELD_Y + tank.y;
       if (sprite) ctx.drawImage(sprite, x, y);

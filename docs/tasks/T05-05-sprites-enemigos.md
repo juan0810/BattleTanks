@@ -1,6 +1,6 @@
 # T05-05 — Sprites por tipo de enemigo y paletas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -74,8 +74,8 @@ Siluetas (16×16, mirando hacia arriba, con las orugas animadas como en `tankUp`
 
 ## Criterios de aceptación
 
-- [ ] El sprite del jugador se ve igual que antes.
-- [ ] `tankLook.ts` no importa nada de canvas ni DOM.
+- [x] El sprite del jugador se ve igual que antes.
+- [x] `tankLook.ts` no importa nada de canvas ni DOM.
 
 ## Tests obligatorios
 
@@ -100,3 +100,4 @@ Comprueba además a ojo, en `npm run dev`, que el jugador se ve igual. Si T05-02
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-15 — Implementado: `tankLook.ts`, siluetas por tipo/paleta en `sprites.ts`, selección en `renderer.ts` y tests de paleta.
