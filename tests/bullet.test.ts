@@ -294,6 +294,129 @@ describe('updateBullets: movimiento, terreno y bordes', () => {
   });
 });
 
+describe('updateBullets: bala contra bala', () => {
+  it('balas de bandos contrarios enfrentadas a 4 px se anulan en el mismo tick', () => {
+    const state = stateWith();
+    state.bullets.push(
+      {
+        id: state.nextId++,
+        ownerId: 999,
+        side: 'player',
+        x: 100,
+        y: 100,
+        dir: Dir.Right,
+        speed: 4,
+        breaksRock: false,
+        ownerPlayer: 0,
+      },
+      {
+        id: state.nextId++,
+        ownerId: 1000,
+        side: 'enemy',
+        x: 108,
+        y: 100,
+        dir: Dir.Left,
+        speed: 4,
+        breaksRock: false,
+        ownerPlayer: -1,
+      },
+    );
+    const events = step(state, [cmd(null, false)]);
+    expect(state.bullets).toHaveLength(0);
+    expect(events.some((e) => e.type === 'explosion')).toBe(false);
+  });
+
+  it('las mismas balas a 9 px se anulan en el mismo tick o en el siguiente', () => {
+    const state = stateWith();
+    state.bullets.push(
+      {
+        id: state.nextId++,
+        ownerId: 999,
+        side: 'player',
+        x: 100,
+        y: 100,
+        dir: Dir.Right,
+        speed: 4,
+        breaksRock: false,
+        ownerPlayer: 0,
+      },
+      {
+        id: state.nextId++,
+        ownerId: 1000,
+        side: 'enemy',
+        x: 113,
+        y: 100,
+        dir: Dir.Left,
+        speed: 4,
+        breaksRock: false,
+        ownerPlayer: -1,
+      },
+    );
+    run(state, cmd(null, false), 2);
+    expect(state.bullets).toHaveLength(0);
+  });
+
+  it('dos balas del mismo bando enfrentadas no se anulan', () => {
+    const state = stateWith();
+    state.bullets.push(
+      {
+        id: state.nextId++,
+        ownerId: 999,
+        side: 'player',
+        x: 100,
+        y: 100,
+        dir: Dir.Right,
+        speed: 2,
+        breaksRock: false,
+        ownerPlayer: 0,
+      },
+      {
+        id: state.nextId++,
+        ownerId: 1001,
+        side: 'player',
+        x: 108,
+        y: 100,
+        dir: Dir.Left,
+        speed: 2,
+        breaksRock: false,
+        ownerPlayer: 0,
+      },
+    );
+    step(state, [cmd(null, false)]);
+    expect(state.bullets).toHaveLength(2);
+  });
+
+  it('balas de bandos distintos en carriles paralelos que no se tocan siguen vivas', () => {
+    const state = stateWith();
+    state.bullets.push(
+      {
+        id: state.nextId++,
+        ownerId: 999,
+        side: 'player',
+        x: 100,
+        y: 100,
+        dir: Dir.Right,
+        speed: 2,
+        breaksRock: false,
+        ownerPlayer: 0,
+      },
+      {
+        id: state.nextId++,
+        ownerId: 1000,
+        side: 'enemy',
+        x: 108,
+        y: 106,
+        dir: Dir.Left,
+        speed: 2,
+        breaksRock: false,
+        ownerPlayer: -1,
+      },
+    );
+    step(state, [cmd(null, false)]);
+    expect(state.bullets).toHaveLength(2);
+  });
+});
+
 describe('updateBullets: base y tanques', () => {
   it('una bala del jugador contra la base la destruye y pierde la partida', () => {
     const state = stateWith();
