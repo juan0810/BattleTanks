@@ -1,5 +1,15 @@
 import { blocksBullet, damageTile, getTile } from './map';
-import { DIR_DX, DIR_DY, FIELD_PX, type Bullet, type Dir, type GameState, type SimEvent } from './types';
+import {
+  BASE_CELL,
+  CELL,
+  DIR_DX,
+  DIR_DY,
+  FIELD_PX,
+  type Bullet,
+  type Dir,
+  type GameState,
+  type SimEvent,
+} from './types';
 
 export interface WeaponStats {
   speed: number;
@@ -42,11 +52,24 @@ function frontSubs(bullet: Bullet): [number, number, number, number] {
   return [sx, syMid - 1, sx, syMid];
 }
 
+function overlaps(
+  ax: number,
+  ay: number,
+  aw: number,
+  ah: number,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+): boolean {
+  return ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
+}
+
 /**
  * Avanza todas las balas y resuelve colisiones.
  * Hecho (T04-02): movimiento píxel a píxel, borde y terreno (ladrillo/roca/agua/arbustos/hielo).
+ * Hecho (T04-03): impacto en base y tanques (escudo, hp, bajas, eventos).
  * Pendiente:
- *  - T04-03: base y tanques (hp, escudo, explosiones, bajas);
  *  - T04-04: bala contra bala de bando contrario.
  */
 export function updateBullets(state: GameState, events: SimEvent[]): void {
@@ -82,6 +105,48 @@ export function updateBullets(state: GameState, events: SimEvent[]): void {
       }
 
       // T04-03: base y tanques
+      const baseX = BASE_CELL.x * CELL;
+      const baseY = BASE_CELL.y * CELL;
+      if (overlaps(bullet.x, bullet.y, 4, 4, baseX, baseY, CELL, CELL)) {
+        if (state.baseAlive) {
+          state.baseAlive = false;
+          events.push({ type: 'explosion', x: baseX + CELL / 2, y: baseY + CELL / 2, big: true });
+          events.push({ type: 'baseDestroyed' });
+          state.status = 'lost';
+        }
+        removed.add(i);
+        break;
+      }
+
+      let hitTank = false;
+      for (let ti = 0; ti < state.tanks.length; ti++) {
+        const tank = state.tanks[ti]!;
+        if (tank.side === bullet.side) continue;
+        if (!overlaps(bullet.x, bullet.y, 4, 4, tank.x, tank.y, CELL, CELL)) continue;
+        hitTank = true;
+        removed.add(i);
+        if (tank.shieldTicks > 0) {
+          break;
+        }
+        tank.hp--;
+        const tx = tank.x + CELL / 2;
+        const ty = tank.y + CELL / 2;
+        if (tank.hp > 0) {
+          events.push({ type: 'explosion', x: tx, y: ty, big: false });
+        } else {
+          state.tanks.splice(ti, 1);
+          events.push({ type: 'explosion', x: tx, y: ty, big: true });
+          if (tank.side === 'enemy') {
+            events.push({ type: 'enemyKilled', kind: tank.kind!, byPlayer: bullet.ownerPlayer });
+          } else {
+            events.push({ type: 'playerKilled', playerIndex: tank.playerIndex });
+            const player = state.players[tank.playerIndex];
+            if (player) player.tankId = null;
+          }
+        }
+        break;
+      }
+      if (hitTank) break;
     }
   }
 
