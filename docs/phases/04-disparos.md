@@ -1,6 +1,6 @@
 # Fase 04 — Disparos y destrucción
 
-> **Estado**: ⬜ Pendiente · **Depende de**: 03 · **Última revisión**: 2026-12-14
+> **Estado**: ✅ Hecho · **Depende de**: 03 · **Última revisión**: 2026-12-15
 
 ## Objetivo
 
@@ -64,12 +64,12 @@ Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). L
 
 | Ficha | Contenido | Tipo | Depende de | Estado |
 | --- | --- | --- | --- | --- |
-| [T04-01](../tasks/T04-01-disparo.md) | `WEAPON_STATS`, `tryFire`, `Bullet.ownerPlayer` | contrato | T01-02, T01-03 | ⬜ |
-| [T04-02](../tasks/T04-02-balas-terreno.md) | `updateBullets`: movimiento, terreno y bordes | secuencial | T04-01 | ⬜ |
-| [T04-03](../tasks/T04-03-base-tanques.md) | Impacto en la base y en los tanques | secuencial | T04-02 | ⬜ |
-| [T04-04](../tasks/T04-04-bala-contra-bala.md) | Bala contra bala (rectángulo barrido) | secuencial | T04-03 | ⬜ |
-| [T04-05](../tasks/T04-05-render-balas.md) | Sprites de bala y dibujo en el renderer | paralela | T04-01 | ⬜ |
-| [T04-06](../tasks/T04-06-efectos.md) | `EffectsLayer` + conexión en `GameScene` | paralela | T01-02, T01-03 | ⬜ |
+| [T04-01](../tasks/T04-01-disparo.md) | `WEAPON_STATS`, `tryFire`, `Bullet.ownerPlayer` | contrato | T01-02, T01-03 | ✅ |
+| [T04-02](../tasks/T04-02-balas-terreno.md) | `updateBullets`: movimiento, terreno y bordes | secuencial | T04-01 | ✅ |
+| [T04-03](../tasks/T04-03-base-tanques.md) | Impacto en la base y en los tanques | secuencial | T04-02 | ✅ |
+| [T04-04](../tasks/T04-04-bala-contra-bala.md) | Bala contra bala (rectángulo barrido) | secuencial | T04-03 | ✅ |
+| [T04-05](../tasks/T04-05-render-balas.md) | Sprites de bala y dibujo en el renderer | paralela | T04-01 | ✅ |
+| [T04-06](../tasks/T04-06-efectos.md) | `EffectsLayer` + conexión en `GameScene` | paralela | T01-02, T01-03 | ✅ |
 
 **Cierre de la fase** (lo hacemos nosotros, no opencode): jugar en `npm run dev` y comprobar los criterios de aceptación, pasar [ADR-0009](../decisions/0009-efectos-fuera-de-sim.md) a *Aceptada*, y poner la fase en ✅ aquí, en el tablero de `docs/README.md` y en la hoja de ruta del README principal (que también describe que ya se puede disparar).
 
@@ -97,7 +97,7 @@ Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). L
 
 ## Decisiones
 
-- [ADR-0009](../decisions/0009-efectos-fuera-de-sim.md) — efectos fuera de la simulación (validar aquí).
+- [ADR-0009](../decisions/0009-efectos-fuera-de-sim.md) — efectos fuera de la simulación (aceptada al cerrar la fase).
 - Patrón de daño de 2 sub-bloques: se deriva de [ADR-0003](../decisions/0003-rejilla-sub-bloques.md) y [ADR-0006](../decisions/0006-movimiento-alineacion.md). Si se cambia, escribir un ADR.
 
 ## Preguntas abiertas
@@ -119,3 +119,4 @@ Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). L
 
 - 2026-12-14 — Documento creado.
 - 2026-12-14 — Preguntas abiertas cerradas y fase troceada en las tareas atómicas T04-01…06. El sprite de bala pasa a 4×4. Los efectos avanzan por tick con `update()`. Se añade el rectángulo barrido en bala contra bala.
+- 2026-12-15 — Fase cerrada: T04-01…06 fusionadas (PR #9, #11, #14, #16, #18, #20). ADR-0009 pasa a *Aceptada*.

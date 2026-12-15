@@ -6,9 +6,9 @@ Es un juego original dentro del género clásico de «tanques en rejilla con mur
 
 Online Test: https://juan0810.github.io/BattleTanks/
 
-> **Estado: en desarrollo (fases 1–3 de 10 completadas).**
-> Hoy funciona: pantalla de título, nivel 1 con todo el terreno, y el tanque del jugador se mueve (alineación a la rejilla, colisiones, hielo, escudo al aparecer).
-> Todavía **no** dispara y no aparecen enemigos. Consulta la [hoja de ruta](#hoja-de-ruta).
+> **Estado: en desarrollo (fases 1–4 de 10 completadas).**
+> Hoy funciona: pantalla de título, nivel 1 con todo el terreno, y el tanque del jugador se mueve (alineación a la rejilla, colisiones, hielo, escudo al aparecer) y dispara: rompe ladrillo, la roca resiste, hay explosiones y chispas, y destruir la base termina la partida.
+> Todavía **no** aparecen enemigos. Consulta la [hoja de ruta](#hoja-de-ruta).
 
 ## Índice
 
@@ -161,16 +161,17 @@ src/
     types.ts         constantes, GameState, Tank, Bullet, InputCmd, SimEvent
     world.ts         createState, step, hashState
     map.ts           rejilla 26×26, colisiones, daño al terreno, anillo de la base
-    tank.ts          aparición, movimiento y colisiones; disparo (pendiente)
-    bullet.ts        balas y colisiones (pendiente)
+    tank.ts          aparición, movimiento, colisiones y disparo
+    bullet.ts        balas y colisiones
     spawner.ts       aparición de enemigos (pendiente)
     ai.ts            IA enemiga (pendiente)
     powerups.ts      power-ups (pendiente)
     rules.ts         puntuación, vidas, victoria/derrota (pendiente)
   render/
     layout.ts        resolución lógica (256×224) y posición del campo y el HUD
-    sprites.ts       sprites generados por código (terreno, base, tanques)
+    sprites.ts       sprites generados por código (terreno, base, tanques, balas)
     renderer.ts      dibuja el estado por capas
+    effects.ts       explosiones y chispas (fuera de la simulación)
     hud.ts           enemigos restantes, vidas, puntuación
     font.ts          texto (provisional; falta la fuente bitmap)
   input/
@@ -238,8 +239,8 @@ El plan detallado de cada fase, las decisiones de diseño (ADR) y el tablero de 
 | 1 | Andamiaje: Vite, TypeScript, Vitest, bucle, escenas, RNG, esqueleto de módulos | ✅ Hecho |
 | 2 | Mapa y render: formato de nivel, sprites de terreno, dibujo del campo | ✅ Hecho |
 | 3 | Tanque del jugador: movimiento, alineación a rejilla, colisiones | ✅ Hecho |
-| 4 | Disparos y destrucción del terreno, base destruible, explosiones | Pendiente |
-| 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | Pendiente |
+| 4 | Disparos y destrucción del terreno, base destruible, explosiones | ✅ Hecho |
+| 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | En curso |
 | 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | Pendiente |
 | 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | Pendiente |
 | 8 | Audio: efectos definitivos y música propia | Pendiente |
