@@ -1,4 +1,5 @@
-import type { GameState, SimEvent } from './types';
+import { blocksBullet, damageTile, getTile } from './map';
+import { DIR_DX, DIR_DY, FIELD_PX, type Bullet, type Dir, type GameState, type SimEvent } from './types';
 
 export interface WeaponStats {
   speed: number;
@@ -14,16 +15,77 @@ export const WEAPON_STATS: readonly WeaponStats[] = [
   { speed: 4, maxBullets: 2, breaksRock: true },
 ];
 
+function outOfField(bullet: Bullet): boolean {
+  return bullet.x < 0 || bullet.y < 0 || bullet.x + 4 > FIELD_PX || bullet.y + 4 > FIELD_PX;
+}
+
+function frontSubs(bullet: Bullet): [number, number, number, number] {
+  const dir: Dir = bullet.dir;
+  if (dir === 0 /* Up */) {
+    const sy = Math.floor(bullet.y / 8);
+    const sxMid = Math.floor((bullet.x + 2) / 8);
+    return [sxMid - 1, sy, sxMid, sy];
+  }
+  if (dir === 2 /* Down */) {
+    const sy = Math.floor((bullet.y + 3) / 8);
+    const sxMid = Math.floor((bullet.x + 2) / 8);
+    return [sxMid - 1, sy, sxMid, sy];
+  }
+  if (dir === 3 /* Left */) {
+    const sx = Math.floor(bullet.x / 8);
+    const syMid = Math.floor((bullet.y + 2) / 8);
+    return [sx, syMid - 1, sx, syMid];
+  }
+  // Right
+  const sx = Math.floor((bullet.x + 3) / 8);
+  const syMid = Math.floor((bullet.y + 2) / 8);
+  return [sx, syMid - 1, sx, syMid];
+}
+
 /**
- * PENDIENTE (fase 4): avanza todas las balas y resuelve sus colisiones.
- * Contrato:
- *  - terreno: `damageTile` sobre los dos sub-bloques del frente → 'brickHit' / 'rockHit';
- *  - bala contra bala de bando contrario: se anulan;
- *  - bala contra tanque: resta hp (respeta `shieldTicks`), emite 'explosion' y
- *    'enemyKilled' / 'playerKilled'; si el enemigo `carriesPowerUp`, genera un power-up;
- *  - bala contra la base: `baseAlive = false`, emite 'baseDestroyed';
- *  - al salir del campo, la bala desaparece.
+ * Avanza todas las balas y resuelve colisiones.
+ * Hecho (T04-02): movimiento píxel a píxel, borde y terreno (ladrillo/roca/agua/arbustos/hielo).
+ * Pendiente:
+ *  - T04-03: base y tanques (hp, escudo, explosiones, bajas);
+ *  - T04-04: bala contra bala de bando contrario.
  */
-export function updateBullets(_state: GameState, _events: SimEvent[]): void {
-  // Sin implementar todavía.
+export function updateBullets(state: GameState, events: SimEvent[]): void {
+  const removed = new Set<number>();
+
+  for (let i = 0; i < state.bullets.length; i++) {
+    const bullet = state.bullets[i]!;
+    for (let stepPx = 0; stepPx < bullet.speed; stepPx++) {
+      bullet.x += DIR_DX[bullet.dir];
+      bullet.y += DIR_DY[bullet.dir];
+      const cx = bullet.x + 2;
+      const cy = bullet.y + 2;
+
+      if (outOfField(bullet)) {
+        removed.add(i);
+        events.push({ type: 'rockHit', x: cx, y: cy });
+        break;
+      }
+
+      const [sx1, sy1, sx2, sy2] = frontSubs(bullet);
+      const t1 = getTile(state.map, sx1, sy1);
+      const t2 = getTile(state.map, sx2, sy2);
+      if (blocksBullet(t1) || blocksBullet(t2)) {
+        const r1 = damageTile(state.map, sx1, sy1, bullet.breaksRock);
+        const r2 = damageTile(state.map, sx2, sy2, bullet.breaksRock);
+        removed.add(i);
+        if (r1 === 'brick' || r2 === 'brick') {
+          events.push({ type: 'brickHit', x: cx, y: cy });
+        } else {
+          events.push({ type: 'rockHit', x: cx, y: cy });
+        }
+        break;
+      }
+
+      // T04-03: base y tanques
+    }
+  }
+
+  if (removed.size > 0) {
+    state.bullets = state.bullets.filter((_, i) => !removed.has(i));
+  }
 }
