@@ -1,6 +1,6 @@
 # T05-02 — Spawner: aparición de enemigos
 
-> **Estado**: ⬜ Pendiente · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [05 — Enemigos e IA](../phases/05-enemigos.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -55,9 +55,9 @@ No usa el RNG. No emite eventos.
 
 ## Criterios de aceptación
 
-- [ ] Nunca hay más de 4 enemigos contando las apariciones.
-- [ ] Salen todos los de la oleada, en su orden.
-- [ ] No usa `state.rng`.
+- [x] Nunca hay más de 4 enemigos contando las apariciones.
+- [x] Salen todos los de la oleada, en su orden.
+- [x] No usa `state.rng`.
 
 ## Tests obligatorios
 
@@ -84,3 +84,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-15 — Implementado `updateSpawner` (rotación de puntos, límite de 4, portadores fijos, espera si punto ocupado) y tests en `tests/spawner.test.ts`.
