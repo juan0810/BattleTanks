@@ -1,6 +1,6 @@
 # T04-04 — Bala contra bala
 
-> **Estado**: ⬜ Pendiente · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [04 — Disparos y destrucción](../phases/04-disparos.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -38,8 +38,8 @@ Dos balas de bandos contrarios que se encuentran se anulan, aunque sean rápidas
 
 ## Criterios de aceptación
 
-- [ ] Dos balas enfrentadas de nivel 1 (4 px/tick) se anulan con cualquier separación inicial entre 0 y 16 px.
-- [ ] El test de determinismo sigue pasando.
+- [x] Dos balas enfrentadas de nivel 1 (4 px/tick) se anulan con cualquier separación inicial entre 0 y 16 px.
+- [x] El test de determinismo sigue pasando.
 
 ## Tests obligatorios
 
@@ -62,3 +62,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-14 — Ficha creada.
+- 2026-12-15 — Implementado choque bala contra bala por rectángulo barrido en `updateBullets`, con tests.
