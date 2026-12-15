@@ -1,4 +1,5 @@
-import { BULLET_SIZE, CELL, Dir, SUB, Terrain, type Side } from '../sim/types';
+import { BULLET_SIZE, CELL, Dir, SUB, Terrain, type EnemyKind } from '../sim/types';
+import type { EnemyPaletteKey } from './tankLook';
 
 type Canvas = HTMLCanvasElement;
 
@@ -7,8 +8,10 @@ export interface Sprites {
   tiles: Partial<Record<Terrain, Canvas>>;
   base: Canvas;
   baseDestroyed: Canvas;
-  /** tanks[bando][dirección][fotograma de oruga 0|1] */
-  tanks: Record<Side, Canvas[][]>;
+  /** tanks[dirección][fotograma de oruga 0|1] del jugador */
+  tanks: Canvas[][];
+  /** enemies[tipo][paleta][dirección][fotograma] */
+  enemies: Record<EnemyKind, Record<EnemyPaletteKey, Canvas[][]>>;
   /** Sprite de BULLET_SIZE×BULLET_SIZE por dirección (índice = Dir). */
   bullets: Canvas[];
 }
@@ -19,30 +22,105 @@ interface TankPalette {
   light: string;
 }
 
-const TANK_PALETTES: Record<Side, TankPalette> = {
-  player: { dark: '#7a5a08', body: '#e0b020', light: '#fff0a0' },
-  enemy: { dark: '#505860', body: '#b8c0c8', light: '#ffffff' },
+type TankKind = EnemyKind | 'player';
+
+const PLAYER_PALETTE: TankPalette = { dark: '#7a5a08', body: '#e0b020', light: '#fff0a0' };
+
+const ENEMY_PALETTES: Record<EnemyPaletteKey, TankPalette> = {
+  silver: { dark: '#505860', body: '#b8c0c8', light: '#ffffff' },
+  red: { dark: '#701010', body: '#d83030', light: '#ff9090' },
+  armor4: { dark: '#344010', body: '#6b7d2a', light: '#b8c870' },
+  armor3: { dark: '#4a5020', body: '#8a9450', light: '#d0d8a0' },
+  armor2: { dark: '#585c48', body: '#a0a890', light: '#e8ece0' },
 };
 
-/** Tanque mirando hacia arriba: dos orugas, casco, torreta y cañón. */
-function tankUp(p: TankPalette, frame: number): (ctx: CanvasRenderingContext2D) => void {
-  return (ctx) => {
-    for (const tx of [1, 11]) {
-      ctx.fillStyle = p.dark;
-      ctx.fillRect(tx, 2, 4, 13);
-      ctx.fillStyle = p.body;
-      for (let y = 2 + frame; y < 15; y += 2) ctx.fillRect(tx, y, 4, 1);
-    }
-    ctx.fillStyle = p.body;
-    ctx.fillRect(4, 4, 8, 10);
-    ctx.fillStyle = p.light;
-    ctx.fillRect(4, 4, 8, 1);
+function drawTreads(ctx: CanvasRenderingContext2D, p: TankPalette, frame: number, leftX: number, width: number): void {
+  for (const tx of [leftX, 16 - leftX - width]) {
     ctx.fillStyle = p.dark;
-    ctx.fillRect(5, 6, 6, 6);
+    ctx.fillRect(tx, 2, width, 13);
     ctx.fillStyle = p.body;
-    ctx.fillRect(6, 7, 4, 4);
+    for (let y = 2 + frame; y < 15; y += 2) ctx.fillRect(tx, y, width, 1);
+  }
+}
+
+/** Tanque mirando hacia arriba: orugas, casco, torreta y cañón según silueta. */
+function tankUp(kind: TankKind, p: TankPalette, frame: number): (ctx: CanvasRenderingContext2D) => void {
+  return (ctx) => {
+    if (kind === 'player') {
+      drawTreads(ctx, p, frame, 1, 4);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(4, 4, 8, 10);
+      ctx.fillStyle = p.light;
+      ctx.fillRect(4, 4, 8, 1);
+      ctx.fillStyle = p.dark;
+      ctx.fillRect(5, 6, 6, 6);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(6, 7, 4, 4);
+      ctx.fillStyle = p.light;
+      ctx.fillRect(7, 0, 2, 8);
+      return;
+    }
+
+    if (kind === 'basic') {
+      drawTreads(ctx, p, frame, 1, 4);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(4, 4, 8, 10);
+      ctx.fillStyle = p.light;
+      ctx.fillRect(4, 4, 8, 1);
+      ctx.fillStyle = p.dark;
+      ctx.fillRect(5, 6, 6, 6);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(6, 7, 4, 4);
+      ctx.fillStyle = p.light;
+      // Cañón corto: no pasa de 4 px por delante del casco.
+      ctx.fillRect(7, 2, 2, 6);
+      return;
+    }
+
+    if (kind === 'fast') {
+      drawTreads(ctx, p, frame, 1, 3);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(5, 4, 6, 10);
+      ctx.fillStyle = p.light;
+      ctx.fillRect(5, 4, 6, 1);
+      ctx.fillStyle = p.dark;
+      ctx.fillRect(6, 7, 4, 5);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(7, 8, 2, 3);
+      ctx.fillStyle = p.light;
+      ctx.fillRect(7, 1, 2, 7);
+      return;
+    }
+
+    if (kind === 'rapid') {
+      drawTreads(ctx, p, frame, 1, 4);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(4, 4, 8, 10);
+      ctx.fillStyle = p.light;
+      ctx.fillRect(4, 4, 8, 1);
+      ctx.fillStyle = p.dark;
+      ctx.fillRect(5, 6, 6, 6);
+      ctx.fillStyle = p.body;
+      ctx.fillRect(6, 7, 4, 4);
+      ctx.fillStyle = p.light;
+      // Cañón largo: llega al borde superior.
+      ctx.fillRect(7, 0, 2, 8);
+      return;
+    }
+
+    // armored: casco ancho (10 px) con placas.
+    drawTreads(ctx, p, frame, 1, 4);
+    ctx.fillStyle = p.body;
+    ctx.fillRect(3, 3, 10, 11);
     ctx.fillStyle = p.light;
-    ctx.fillRect(7, 0, 2, 8);
+    ctx.fillRect(3, 4, 10, 1);
+    ctx.fillRect(3, 7, 10, 1);
+    ctx.fillStyle = p.dark;
+    ctx.fillRect(5, 8, 6, 5);
+    ctx.fillStyle = p.body;
+    ctx.fillRect(6, 9, 4, 3);
+    ctx.fillStyle = p.light;
+    ctx.fillRect(7, 1, 2, 7);
   };
 }
 
@@ -56,8 +134,8 @@ function rotated(src: Canvas, quarterTurns: number): Canvas {
   });
 }
 
-function tankSet(side: Side): Canvas[][] {
-  const frames = [0, 1].map((f) => make(CELL, CELL, tankUp(TANK_PALETTES[side], f)));
+function tankSet(kind: TankKind, palette: TankPalette): Canvas[][] {
+  const frames = [0, 1].map((f) => make(CELL, CELL, tankUp(kind, palette, f)));
   // Dir: 0 arriba, 1 derecha, 2 abajo, 3 izquierda → giros de 90° en sentido horario.
   return [0, 1, 2, 3].map((d) => frames.map((frame) => rotated(frame, d)));
 }
@@ -186,12 +264,22 @@ function baseDestroyed(ctx: CanvasRenderingContext2D): void {
     ctx.fillRect(x, y, 2, 2);
 }
 
+const ENEMY_KINDS: EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
+const ENEMY_PALETTE_KEYS: EnemyPaletteKey[] = ['silver', 'red', 'armor4', 'armor3', 'armor2'];
+
 /**
  * Genera todos los sprites por código (sin archivos de imagen).
- * PENDIENTE: un aspecto por tipo de enemigo (fase 5), explosiones (fase 4),
- * iconos de power-ups (fase 7).
+ * PENDIENTE: explosiones (fase 4), estrella de aparición e iconos HUD (fase 5/7), iconos de power-ups (fase 7).
  */
 export function createSprites(): Sprites {
+  const enemies = {} as Record<EnemyKind, Record<EnemyPaletteKey, Canvas[][]>>;
+  for (const kind of ENEMY_KINDS) {
+    enemies[kind] = {} as Record<EnemyPaletteKey, Canvas[][]>;
+    for (const key of ENEMY_PALETTE_KEYS) {
+      enemies[kind][key] = tankSet(kind, ENEMY_PALETTES[key]);
+    }
+  }
+
   return {
     tiles: {
       [Terrain.Brick]: make(SUB, SUB, brick),
@@ -202,7 +290,8 @@ export function createSprites(): Sprites {
     },
     base: make(CELL, CELL, base),
     baseDestroyed: make(CELL, CELL, baseDestroyed),
-    tanks: { player: tankSet('player'), enemy: tankSet('enemy') },
+    tanks: tankSet('player', PLAYER_PALETTE),
+    enemies,
     bullets: bulletSet(),
   };
 }
