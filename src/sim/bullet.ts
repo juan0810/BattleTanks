@@ -1,5 +1,19 @@
 import type { GameState, SimEvent } from './types';
 
+export interface WeaponStats {
+  speed: number;
+  maxBullets: number;
+  breaksRock: boolean;
+}
+
+/** Índice = nivel de arma (0..MAX_WEAPON_LEVEL). */
+export const WEAPON_STATS: readonly WeaponStats[] = [
+  { speed: 2, maxBullets: 1, breaksRock: false },
+  { speed: 4, maxBullets: 1, breaksRock: false },
+  { speed: 4, maxBullets: 2, breaksRock: false },
+  { speed: 4, maxBullets: 2, breaksRock: true },
+];
+
 /**
  * PENDIENTE (fase 4): avanza todas las balas y resuelve sus colisiones.
  * Contrato:
