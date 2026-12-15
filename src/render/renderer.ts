@@ -1,12 +1,12 @@
 import { BASE_CELL, CELL, FIELD_PX, GRID_SUBS, SUB, Terrain, type GameState } from '../sim/types';
-import { drawHud } from './hud';
+import { drawHud, starFrame } from './hud';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from './layout';
 import type { Sprites } from './sprites';
 import { enemyPaletteKey } from './tankLook';
 
 /**
  * Dibuja el estado de la partida. Orden de capas:
- * terreno → base → tanques → balas → arbustos (tapan a los tanques) → efectos → HUD.
+ * terreno → base → estrellas de aparición → tanques → balas → arbustos (tapan a los tanques) → efectos → HUD.
  */
 export class Renderer {
   constructor(private readonly sprites: Sprites) {}
@@ -20,6 +20,11 @@ export class Renderer {
     this.drawTerrain(ctx, state, false);
     const baseSprite = state.baseAlive ? this.sprites.base : this.sprites.baseDestroyed;
     ctx.drawImage(baseSprite, FIELD_X + BASE_CELL.x * CELL, FIELD_Y + BASE_CELL.y * CELL);
+
+    for (const spawn of state.spawns) {
+      const star = this.sprites.spawnStar[starFrame(spawn.ticks)];
+      if (star) ctx.drawImage(star, FIELD_X + spawn.x, FIELD_Y + spawn.y);
+    }
 
     for (const tank of state.tanks) {
       const frame = (tank.moveTicks >> 2) & 1;
@@ -45,7 +50,7 @@ export class Renderer {
     // PENDIENTE (fase 7): power-ups.
 
     this.drawTerrain(ctx, state, true);
-    drawHud(ctx, state);
+    drawHud(ctx, state, this.sprites.enemyIcon);
   }
 
   /** Dibuja el terreno; los arbustos van en una pasada aparte, por encima de los tanques. */
