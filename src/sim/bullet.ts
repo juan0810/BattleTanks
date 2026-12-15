@@ -65,14 +65,55 @@ function overlaps(
   return ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
 }
 
+function sweptOverlaps(
+  ax0: number,
+  ay0: number,
+  ax1: number,
+  ay1: number,
+  bx0: number,
+  by0: number,
+  bx1: number,
+  by1: number,
+): boolean {
+  const aMinX = Math.min(ax0, ax1);
+  const aMaxX = Math.max(ax0, ax1) + 4;
+  const aMinY = Math.min(ay0, ay1);
+  const aMaxY = Math.max(ay0, ay1) + 4;
+  const bMinX = Math.min(bx0, bx1);
+  const bMaxX = Math.max(bx0, bx1) + 4;
+  const bMinY = Math.min(by0, by1);
+  const bMaxY = Math.max(by0, by1) + 4;
+  return aMinX < bMaxX && bMinX < aMaxX && aMinY < bMaxY && bMinY < aMaxY;
+}
+
+function resolveBulletClashes(state: GameState, starts: { x: number; y: number }[], removed: Set<number>): void {
+  const toRemove: number[] = [];
+  const bullets = state.bullets;
+  for (let i = 0; i < bullets.length; i++) {
+    if (removed.has(i)) continue;
+    const a = bullets[i]!;
+    const sa = starts[i]!;
+    for (let j = i + 1; j < bullets.length; j++) {
+      if (removed.has(j)) continue;
+      const b = bullets[j]!;
+      if (a.side === b.side) continue;
+      const sb = starts[j]!;
+      if (sweptOverlaps(sa.x, sa.y, a.x, a.y, sb.x, sb.y, b.x, b.y)) {
+        toRemove.push(i, j);
+      }
+    }
+  }
+  for (const idx of toRemove) removed.add(idx);
+}
+
 /**
  * Avanza todas las balas y resuelve colisiones.
  * Hecho (T04-02): movimiento píxel a píxel, borde y terreno (ladrillo/roca/agua/arbustos/hielo).
  * Hecho (T04-03): impacto en base y tanques (escudo, hp, bajas, eventos).
- * Pendiente:
- *  - T04-04: bala contra bala de bando contrario.
+ * Hecho (T04-04): bala contra bala de bando contrario (rectángulo barrido).
  */
 export function updateBullets(state: GameState, events: SimEvent[]): void {
+  const starts = state.bullets.map((b) => ({ x: b.x, y: b.y }));
   const removed = new Set<number>();
 
   for (let i = 0; i < state.bullets.length; i++) {
@@ -149,6 +190,8 @@ export function updateBullets(state: GameState, events: SimEvent[]): void {
       if (hitTank) break;
     }
   }
+
+  resolveBulletClashes(state, starts, removed);
 
   if (removed.size > 0) {
     state.bullets = state.bullets.filter((_, i) => !removed.has(i));
