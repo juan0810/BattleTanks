@@ -3,8 +3,8 @@ import { WEAPON_STATS, updateBullets } from '../src/sim/bullet';
 import { getTile } from '../src/sim/map';
 import { tryFire } from '../src/sim/tank';
 import { step } from '../src/sim/world';
-import { Dir, FIRE_COOLDOWN, Terrain } from '../src/sim/types';
-import { cmd, run, stateWith } from './helpers';
+import { BASE_CELL, CELL, Dir, FIRE_COOLDOWN, Terrain } from '../src/sim/types';
+import { addTank, cmd, run, stateWith } from './helpers';
 
 describe('disparo', () => {
   it('crea la bala en la boca del cañón según la dirección', () => {
@@ -291,5 +291,147 @@ describe('updateBullets: movimiento, terreno y bordes', () => {
     expect(getTile(state.map, 12, 11)).toBe(Terrain.Empty);
     // la bala no aparece arriba del muro
     expect(state.bullets.find((b) => b.y < 80)).toBeUndefined();
+  });
+});
+
+describe('updateBullets: base y tanques', () => {
+  it('una bala del jugador contra la base la destruye y pierde la partida', () => {
+    const state = stateWith();
+    // abre el anillo por arriba de la base para disparar desde dentro
+    state.map.tiles[(BASE_CELL.y * 2 - 1) * 26 + BASE_CELL.x * 2] = 0;
+    state.map.tiles[(BASE_CELL.y * 2 - 1) * 26 + (BASE_CELL.x * 2 + 1)] = 0;
+    const tank = state.tanks[0]!;
+    tank.x = BASE_CELL.x * CELL;
+    tank.y = (BASE_CELL.y - 1) * CELL;
+    tank.dir = Dir.Down;
+    tank.cooldown = 0;
+    tank.shieldTicks = 0;
+    expect(tryFire(state, tank, [])).toBe(true);
+    const events = run(state, cmd(null, false), 10);
+    expect(state.baseAlive).toBe(false);
+    expect(state.status).toBe('lost');
+    expect(events).toContainEqual({
+      type: 'explosion',
+      x: BASE_CELL.x * CELL + CELL / 2,
+      y: BASE_CELL.y * CELL + CELL / 2,
+      big: true,
+    });
+    expect(events).toContainEqual({ type: 'baseDestroyed' });
+    const before = state.tick;
+    run(state, cmd(null, false), 5);
+    expect(state.tick).toBe(before); // step no hace nada tras perder
+  });
+
+  it('una bala contra un enemigo con escudo desaparece y no le hace daño', () => {
+    const state = stateWith();
+    const enemy = addTank(state, 'enemy', 80, 80, { hp: 2, shieldTicks: 10, kind: 'basic' });
+    state.bullets.push({
+      id: state.nextId++,
+      ownerId: state.tanks[0]!.id,
+      ownerPlayer: 0,
+      side: 'player',
+      x: 86,
+      y: 86,
+      dir: Dir.Up,
+      speed: 1,
+      breaksRock: false,
+    });
+    const events: ReturnType<typeof step> = [];
+    updateBullets(state, events);
+    expect(state.bullets).toHaveLength(0);
+    expect(enemy.hp).toBe(2);
+    expect(state.tanks).toContain(enemy);
+    expect(events).toEqual([]);
+  });
+
+  it('enemigo con hp 4: 3 impactos lo dejan con hp 1 y al 4º muere', () => {
+    const state = stateWith();
+    const enemy = addTank(state, 'enemy', 80, 40, { hp: 4, kind: 'armored' });
+    for (let i = 0; i < 3; i++) {
+      state.bullets.push({
+        id: state.nextId++,
+        ownerId: state.tanks[0]!.id,
+        ownerPlayer: 0,
+        side: 'player',
+        x: 86,
+        y: 46,
+        dir: Dir.Up,
+        speed: 1,
+        breaksRock: false,
+      });
+      const events: ReturnType<typeof step> = [];
+      updateBullets(state, events);
+      expect(state.tanks).toContain(enemy);
+      expect(enemy.hp).toBe(4 - (i + 1));
+      expect(events).toContainEqual({ type: 'explosion', x: 88, y: 48, big: false });
+      expect(events.find((e) => e.type === 'enemyKilled')).toBeUndefined();
+    }
+    expect(enemy.hp).toBe(1);
+
+    state.bullets.push({
+      id: state.nextId++,
+      ownerId: state.tanks[0]!.id,
+      ownerPlayer: 0,
+      side: 'player',
+      x: 86,
+      y: 46,
+      dir: Dir.Up,
+      speed: 1,
+      breaksRock: false,
+    });
+    const events: ReturnType<typeof step> = [];
+    updateBullets(state, events);
+    expect(state.tanks).not.toContain(enemy);
+    expect(events).toContainEqual({ type: 'explosion', x: 88, y: 48, big: true });
+    expect(events).toContainEqual({ type: 'enemyKilled', kind: 'armored', byPlayer: 0 });
+  });
+
+  it('una bala del jugador no daña a otro tanque player', () => {
+    const state = stateWith();
+    const p2 = addTank(state, 'player', 80, 80, { playerIndex: 1, hp: 1 });
+    state.players.push({ lives: 3, score: 0, weaponLevel: 0, tankId: p2.id, respawnTicks: 0 });
+    state.bullets.push({
+      id: state.nextId++,
+      ownerId: state.tanks[0]!.id,
+      ownerPlayer: 0,
+      side: 'player',
+      x: 86,
+      y: 86,
+      dir: Dir.Up,
+      speed: 1,
+      breaksRock: false,
+    });
+    const events: ReturnType<typeof step> = [];
+    updateBullets(state, events);
+    expect(p2.hp).toBe(1);
+    expect(state.tanks).toContain(p2);
+    // bullet continues (no hit) - it will move; but we only check no damage/event
+    expect(events.find((e) => e.type === 'playerKilled')).toBeUndefined();
+    expect(events.find((e) => e.type === 'explosion')).toBeUndefined();
+  });
+
+  it('una bala enemiga mata al jugador sin escudo y limpia tankId', () => {
+    const state = stateWith();
+    const playerTank = state.tanks[0]!;
+    playerTank.shieldTicks = 0;
+    playerTank.x = 80;
+    playerTank.y = 80;
+    state.bullets.push({
+      id: state.nextId++,
+      ownerId: 999,
+      ownerPlayer: -1,
+      side: 'enemy',
+      x: 86,
+      y: 86,
+      dir: Dir.Down,
+      speed: 1,
+      breaksRock: false,
+    });
+    const events: ReturnType<typeof step> = [];
+    updateBullets(state, events);
+    expect(state.tanks.find((t) => t.side === 'player')).toBeUndefined();
+    expect(state.players[0]!.tankId).toBeNull();
+    expect(events).toContainEqual({ type: 'playerKilled', playerIndex: 0 });
+    expect(events).toContainEqual({ type: 'explosion', x: 88, y: 88, big: true });
   });
 });
