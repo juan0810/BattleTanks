@@ -26,11 +26,11 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 
 | # | Stream | Estado | Depende de | Siguiente paso |
 | --- | --- | --- | --- | --- |
-| 01 | [Andamiaje](phases/01-andamiaje.md) | ✅ (falta lint y CI) | — | Fichas T01-01…03 listas para lanzar |
+| 01 | [Andamiaje](phases/01-andamiaje.md) | ✅ | — | — |
 | 02 | [Mapa y render](phases/02-mapa-render.md) | ✅ | 01 | — |
 | 03 | [Tanque del jugador](phases/03-tanque-jugador.md) | ✅ | 02 | — |
-| 04 | [Disparos y destrucción](phases/04-disparos.md) | ⬜ | 03 | Fichas T04-01…06 listas (tras T01) |
-| 05 | [Enemigos e IA](phases/05-enemigos.md) | ⬜ | 04 | Spawner y velocidades en punto fijo |
+| 04 | [Disparos y destrucción](phases/04-disparos.md) | ✅ | 03 | — |
+| 05 | [Enemigos e IA](phases/05-enemigos.md) | 🟡 | 04 | Cerrar preguntas abiertas y escribir fichas T05 |
 | 06 | [Reglas y flujo de partida](phases/06-reglas-flujo.md) | ⬜ | 05 | Victoria/derrota y escenas |
 | 07 | [Power-ups y terreno completo](phases/07-powerups.md) | ⬜ | 05 | Aparición y recogida |
 | 08 | [Audio](phases/08-audio.md) | ⬜ | 04 | Ruido y efectos definitivos |
@@ -38,7 +38,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 | 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | ⬜ | 06–09 | 10 niveles y despliegue |
 | 11 | [Online 2 jugadores](phases/11-online.md) | 💤 | 06 | Prototipo de lockstep |
 
-Orden recomendado: 04 → 05 → 06 → 07 → 08 → 09 → 10. La fase 08 (audio) puede hacerse en paralelo desde la 04, porque solo depende de los eventos de la simulación.
+Orden recomendado: 05 → 06 → 07 → 08 → 09 → 10. La fase 08 (audio) puede hacerse en paralelo desde la 04, porque solo depende de los eventos de la simulación.
 
 ## Cómo trabajar con estos documentos
 

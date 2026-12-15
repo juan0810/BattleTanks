@@ -1,6 +1,6 @@
 # Fase 05 — Enemigos e IA
 
-> **Estado**: ⬜ Pendiente · **Depende de**: 04 · **Última revisión**: 2026-12-14
+> **Estado**: 🟡 En curso · **Depende de**: 04 · **Última revisión**: 2026-12-14
 
 ## Objetivo
 
