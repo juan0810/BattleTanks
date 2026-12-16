@@ -85,6 +85,15 @@ export function fortifyBase(map: TileMap, terrain: Terrain): void {
   }
 }
 
+/** Indica si el sub-bloque (sx,sy) pertenece al anillo de 8 sub-bloques que rodea la base. */
+export function isBaseRingSub(sx: number, sy: number): boolean {
+  const bx = BASE_CELL.x * 2;
+  const by = BASE_CELL.y * 2;
+  const inRect = sx >= bx - 1 && sx <= bx + 2 && sy >= by - 1 && sy <= by + 1;
+  const isBase = sx >= bx && sx <= bx + 1 && sy >= by && sy <= by + 1;
+  return inRect && !isBase;
+}
+
 export function cellToPx(cell: number): number {
   return cell * CELL;
 }

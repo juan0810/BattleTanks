@@ -418,7 +418,7 @@ describe('updateBullets: bala contra bala', () => {
 });
 
 describe('updateBullets: base y tanques', () => {
-  it('una bala del jugador contra la base la destruye y pierde la partida', () => {
+  it('una bala del jugador contra la base la destruye pero la derrota se difiere a rules', () => {
     const state = stateWith();
     // abre el anillo por arriba de la base para disparar desde dentro
     state.map.tiles[(BASE_CELL.y * 2 - 1) * 26 + BASE_CELL.x * 2] = 0;
@@ -432,7 +432,7 @@ describe('updateBullets: base y tanques', () => {
     expect(tryFire(state, tank, [])).toBe(true);
     const events = run(state, cmd(null, false), 10);
     expect(state.baseAlive).toBe(false);
-    expect(state.status).toBe('lost');
+    expect(state.status).toBe('playing');
     expect(events).toContainEqual({
       type: 'explosion',
       x: BASE_CELL.x * CELL + CELL / 2,
@@ -440,9 +440,32 @@ describe('updateBullets: base y tanques', () => {
       big: true,
     });
     expect(events).toContainEqual({ type: 'baseDestroyed' });
-    const before = state.tick;
-    run(state, cmd(null, false), 5);
-    expect(state.tick).toBe(before); // step no hace nada tras perder
+  });
+
+  it('destruir un ladrillo del anillo de la base marca baseBrickDamaged; otro ladrillo no', () => {
+    // Disparo contra el anillo (fila superior del anillo, encima de la base).
+    const ring = stateWith();
+    const ringTank = ring.tanks[0]!;
+    ringTank.x = BASE_CELL.x * CELL;
+    ringTank.y = (BASE_CELL.y - 2) * CELL;
+    ringTank.dir = Dir.Down;
+    ringTank.cooldown = 0;
+    ringTank.shieldTicks = 0;
+    expect(tryFire(ring, ringTank, [])).toBe(true);
+    run(ring, cmd(null, false), 10);
+    expect(ring.baseBrickDamaged).toBe(true);
+
+    // Disparo contra un ladrillo lejos de la base.
+    const other = stateWith({ '6,5': 'B' });
+    const t = other.tanks[0]!;
+    t.x = 6 * 16;
+    t.y = 7 * 16;
+    t.dir = Dir.Up;
+    t.cooldown = 0;
+    t.shieldTicks = 0;
+    expect(tryFire(other, t, [])).toBe(true);
+    run(other, cmd(null, false), 20);
+    expect(other.baseBrickDamaged).toBe(false);
   });
 
   it('una bala contra un enemigo con escudo desaparece y no le hace daño', () => {

@@ -1,4 +1,4 @@
-import { blocksBullet, damageTile, getTile } from './map';
+import { blocksBullet, damageTile, getTile, isBaseRingSub } from './map';
 import {
   BASE_CELL,
   CELL,
@@ -136,6 +136,9 @@ export function updateBullets(state: GameState, events: SimEvent[]): void {
       if (blocksBullet(t1) || blocksBullet(t2)) {
         const r1 = damageTile(state.map, sx1, sy1, bullet.breaksRock);
         const r2 = damageTile(state.map, sx2, sy2, bullet.breaksRock);
+        if ((r1 === 'brick' && isBaseRingSub(sx1, sy1)) || (r2 === 'brick' && isBaseRingSub(sx2, sy2))) {
+          state.baseBrickDamaged = true;
+        }
         removed.add(i);
         if (r1 === 'brick' || r2 === 'brick') {
           events.push({ type: 'brickHit', x: cx, y: cy });
@@ -153,7 +156,6 @@ export function updateBullets(state: GameState, events: SimEvent[]): void {
           state.baseAlive = false;
           events.push({ type: 'explosion', x: baseX + CELL / 2, y: baseY + CELL / 2, big: true });
           events.push({ type: 'baseDestroyed' });
-          state.status = 'lost';
         }
         removed.add(i);
         break;
