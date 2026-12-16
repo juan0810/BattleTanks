@@ -1,6 +1,6 @@
 # T06-02 — Reglas: puntuación, vida extra y retardos de victoria/derrota
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -56,12 +56,12 @@ Balas (`sim/bullet.ts`):
 
 ## Criterios de aceptación
 
-- [ ] Matar un enemigo suma los puntos correctos al jugador que disparó y aumenta `kills` de ese tipo.
-- [ ] Al cruzar 20 000 puntos se gana una vida y se emite `extraLife`.
-- [ ] La victoria ocurre solo cuando no quedan enemigos por salir, ni apariciones, ni enemigos vivos, y tras 180 ticks; emite `stageClear`.
-- [ ] Destruir la base o quedarse sin vidas activa `gameOverTicks` y emite `gameOver` a los 180 ticks; no hay `status='lost'` inmediato.
-- [ ] Destruir un ladrillo del anillo de la base pone `baseBrickDamaged=true`; destruir otro ladrillo no.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] Matar un enemigo suma los puntos correctos al jugador que disparó y aumenta `kills` de ese tipo.
+- [x] Al cruzar 20 000 puntos se gana una vida y se emite `extraLife`.
+- [x] La victoria ocurre solo cuando no quedan enemigos por salir, ni apariciones, ni enemigos vivos, y tras 180 ticks; emite `stageClear`.
+- [x] Destruir la base o quedarse sin vidas activa `gameOverTicks` y emite `gameOver` a los 180 ticks; no hay `status='lost'` inmediato.
+- [x] Destruir un ladrillo del anillo de la base pone `baseBrickDamaged=true`; destruir otro ladrillo no.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -93,3 +93,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-16 — Implementadas puntuación, vida extra, daño del anillo y retardos de victoria/derrota.
