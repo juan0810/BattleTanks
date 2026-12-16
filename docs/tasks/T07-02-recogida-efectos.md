@@ -1,6 +1,6 @@
 # T07-02 — Recogida, puntos y los seis efectos
 
-> **Estado**: ⬜ Pendiente · **Fase**: [07 — Power-ups y terreno completo](../phases/07-powerups.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [07 — Power-ups y terreno completo](../phases/07-powerups.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -71,16 +71,16 @@ Temporizadores:
 
 ## Criterios de aceptación
 
-- [ ] Solapar un tanque del jugador con un power-up lo recoge: +500 puntos, `powerUpTaken`, efecto aplicado y power-up eliminado.
-- [ ] Un tanque enemigo no recoge power-ups.
-- [ ] Un power-up con `ttl = 1` se puede recoger; si no, caduca.
-- [ ] Escudo (600), congelar (600) y fortificar (1200) aplican su efecto y su duración; el arma sube hasta 3 y se pierde al morir (comportamiento existente de `rules.ts`).
-- [ ] Con el arma a nivel 3 se rompe roca (comportamiento existente de `WEAPON_STATS`).
-- [ ] Fortificar convierte el anillo en roca, se mantiene roca hasta que `fortifyTicks` llega a 0 y entonces se reconstruye como ladrillo; nunca marca `baseBrickDamaged`.
-- [ ] Al fortificar y al reconstruir, un sub-bloque del anillo ocupado por un tanque queda vacío.
-- [ ] La bomba elimina solo los enemigos vivos, sin puntos, `kills` ni `enemyKilled`, y no toca `spawns`.
-- [ ] La vida suma 1 sin emitir `extraLife`.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] Solapar un tanque del jugador con un power-up lo recoge: +500 puntos, `powerUpTaken`, efecto aplicado y power-up eliminado.
+- [x] Un tanque enemigo no recoge power-ups.
+- [x] Un power-up con `ttl = 1` se puede recoger; si no, caduca.
+- [x] Escudo (600), congelar (600) y fortificar (1200) aplican su efecto y su duración; el arma sube hasta 3 y se pierde al morir (comportamiento existente de `rules.ts`).
+- [x] Con el arma a nivel 3 se rompe roca (comportamiento existente de `WEAPON_STATS`).
+- [x] Fortificar convierte el anillo en roca, se mantiene roca hasta que `fortifyTicks` llega a 0 y entonces se reconstruye como ladrillo; nunca marca `baseBrickDamaged`.
+- [x] Al fortificar y al reconstruir, un sub-bloque del anillo ocupado por un tanque queda vacío.
+- [x] La bomba elimina solo los enemigos vivos, sin puntos, `kills` ni `enemyKilled`, y no toca `spawns`.
+- [x] La vida suma 1 sin emitir `extraLife`.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -115,3 +115,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-16 — Implementada recogida/efectos de power-ups, `baseRingSubs` y tests (T07-02).

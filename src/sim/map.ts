@@ -73,15 +73,24 @@ export function baseSubs(): { x: number; y: number }[] {
   ];
 }
 
-/** Rodea la base con un anillo de `terrain` (ladrillo normal, roca con el power-up). */
-export function fortifyBase(map: TileMap, terrain: Terrain): void {
+/** Los 8 sub-bloques del anillo de la base, en orden: y ascendente y luego x ascendente. */
+export function baseRingSubs(): { x: number; y: number }[] {
   const bx = BASE_CELL.x * 2;
   const by = BASE_CELL.y * 2;
+  const subs: { x: number; y: number }[] = [];
   for (let sy = by - 1; sy <= by + 1; sy++) {
     for (let sx = bx - 1; sx <= bx + 2; sx++) {
       const isBase = sx >= bx && sx <= bx + 1 && sy >= by;
-      if (!isBase) setTile(map, sx, sy, terrain);
+      if (!isBase) subs.push({ x: sx, y: sy });
     }
+  }
+  return subs;
+}
+
+/** Rodea la base con un anillo de `terrain` (ladrillo normal, roca con el power-up). */
+export function fortifyBase(map: TileMap, terrain: Terrain): void {
+  for (const sub of baseRingSubs()) {
+    setTile(map, sub.x, sub.y, terrain);
   }
 }
 
