@@ -1,6 +1,6 @@
 # Fase 06 — Reglas y flujo de partida
 
-> **Estado**: ⬜ Pendiente · **Depende de**: 05 · **Última revisión**: 2026-12-14
+> **Estado**: ✅ Hecho · **Depende de**: 05 · **Última revisión**: 2026-12-16
 
 ## Objetivo
 
@@ -56,18 +56,33 @@ Iconos de enemigos pendientes (fase 05), «I-P» con las vidas de reserva, una b
 
 Clave `battletanks.hiScore` en `localStorage`, con `try/catch` (el modo privado puede lanzar excepciones).
 
-## Tareas
+## Tareas atómicas
 
-- [ ] Puntos, `kills` y vida extra en `rules.ts`
-- [ ] Victoria y derrota con retardos; retirar el `status = 'lost'` provisional
-- [ ] `PlayerSeed` y la nueva firma de `createState` (actualizar los tests existentes)
-- [ ] `Campaign` y el encadenado de niveles
-- [ ] Escenas `StageIntro`, `Tally` y `GameOver`; menú del título
-- [ ] Pausa y confirmación de salida
-- [ ] Fuente bitmap
-- [ ] HUD definitivo
-- [ ] Récord
-- [ ] Tests
+Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). La columna *Estado* se actualiza al fusionar el PR.
+
+| Ficha | Contenido | Tipo | Depende de | Estado |
+| --- | --- | --- | --- | --- |
+| [T06-01](../tasks/T06-01-contrato-estado-campana.md) | Contrato de estado y campaña | contrato | — | ✅ |
+| [T06-02](../tasks/T06-02-reglas-puntuacion-retardos.md) | Reglas: puntuación y retardos | secuencial | T06-01 | ✅ |
+| [T06-03](../tasks/T06-03-campana-hiscore.md) | Campaña y récord | paralela | T06-01 | ✅ |
+| [T06-04](../tasks/T06-04-fuente-bitmap.md) | Fuente bitmap 8×8 | paralela | — | ✅ |
+| [T06-05](../tasks/T06-05-hud-definitivo.md) | HUD definitivo | paralela | T06-01 | ✅ |
+| [T06-06](../tasks/T06-06-escena-recuento.md) | Escena de recuento | paralela | T06-01, T06-03, T06-04 | ✅ |
+| [T06-07](../tasks/T06-07-escenas-intro-gameover-titulo.md) | Intro, game over y título | paralela | T06-03, T06-04 | ✅ |
+| [T06-08](../tasks/T06-08-integracion-flujo-juego.md) | Integración del flujo de juego | secuencial | T06-02, T06-03, T06-05, T06-06, T06-07 | ✅ |
+
+### Lista original
+
+- [x] Puntos, `kills` y vida extra en `rules.ts`
+- [x] Victoria y derrota con retardos; retirar el `status = 'lost'` provisional
+- [x] `PlayerSeed` y la nueva firma de `createState` (actualizar los tests existentes)
+- [x] `Campaign` y el encadenado de niveles
+- [x] Escenas `StageIntro`, `Tally` y `GameOver`; menú del título
+- [x] Pausa y confirmación de salida
+- [x] Fuente bitmap
+- [x] HUD definitivo
+- [x] Récord
+- [x] Tests
 
 ## Criterios de aceptación
 
@@ -100,3 +115,4 @@ Ninguna.
 
 - 2026-12-15 — Preguntas abiertas resueltas (bonificación por anillo de base intacto; sin continuar tras game over).
 - 2026-12-14 — Documento creado.
+- 2026-12-16 — Fase cerrada: T06-01…08 fusionadas y criterios comprobados.

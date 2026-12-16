@@ -71,14 +71,14 @@ tests/                    Vitest sobre sim/ y levels/
 
 ## Fases de implementación
 
-Estado: fases 1, 2 y 3 completadas. Siguiente: fase 4 (disparos y destrucción). Cada fase enlaza a su plan detallado.
+Estado: fases 1 a 6 completadas. Siguiente: fase 7 (power-ups y terreno completo). Cada fase enlaza a su plan detallado.
 
-1. **[Andamiaje](phases/01-andamiaje.md)** ✅: Vite + TypeScript estricto + Vitest; canvas escalado; bucle de paso fijo; gestor de escenas; RNG; esqueleto de todos los módulos. (Pendiente: ESLint/Prettier.)
+1. **[Andamiaje](phases/01-andamiaje.md)** ✅: Vite + TypeScript estricto + Vitest; canvas escalado; bucle de paso fijo; gestor de escenas; RNG; esqueleto de todos los módulos.
 2. **[Mapa y render](phases/02-mapa-render.md)** ✅: formato de nivel, atlas de sprites procedural (ladrillo y roca primero), dibujo del terreno de un nivel de prueba.
 3. **[Tanque del jugador](phases/03-tanque-jugador.md)** ✅: entrada de teclado → `InputCmd`, movimiento con alineación a rejilla, colisión con terreno y límites.
-4. **[Disparos y destrucción](phases/04-disparos.md)**: balas, daño por cuartos al ladrillo, roca indestructible, colisión bala-bala, base destruible, explosiones.
-5. **[Enemigos](phases/05-enemigos.md)**: spawner, 4 tipos, IA, colisiones tanque-tanque, daño al jugador, vidas y reaparición.
-6. **[Reglas y flujo](phases/06-reglas-flujo.md)**: victoria/derrota, HUD, escenas de título, intro de nivel, recuento, game over, pausa, récord.
+4. **[Disparos y destrucción](phases/04-disparos.md)** ✅: balas, daño por cuartos al ladrillo, roca indestructible, colisión bala-bala, base destruible, explosiones.
+5. **[Enemigos](phases/05-enemigos.md)** ✅: spawner, 4 tipos, IA, colisiones tanque-tanque, daño al jugador, vidas y reaparición.
+6. **[Reglas y flujo](phases/06-reglas-flujo.md)** ✅: victoria/derrota, HUD, escenas de título, intro de nivel, recuento, game over, pausa, récord.
 7. **[Power-ups](phases/07-powerups.md)**: los 6 efectos + niveles de arma (incluido romper roca) + agua/arbustos/hielo completos.
 8. **[Audio](phases/08-audio.md)**: efectos sintetizados y música propia, enlazados a los eventos de la simulación; control de volumen.
 9. **[Editor de niveles](phases/09-editor.md)**: pintar, probar, guardar en `localStorage`, importar/exportar JSON; selección de niveles propios desde el título.

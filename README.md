@@ -6,9 +6,8 @@ Es un juego original dentro del género clásico de «tanques en rejilla con mur
 
 Online Test: https://juan0810.github.io/BattleTanks/
 
-> **Estado: en desarrollo (fases 1–4 de 10 completadas).**
-> Hoy funciona: pantalla de título, nivel 1 con todo el terreno, y el tanque del jugador se mueve (alineación a la rejilla, colisiones, hielo, escudo al aparecer) y dispara: rompe ladrillo, la roca resiste, hay explosiones y chispas, y destruir la base termina la partida.
-> Todavía **no** aparecen enemigos. Consulta la [hoja de ruta](#hoja-de-ruta).
+> **Estado: en desarrollo (fases 1–6 de 10 completadas).**
+> Hoy funciona el bucle completo: título, intro de nivel, partida con los 20 enemigos y sus 4 tipos, oleadas, IA, vidas y reaparición, puntuación con vida extra, recuento, campaña encadenada, pausa, game over y récord guardado en `localStorage`. Hay 1 nivel jugable (el 2–10 llegan en la fase 10); los power-ups todavía no están implementados (fase 7). Consulta la [hoja de ruta](#hoja-de-ruta).
 
 ## Índice
 
@@ -61,8 +60,8 @@ Los muros de ladrillo se rompen a trozos con los disparos, así que el mapa camb
 | Disparar | `Espacio` o `J` |
 | Empezar partida (en el título) | `Enter` |
 | Abrir el editor (en el título) | `E` |
-| Volver al título | `Esc` |
-| Pausa | `P` *(pendiente, fase 6)* |
+| Volver al título | `Esc` (pide confirmación en partida) |
+| Pausa | `P` |
 
 El tanque se mueve en 4 direcciones, sin diagonales; si mantienes dos pulsadas, manda la última.
 
@@ -107,7 +106,7 @@ Su comportamiento cambia a lo largo del nivel: primero deambulan, después persi
 
 ## Power-ups
 
-Aparecen en una posición aleatoria del campo y desaparecen si no los recoges a tiempo. Cada uno suma 500 puntos.
+*(Pendiente, fase 7.)* Aparecen en una posición aleatoria del campo y desaparecen si no los recoges a tiempo. Cada uno suma 500 puntos.
 
 | Power-up | Efecto |
 | --- | --- |
@@ -163,17 +162,17 @@ src/
     map.ts           rejilla 26×26, colisiones, daño al terreno, anillo de la base
     tank.ts          aparición, movimiento, colisiones y disparo
     bullet.ts        balas y colisiones
-    spawner.ts       aparición de enemigos (pendiente)
-    ai.ts            IA enemiga (pendiente)
+    spawner.ts       aparición de enemigos
+    ai.ts            IA enemiga
     powerups.ts      power-ups (pendiente)
-    rules.ts         puntuación, vidas, victoria/derrota (pendiente)
+    rules.ts         puntuación, vidas, victoria/derrota
   render/
     layout.ts        resolución lógica (256×224) y posición del campo y el HUD
     sprites.ts       sprites generados por código (terreno, base, tanques, balas)
     renderer.ts      dibuja el estado por capas
     effects.ts       explosiones y chispas (fuera de la simulación)
     hud.ts           enemigos restantes, vidas, puntuación
-    font.ts          texto (provisional; falta la fuente bitmap)
+    font.ts          fuente bitmap 8×8 propia
   input/
     keyboard.ts      teclado → InputCmd
   audio/
@@ -186,7 +185,12 @@ src/
     builtin/         niveles de la campaña
   scenes/
     titleScene.ts    pantalla de título
+    stageIntroScene.ts  intro de nivel
     gameScene.ts     partida
+    tallyScene.ts    recuento de fin de nivel
+    gameOverScene.ts pantalla de fin de partida
+  campaign.ts        estado que pasa de un nivel al siguiente
+  hiscore.ts         récord en localStorage
   editor/
     editor.ts        editor de niveles (pendiente)
 tests/               Vitest
@@ -240,8 +244,8 @@ El plan detallado de cada fase, las decisiones de diseño (ADR) y el tablero de 
 | 2 | Mapa y render: formato de nivel, sprites de terreno, dibujo del campo | ✅ Hecho |
 | 3 | Tanque del jugador: movimiento, alineación a rejilla, colisiones | ✅ Hecho |
 | 4 | Disparos y destrucción del terreno, base destruible, explosiones | ✅ Hecho |
-| 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | En curso |
-| 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | Pendiente |
+| 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | ✅ Hecho |
+| 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | ✅ Hecho |
 | 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | Pendiente |
 | 8 | Audio: efectos definitivos y música propia | Pendiente |
 | 9 | Editor de niveles | Pendiente |

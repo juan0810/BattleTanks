@@ -1,6 +1,6 @@
 # ADR-0008: Velocidades en punto fijo (1/16 px)
 
-- **Estado**: Propuesta (validar en la fase 05)
+- **Estado**: Aceptada (validada en la fase 05, 2026-12-16)
 - **Fecha**: 2026-12-14
 - **Fases afectadas**: 04, 05
 

@@ -1,6 +1,6 @@
 # Fase 05 — Enemigos e IA
 
-> **Estado**: 🟡 En curso · **Depende de**: 04 · **Última revisión**: 2026-12-15
+> **Estado**: ✅ Hecho · **Depende de**: 04 · **Última revisión**: 2026-12-16
 
 ## Objetivo
 
@@ -74,28 +74,28 @@ Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). L
 
 | Ficha | Contenido | Tipo | Depende de | Estado |
 | --- | --- | --- | --- | --- |
-| [T05-01](../tasks/T05-01-contrato-enemigos.md) | Campos nuevos, `ENEMY_STATS`, `spawnEnemy`, punto fijo, disparo enemigo | contrato | — | ⬜ |
-| [T05-02](../tasks/T05-02-spawner.md) | Spawner: intervalo, máximo 4, rotación, estrella, portadores | paralela | T05-01 | ⬜ |
-| [T05-03](../tasks/T05-03-ia.md) | IA: modos, cambio de dirección, disparo, congelación | paralela | T05-01 | ⬜ |
-| [T05-04](../tasks/T05-04-vidas.md) | Muerte, reaparición y derrota por vidas | paralela | T05-01 | ⬜ |
-| [T05-05](../tasks/T05-05-sprites-enemigos.md) | Sprites por tipo, blindado por `hp`, portador parpadeante | paralela | T05-01 | ⬜ |
-| [T05-06](../tasks/T05-06-estrella-hud.md) | Estrella de aparición y HUD (iconos y vidas de reserva) | secuencial | T05-05 | ⬜ |
-| [T05-07](../tasks/T05-07-partida-completa.md) | Tests de integración: partida completa y determinismo | final | T05-02, T05-03, T05-04 | ⬜ |
+| [T05-01](../tasks/T05-01-contrato-enemigos.md) | Campos nuevos, `ENEMY_STATS`, `spawnEnemy`, punto fijo, disparo enemigo | contrato | — | ✅ |
+| [T05-02](../tasks/T05-02-spawner.md) | Spawner: intervalo, máximo 4, rotación, estrella, portadores | paralela | T05-01 | ✅ |
+| [T05-03](../tasks/T05-03-ia.md) | IA: modos, cambio de dirección, disparo, congelación | paralela | T05-01 | ✅ |
+| [T05-04](../tasks/T05-04-vidas.md) | Muerte, reaparición y derrota por vidas | paralela | T05-01 | ✅ |
+| [T05-05](../tasks/T05-05-sprites-enemigos.md) | Sprites por tipo, blindado por `hp`, portador parpadeante | paralela | T05-01 | ✅ |
+| [T05-06](../tasks/T05-06-estrella-hud.md) | Estrella de aparición y HUD (iconos y vidas de reserva) | secuencial | T05-05 | ✅ |
+| [T05-07](../tasks/T05-07-partida-completa.md) | Tests de integración: partida completa y determinismo | final | T05-02, T05-03, T05-04 | ✅ |
 
 **Cierre de la fase** (lo hacemos nosotros): jugar en `npm run dev` y comprobar los criterios de aceptación, pasar [ADR-0008](../decisions/0008-velocidades-punto-fijo.md) a *Aceptada* (o ajustarlo) y poner la fase en ✅ aquí, en el tablero de `docs/README.md` y en la hoja de ruta del README principal.
 
 ### Lista original
 
-- [ ] Punto fijo: `moveAcc` en `Tank` y `moveTank` con acumulador (sin romper los tests de la fase 03)
-- [ ] `sim/enemies.ts` con `ENEMY_STATS` y `spawnEnemy`
-- [ ] Spawner con apariciones en `state.spawns` y rotación de puntos
-- [ ] IA: modos, cambio de dirección, disparo por probabilidad y por alineación
-- [ ] Disparo enemigo reutilizando `tryFire` con las estadísticas del tipo
-- [ ] Muerte, reaparición y derrota por vidas
-- [ ] Portadores (números 4, 11 y 18) y su parpadeo
-- [ ] Sprites por tipo, estrella de aparición, iconos en el HUD
-- [ ] Tests
-- [ ] Pasar [ADR-0008](../decisions/0008-velocidades-punto-fijo.md) a *Aceptada* (o ajustarlo)
+- [x] Punto fijo: `moveAcc` en `Tank` y `moveTank` con acumulador (sin romper los tests de la fase 03)
+- [x] `sim/enemies.ts` con `ENEMY_STATS` y `spawnEnemy`
+- [x] Spawner con apariciones en `state.spawns` y rotación de puntos
+- [x] IA: modos, cambio de dirección, disparo por probabilidad y por alineación
+- [x] Disparo enemigo reutilizando `tryFire` con las estadísticas del tipo
+- [x] Muerte, reaparición y derrota por vidas
+- [x] Portadores (números 4, 11 y 18) y su parpadeo
+- [x] Sprites por tipo, estrella de aparición, iconos en el HUD
+- [x] Tests
+- [x] Pasar [ADR-0008](../decisions/0008-velocidades-punto-fijo.md) a *Aceptada* (o ajustarlo)
 
 ## Criterios de aceptación
 
@@ -118,7 +118,7 @@ Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). L
 
 ## Decisiones
 
-- [ADR-0008](../decisions/0008-velocidades-punto-fijo.md) (validar aquí).
+- [ADR-0008](../decisions/0008-velocidades-punto-fijo.md) (validada en la fase 05, 2026-12-16).
 - La aparición de enemigos va en la simulación: excepción documentada en [ADR-0009](../decisions/0009-efectos-fuera-de-sim.md).
 
 ## Preguntas abiertas
@@ -142,3 +142,4 @@ Ninguna.
 
 - 2026-12-14 — Documento creado.
 - 2026-12-15 — Preguntas abiertas cerradas y fase troceada en las tareas atómicas T05-01…07. Se fijan los campos nuevos de `Tank` y `GameState`, y `SPAWN_INTERVAL = 190` hasta la fase 06.
+- 2026-12-16 — Fase cerrada: T05-01…07 fusionadas, criterios comprobados y ADR-0008 aceptada.
