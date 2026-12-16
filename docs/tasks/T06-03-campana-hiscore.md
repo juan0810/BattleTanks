@@ -1,6 +1,6 @@
 # T06-03 — Campaña y récord
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -82,11 +82,11 @@ export function saveHiScore(score: number): void;
 
 ## Criterios de aceptación
 
-- [ ] `campaignAfterWin` conserva vidas/puntos/arma, resetea implícitamente kills (no están en PlayerSeed), incrementa levelIndex y aplica la bonificación solo cuando `baseBrickDamaged` es false.
-- [ ] `campaignAfterLoss` vuelve a nivel 0 con valores iniciales y mantiene hiScore.
-- [ ] `campaignLevel` cicla la lista de niveles.
-- [ ] `loadHiScore/saveHiScore` toleran errores de storage.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] `campaignAfterWin` conserva vidas/puntos/arma, resetea implícitamente kills (no están en PlayerSeed), incrementa levelIndex y aplica la bonificación solo cuando `baseBrickDamaged` es false.
+- [x] `campaignAfterLoss` vuelve a nivel 0 con valores iniciales y mantiene hiScore.
+- [x] `campaignLevel` cicla la lista de niveles.
+- [x] `loadHiScore/saveHiScore` toleran errores de storage.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -117,3 +117,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-16 — Implementados helpers de campaña/récord y tests; verificación completa en verde.
