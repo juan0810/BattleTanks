@@ -1,5 +1,6 @@
 # T09-01 — Modelo del editor: pincel, espejo, zonas protegidas y deshacer
 
+
 > **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
