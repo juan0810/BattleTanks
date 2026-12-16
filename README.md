@@ -6,8 +6,8 @@ Es un juego original dentro del género clásico de «tanques en rejilla con mur
 
 Online Test: https://juan0810.github.io/BattleTanks/
 
-> **Estado: en desarrollo (fases 1–6 de 10 completadas).**
-> Hoy funciona el bucle completo: título, intro de nivel, partida con los 20 enemigos y sus 4 tipos, oleadas, IA, vidas y reaparición, puntuación con vida extra, recuento, campaña encadenada, pausa, game over y récord guardado en `localStorage`. Hay 1 nivel jugable (el 2–10 llegan en la fase 10); los power-ups todavía no están implementados (fase 7). Consulta la [hoja de ruta](#hoja-de-ruta).
+> **Estado: en desarrollo (fases 1–7 de 10 completadas).**
+> Hoy funciona el bucle completo: título, intro de nivel, partida con los 20 enemigos y sus 4 tipos, oleadas, IA, vidas y reaparición, puntuación con vida extra, recuento, campaña encadenada, pausa, game over y récord guardado en `localStorage`. También están los 6 power-ups con sus iconos, agua animada y parpadeo de la fortificación. Hay 1 nivel jugable (el 2–10 llegan en la fase 10). Consulta la [hoja de ruta](#hoja-de-ruta).
 
 ## Índice
 
@@ -106,7 +106,7 @@ Su comportamiento cambia a lo largo del nivel: primero deambulan, después persi
 
 ## Power-ups
 
-*(Pendiente, fase 7.)* Aparecen en una posición aleatoria del campo y desaparecen si no los recoges a tiempo. Cada uno suma 500 puntos.
+Aparecen en una posición aleatoria del campo y desaparecen si no los recoges a tiempo. Cada uno suma 500 puntos.
 
 | Power-up | Efecto |
 | --- | --- |
@@ -164,12 +164,13 @@ src/
     bullet.ts        balas y colisiones
     spawner.ts       aparición de enemigos
     ai.ts            IA enemiga
-    powerups.ts      power-ups (pendiente)
+    powerups.ts      aparición, recogida y efectos de los power-ups
     rules.ts         puntuación, vidas, victoria/derrota
   render/
     layout.ts        resolución lógica (256×224) y posición del campo y el HUD
     sprites.ts       sprites generados por código (terreno, base, tanques, balas)
     renderer.ts      dibuja el estado por capas
+    visuals.ts       lógica pura de animación (agua, parpadeo y fortificación)
     effects.ts       explosiones y chispas (fuera de la simulación)
     hud.ts           enemigos restantes, vidas, puntuación
     font.ts          fuente bitmap 8×8 propia
@@ -246,7 +247,7 @@ El plan detallado de cada fase, las decisiones de diseño (ADR) y el tablero de 
 | 4 | Disparos y destrucción del terreno, base destruible, explosiones | ✅ Hecho |
 | 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | ✅ Hecho |
 | 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | ✅ Hecho |
-| 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | En curso |
+| 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | ✅ Hecho |
 | 8 | Audio: efectos definitivos y música propia | Pendiente |
 | 9 | Editor de niveles | Pendiente |
 | 10 | Contenido y pulido: 10 niveles, dificultad, partículas | Pendiente |

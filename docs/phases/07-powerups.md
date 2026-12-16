@@ -1,6 +1,6 @@
 # Fase 07 — Power-ups y terreno completo
 
-> **Estado**: 🟡 En curso · **Depende de**: 05 (y 06 para los puntos) · **Última revisión**: 2026-12-16
+> **Estado**: ✅ Hecho · **Depende de**: 05 (y 06 para los puntos) · **Última revisión**: 2026-12-16
 
 ## Objetivo
 
@@ -60,19 +60,19 @@ Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). L
 
 | Ficha | Contenido | Tipo | Depende de | Estado |
 | --- | --- | --- | --- | --- |
-| [T07-01](../tasks/T07-01-aparicion-portador.md) | Aparición al primer impacto, sustitución y caducidad | secuencial | — | ⬜ |
-| [T07-02](../tasks/T07-02-recogida-efectos.md) | Recogida, puntos y los 6 efectos | secuencial | T07-01 | ⬜ |
-| [T07-03](../tasks/T07-03-iconos-agua-parpadeo.md) | Iconos, agua animada y parpadeo de fortificación | paralela | — | ⬜ |
+| [T07-01](../tasks/T07-01-aparicion-portador.md) | Aparición al primer impacto, sustitución y caducidad | secuencial | — | ✅ |
+| [T07-02](../tasks/T07-02-recogida-efectos.md) | Recogida, puntos y los 6 efectos | secuencial | T07-01 | ✅ |
+| [T07-03](../tasks/T07-03-iconos-agua-parpadeo.md) | Iconos, agua animada y parpadeo de fortificación | paralela | — | ✅ |
 
 ### Lista original
 
-- [ ] Aparición al primer impacto del portador
-- [ ] Caducidad y parpadeo
-- [ ] Recogida por el jugador + puntos
-- [ ] Los 6 efectos y sus temporizadores
-- [ ] Parpadeo y fin de la fortificación
-- [ ] Iconos y agua animada
-- [ ] Tests
+- [x] Aparición al primer impacto del portador
+- [x] Caducidad y parpadeo
+- [x] Recogida por el jugador + puntos
+- [x] Los 6 efectos y sus temporizadores
+- [x] Parpadeo y fin de la fortificación
+- [x] Iconos y agua animada
+- [x] Tests
 
 ## Criterios de aceptación
 
@@ -112,3 +112,4 @@ Ninguna.
 
 - 2026-12-16 — Preguntas abiertas cerradas, diseño actualizado y fase troceada en T07-01…03.
 - 2026-12-14 — Documento creado.
+- 2026-12-16 — Fase cerrada: T07-01…03 fusionadas y criterios comprobados.

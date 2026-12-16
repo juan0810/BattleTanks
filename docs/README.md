@@ -32,13 +32,13 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 | 04 | [Disparos y destrucción](phases/04-disparos.md) | ✅ | 03 | — |
 | 05 | [Enemigos e IA](phases/05-enemigos.md) | ✅ | 04 | — |
 | 06 | [Reglas y flujo de partida](phases/06-reglas-flujo.md) | ✅ | 05 | — |
-| 07 | [Power-ups y terreno completo](phases/07-powerups.md) | 🟡 | 06 | Lanzar T07-01 y T07-03 |
+| 07 | [Power-ups y terreno completo](phases/07-powerups.md) | ✅ | 06 | — |
 | 08 | [Audio](phases/08-audio.md) | ⬜ | 04 | Ruido y efectos definitivos |
 | 09 | [Editor de niveles](phases/09-editor.md) | ⬜ | 06 | Modelo del editor y ratón |
 | 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | ⬜ | 06–09 | 10 niveles y despliegue |
 | 11 | [Online 2 jugadores](phases/11-online.md) | 💤 | 06 | Prototipo de lockstep |
 
-Orden recomendado: 07 → 08 → 09 → 10. La fase 08 (audio) puede hacerse en paralelo con la 07, porque solo depende de los eventos de la simulación.
+Orden recomendado: 08 → 09 → 10.
 
 ## Cómo trabajar con estos documentos
 
