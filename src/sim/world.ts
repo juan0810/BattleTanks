@@ -7,10 +7,22 @@ import { updatePowerUps } from './powerups';
 import { updateRules } from './rules';
 import { updateSpawner } from './spawner';
 import { spawnPlayerTank, updateTank } from './tank';
-import { NO_INPUT, START_LIVES, Terrain, type GameState, type InputCmd, type SimEvent } from './types';
+import {
+  NO_INPUT,
+  Terrain,
+  type GameState,
+  type InputCmd,
+  type PlayerSeed,
+  type SimEvent,
+} from './types';
 
-/** Crea el estado inicial de un nivel. `playerCount` deja la puerta abierta a 2 jugadores. */
-export function createState(level: LevelData, seed: number, playerCount = 1): GameState {
+/** Crea el estado inicial de un nivel. */
+export function createState(
+  level: LevelData,
+  seed: number,
+  seeds: PlayerSeed[],
+  levelIndex = 0,
+): GameState {
   const map = createMap(levelToTiles(level));
   fortifyBase(map, Terrain.Brick);
   const state: GameState = {
@@ -32,10 +44,21 @@ export function createState(level: LevelData, seed: number, playerCount = 1): Ga
     freezeTicks: 0,
     fortifyTicks: 0,
     nextId: 1,
+    levelIndex,
+    endTicks: -1,
+    gameOverTicks: -1,
+    baseBrickDamaged: false,
   };
-  for (let i = 0; i < playerCount; i++) {
-    state.players.push({ lives: START_LIVES, score: 0, weaponLevel: 0, tankId: null, respawnTicks: 0 });
-    spawnPlayerTank(state, i);
+  for (const seedState of seeds) {
+    state.players.push({
+      lives: seedState.lives,
+      score: seedState.score,
+      weaponLevel: seedState.weaponLevel,
+      tankId: null,
+      respawnTicks: 0,
+      kills: { basic: 0, fast: 0, rapid: 0, armored: 0 },
+    });
+    spawnPlayerTank(state, state.players.length - 1);
   }
   return state;
 }
