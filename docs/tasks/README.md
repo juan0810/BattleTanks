@@ -84,5 +84,15 @@ Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 | [T08-02 Secuenciador y las cuatro piezas](T08-02-musica.md) | 08 | secuencial | T08-01 |
 | [T08-03 Motor, volumen, silencio y persistencia](T08-03-motor-volumen.md) | 08 | secuencial | T08-02 |
 | [T08-04 Integración del audio en las escenas](T08-04-integracion-escenas.md) | 08 | final | T08-01, T08-02, T08-03 |
+| [T09-01 Modelo del editor: pincel, espejo, zonas protegidas y deshacer](T09-01-modelo-editor.md) | 09 | contrato | — |
+| [T09-02 Oleada determinista y conversión a `LevelData`](T09-02-oleada-y-nivel.md) | 09 | secuencial | T09-01 |
+| [T09-03 Entrada: ratón escalado y atajos con Ctrl](T09-03-entrada-raton-ctrl.md) | 09 | contrato | — |
+| [T09-04 Escena del editor: rejilla, cursor y pintado](T09-04-escena-pintado.md) | 09 | secuencial | T09-01, T09-03 |
+| [T09-05 Panel lateral: paleta, pincel y espejo](T09-05-panel-paleta.md) | 09 | secuencial | T09-04 |
+| [T09-06 Editor de la oleada](T09-06-editor-oleada.md) | 09 | secuencial | T09-02, T09-05 |
+| [T09-07 Diálogos HTML: texto, elección y portapapeles](T09-07-dialogos-html.md) | 09 | paralela | — |
+| [T09-08 Guardar, cargar, importar, exportar y aviso de cambios sin guardar](T09-08-guardar-cargar-json.md) | 09 | secuencial | T09-06, T09-07 |
+| [T09-09 Probar y volver: `GameScene` en modo prueba](T09-09-probar-volver.md) | 09 | contrato | T09-08 |
+| [T09-10 Lista de niveles propios en el título](T09-10-niveles-propios-titulo.md) | 09 | final | T09-08 |
 
 El estado de cada ficha está en su cabecera, y el de la fase, en la tabla «Tareas atómicas» de la fase.
