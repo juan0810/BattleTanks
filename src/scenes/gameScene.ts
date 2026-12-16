@@ -1,43 +1,128 @@
 import type { App } from '../app';
+import type { Campaign } from '../campaign';
+import { campaignAfterLoss, campaignAfterWin, campaignLevel, campaignSeeds, campaignWithHiScore } from '../campaign';
 import type { Scene } from '../core/scenes';
+import { BUILTIN_LEVELS } from '../levels/builtin';
 import type { LevelData } from '../levels/format';
+import { saveHiScore } from '../hiscore';
 import { EffectsLayer } from '../render/effects';
+import { drawText } from '../render/font';
 import { FIELD_X, FIELD_Y } from '../render/layout';
-import { START_LIVES, type GameState } from '../sim/types';
 import { createState, step } from '../sim/world';
+import type { GameState } from '../sim/types';
+import { GameOverScene } from './gameOverScene';
+import { StageIntroScene } from './stageIntroScene';
+import { TallyScene } from './tallyScene';
 import { TitleScene } from './titleScene';
 
 /**
  * Partida en curso: alimenta la simulación con la entrada del teclado
  * y reparte los eventos al audio y a los efectos visuales.
- * PENDIENTE (fase 6): pausa, intro de nivel, recuento y game over.
  */
 export class GameScene implements Scene {
   private readonly state: GameState;
   private readonly effects = new EffectsLayer();
+  private paused = false;
+  private confirmExit = false;
+  private blink = 0;
+  private ended = false;
 
   constructor(
     private readonly app: App,
+    private readonly campaign: Campaign,
     level: LevelData,
     seed: number = Date.now(),
   ) {
-    this.state = createState(level, seed, [{ lives: START_LIVES, score: 0, weaponLevel: 0 }]);
+    this.state = createState(level, seed, campaignSeeds(campaign), campaign.levelIndex);
   }
 
   update(): void {
-    const { keyboard, scenes, audio } = this.app;
-    if (keyboard.consume('Escape')) {
-      scenes.change(new TitleScene(this.app));
+    const { keyboard } = this.app;
+    if (this.ended) return;
+    this.blink++;
+
+    if (this.confirmExit) {
+      if (keyboard.consume('Enter')) {
+        this.app.scenes.change(new TitleScene(this.app));
+        return;
+      }
+      if (keyboard.consume('Escape')) this.confirmExit = false;
       return;
     }
+
+    if (keyboard.consume('Escape')) {
+      this.confirmExit = true;
+      return;
+    }
+    if (keyboard.consume('KeyP')) {
+      this.paused = !this.paused;
+      return;
+    }
+    if (this.paused) return;
+
     const events = step(this.state, [keyboard.sample()]);
-    audio.handle(events);
+    this.app.audio.handle(events);
     this.effects.handle(events);
     this.effects.update();
+
+    if (this.state.status === 'won') this.finishWon();
+    else if (this.state.status === 'lost') this.finishLost();
+  }
+
+  private finishWon(): void {
+    this.ended = true;
+    const wonCampaign = campaignAfterWin(this.campaign, this.state);
+    const withScore = campaignWithHiScore(wonCampaign, this.state);
+    const hiScore = Math.max(withScore.hiScore, ...wonCampaign.players.map((p) => p.score));
+    const finalCampaign = { ...withScore, hiScore };
+    saveHiScore(finalCampaign.hiScore);
+    this.app.scenes.change(
+      new TallyScene(this.app, this.state, {
+        won: true,
+        onDone: () => {
+          const nextLevel = campaignLevel(finalCampaign, BUILTIN_LEVELS);
+          this.app.scenes.change(
+            new StageIntroScene(this.app, finalCampaign.levelIndex, () => {
+              this.app.scenes.change(new GameScene(this.app, finalCampaign, nextLevel));
+            }),
+          );
+        },
+      }),
+    );
+  }
+
+  private finishLost(): void {
+    this.ended = true;
+    const prevHi = this.campaign.hiScore;
+    const withScore = campaignWithHiScore(this.campaign, this.state);
+    saveHiScore(withScore.hiScore);
+    const score = this.state.players[0]?.score ?? 0;
+    const reset = campaignAfterLoss(withScore);
+    this.app.scenes.change(
+      new TallyScene(this.app, this.state, {
+        won: false,
+        onDone: () => {
+          this.app.scenes.change(
+            new GameOverScene(this.app, score, withScore.hiScore, score > prevHi, () => {
+              this.app.scenes.change(new TitleScene(this.app, reset.hiScore));
+            }),
+          );
+        },
+      }),
+    );
   }
 
   render(ctx: CanvasRenderingContext2D): void {
     this.app.renderer.draw(ctx, this.state);
     this.effects.draw(ctx, FIELD_X, FIELD_Y);
+    if (this.paused && !this.confirmExit && Math.floor(this.blink / 30) % 2 === 0) {
+      drawText(ctx, 'PAUSA', FIELD_X + 104, FIELD_Y + 100, '#ffffff', 'center');
+    }
+    if (this.confirmExit) {
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fillRect(FIELD_X, FIELD_Y + 88, 208, 32);
+      drawText(ctx, 'SALIR?', FIELD_X + 104, FIELD_Y + 94, '#e8c020', 'center');
+      drawText(ctx, 'ENTER/ESC', FIELD_X + 104, FIELD_Y + 106, '#ffffff', 'center');
+    }
   }
 }

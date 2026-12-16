@@ -1,6 +1,6 @@
 # T06-08 — Integración del flujo de juego
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -58,12 +58,12 @@ Title -> StageIntro -> Game -> (won) -> Tally -> StageIntro(siguiente nivel)
 
 ## Criterios de aceptación
 
-- [ ] Se puede jugar: título → intro → nivel → recuento → siguiente nivel.
-- [ ] Al perder: recuento → game over → título; la siguiente partida empieza en nivel 0 con score/vidas/arma iniciales.
-- [ ] Los puntos, vidas y arma pasan de nivel al ganar.
-- [ ] `P` pausa de verdad (el tick no avanza); al reanudar el estado sigue igual.
-- [ ] El récord se guarda y se muestra en el título.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] Se puede jugar: título → intro → nivel → recuento → siguiente nivel.
+- [x] Al perder: recuento → game over → título; la siguiente partida empieza en nivel 0 con score/vidas/arma iniciales.
+- [x] Los puntos, vidas y arma pasan de nivel al ganar.
+- [x] `P` pausa de verdad (el tick no avanza); al reanudar el estado sigue igual.
+- [x] El récord se guarda y se muestra en el título.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -88,3 +88,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-16 — Integrado flujo completo (título/intro/juego/recuento/game over), pausa con confirmación de salida y guardado de récord.
