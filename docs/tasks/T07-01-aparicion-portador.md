@@ -1,6 +1,6 @@
 # T07-01 — Aparición al primer impacto, sustitución y caducidad
 
-> **Estado**: ⬜ Pendiente · **Fase**: [07 — Power-ups y terreno completo](../phases/07-powerups.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [07 — Power-ups y terreno completo](../phases/07-powerups.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -59,12 +59,12 @@ Regla de `bullet.ts`:
 
 ## Criterios de aceptación
 
-- [ ] Un portador suelta un power-up al primer impacto que lo daña, sea básico o blindado, y muera o no con ese impacto; el segundo impacto no suelta otro.
-- [ ] El power-up creado está dentro del campo, alineado a 8 px y sin solapar la base ni su anillo.
-- [ ] Con la misma semilla, tipo, posición e id son deterministas.
-- [ ] Un nuevo power-up sustituye al anterior: nunca hay más de uno en `state.powerUps`.
-- [ ] `ttl` baja 1 por tick y el power-up desaparece al llegar a 0 sin emitir evento.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] Un portador suelta un power-up al primer impacto que lo daña, sea básico o blindado, y muera o no con ese impacto; el segundo impacto no suelta otro.
+- [x] El power-up creado está dentro del campo, alineado a 8 px y sin solapar la base ni su anillo.
+- [x] Con la misma semilla, tipo, posición e id son deterministas.
+- [x] Un nuevo power-up sustituye al anterior: nunca hay más de uno en `state.powerUps`.
+- [x] `ttl` baja 1 por tick y el power-up desaparece al llegar a 0 sin emitir evento.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -96,3 +96,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-16 — Implementada aparición al primer impacto, sustitución y caducidad (`spawnPowerUp`, `updatePowerUps`, hook en `bullet.ts`) con tests.
