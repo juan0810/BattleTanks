@@ -1,6 +1,7 @@
 import type { App } from './app';
 import { AudioBus } from './audio/audioBus';
 import { Music } from './audio/music';
+import { loadAudioSettings, saveAudioSettings, withMuted, withVolume } from './audio/settings';
 import { Synth } from './audio/synth';
 import { FixedLoop } from './core/loop';
 import { SceneManager } from './core/scenes';
@@ -27,9 +28,29 @@ window.addEventListener('resize', fitCanvas);
 fitCanvas();
 
 const synth = new Synth();
+const settings = loadAudioSettings();
+synth.setVolume(settings.volume);
+synth.setMuted(settings.muted);
 const keyboard = new Keyboard();
 keyboard.attach(window);
 window.addEventListener('keydown', () => synth.unlock(), { once: true });
+window.addEventListener('keydown', (event) => {
+  if (event.repeat) return;
+  const current = { volume: synth.getVolume(), muted: synth.isMuted() };
+  if (event.code === 'KeyM') {
+    const next = withMuted(current, !synth.isMuted());
+    synth.setMuted(next.muted);
+    saveAudioSettings(next);
+  } else if (event.code === 'Equal' || event.code === 'NumpadAdd') {
+    const next = withVolume(current, 0.1);
+    synth.setVolume(next.volume);
+    saveAudioSettings(next);
+  } else if (event.code === 'Minus' || event.code === 'NumpadSubtract') {
+    const next = withVolume(current, -0.1);
+    synth.setVolume(next.volume);
+    saveAudioSettings(next);
+  }
+});
 
 const app: App = {
   scenes: new SceneManager(),

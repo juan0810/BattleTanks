@@ -8,13 +8,18 @@ export interface MusicOutput {
   stop(): void;
 }
 
+export interface EngineOutput {
+  setEngine(moving: boolean): void;
+  stopEngine(): void;
+}
+
 /**
  * Traduce los eventos de la simulación a sonidos.
  * La simulación nunca toca el audio directamente: así sigue siendo determinista.
  */
 export class AudioBus {
   constructor(
-    private readonly synth: SoundSink,
+    private readonly synth: SoundSink & Partial<EngineOutput>,
     private readonly music: MusicOutput | null = null,
   ) {}
 
@@ -63,5 +68,13 @@ export class AudioBus {
 
   stopMusic(): void {
     this.music?.stop();
+  }
+
+  setEngine(moving: boolean): void {
+    this.synth.setEngine?.(moving);
+  }
+
+  stopEngine(): void {
+    this.synth.stopEngine?.();
   }
 }

@@ -9,7 +9,9 @@ interface Call {
 
 class FakeSynth implements SoundSink {
   readonly calls: Call[] = [];
+  readonly engine: boolean[] = [];
   stopped = 0;
+  engineStopped = 0;
 
   now(): number {
     return 0;
@@ -33,6 +35,14 @@ class FakeSynth implements SoundSink {
 
   noise(durationS: number, filterFreq: number, slideTo?: number, gain = 1): void {
     this.calls.push({ method: 'noise', args: [durationS, filterFreq, slideTo, gain] });
+  }
+
+  setEngine(moving: boolean): void {
+    this.engine.push(moving);
+  }
+
+  stopEngine(): void {
+    this.engineStopped += 1;
   }
 
   tones(): unknown[][] {
@@ -130,5 +140,15 @@ describe('AudioBus', () => {
     voice?.stop();
 
     expect(synth.stopped).toBe(1);
+  });
+
+  it('delega el motor en el sintetizador', () => {
+    const { audio, synth } = bus();
+    audio.setEngine(true);
+    audio.setEngine(false);
+    audio.stopEngine();
+
+    expect(synth.engine).toEqual([true, false]);
+    expect(synth.engineStopped).toBe(1);
   });
 });

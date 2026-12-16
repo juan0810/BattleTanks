@@ -1,6 +1,6 @@
 # T08-03 — Motor, volumen, silencio y persistencia
 
-> **Estado**: ⬜ Pendiente · **Fase**: [08 — Audio](../phases/08-audio.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [08 — Audio](../phases/08-audio.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -21,7 +21,7 @@ El tanque del jugador tiene un zumbido de motor que cambia al moverse, y `M`, `+
 - `src/audio/settings.ts` (nuevo): carga, guardado y cambios puros.
 - `src/audio/audioBus.ts`: delegar `setEngine`/`stopEngine`.
 - `src/main.ts`: cargar ajustes y atender `M`, `+` y `-`.
-- `tests/audioSettings.test.ts` (nuevo).
+- `tests/audioSettings.test.ts` (nuevo) y `tests/audio.test.ts` (delegación del motor).
 
 **No tocar**: `src/sim/`, `src/scenes/`, `tests/helpers.ts`.
 
@@ -66,12 +66,12 @@ Reglas:
 
 ## Criterios de aceptación
 
-- [ ] El motor cambia de tono al moverse y se para con `stopEngine`.
-- [ ] `M` silencia al momento y el estado se guarda.
-- [ ] `+` y `-` cambian el volumen y lo limitan.
-- [ ] Al recargar se recuperan volumen y silencio.
-- [ ] Un fallo de `localStorage` no rompe el juego.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] El motor cambia de tono al moverse y se para con `stopEngine`.
+- [x] `M` silencia al momento y el estado se guarda.
+- [x] `+` y `-` cambian el volumen y lo limitan.
+- [x] Al recargar se recuperan volumen y silencio.
+- [x] Un fallo de `localStorage` no rompe el juego.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -96,3 +96,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-16 — Implementada y verificada.

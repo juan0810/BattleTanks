@@ -33,12 +33,22 @@ interface ActiveVoice {
   end: number;
 }
 
+interface Engine {
+  osc: OscillatorNode;
+  lfo: OscillatorNode;
+  lfoGain: GainNode;
+  gain: GainNode;
+}
+
 export class Synth implements SoundSink {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private compressor: DynamicsCompressorNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private volume = 0.4;
+  private muted = false;
+  private engine: Engine | null = null;
+  private engineMoving = false;
   private readonly voices: ActiveVoice[] = [];
 
   /** Llamar desde un gesto del usuario (tecla o clic). */
@@ -55,14 +65,55 @@ export class Synth implements SoundSink {
     this.compressor.ratio.value = 12;
     this.compressor.attack.value = 0.003;
     this.compressor.release.value = 0.25;
-    this.master.gain.value = this.volume;
+    this.applyMasterGain();
     this.master.connect(this.compressor).connect(this.ctx.destination);
     this.noiseBuffer = this.createNoiseBuffer();
+    if (this.engineMoving) this.setEngine(true);
   }
 
   setVolume(v: number): void {
     this.volume = Math.max(0, Math.min(1, v));
-    if (this.master) this.master.gain.value = this.volume;
+    this.applyMasterGain();
+  }
+
+  getVolume(): number {
+    return this.volume;
+  }
+
+  isMuted(): boolean {
+    return this.muted;
+  }
+
+  setMuted(muted: boolean): void {
+    this.muted = muted;
+    this.applyMasterGain();
+  }
+
+  /** Motor continuo: grave cuando está parado y más agudo al moverse. */
+  setEngine(moving: boolean): void {
+    this.engineMoving = moving;
+    if (!this.ctx || !this.master) return;
+    if (!this.engine) this.createEngine();
+    if (!this.engine) return;
+    const t = this.ctx.currentTime;
+    this.engine.osc.frequency.setTargetAtTime(moving ? 78 : 55, t, 0.05);
+    this.engine.gain.gain.setTargetAtTime(moving ? 0.08 : 0.025, t, 0.05);
+  }
+
+  stopEngine(): void {
+    this.engineMoving = false;
+    if (!this.engine) return;
+    try {
+      this.engine.osc.stop();
+      this.engine.lfo.stop();
+    } catch {
+      // Ya estaba parado.
+    }
+    this.engine.osc.disconnect();
+    this.engine.lfo.disconnect();
+    this.engine.lfoGain.disconnect();
+    this.engine.gain.disconnect();
+    this.engine = null;
   }
 
   now(): number {
@@ -133,6 +184,29 @@ export class Synth implements SoundSink {
     source.start(t);
     source.stop(end);
     this.registerVoice(source, end);
+  }
+
+  private applyMasterGain(): void {
+    if (this.master) this.master.gain.value = this.muted ? 0 : this.volume;
+  }
+
+  private createEngine(): void {
+    if (!this.ctx || !this.master) return;
+    const osc = this.ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.value = 55;
+    const lfo = this.ctx.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.value = 5;
+    const lfoGain = this.ctx.createGain();
+    lfoGain.gain.value = 4;
+    lfo.connect(lfoGain).connect(osc.frequency);
+    const gain = this.ctx.createGain();
+    gain.gain.value = 0.025;
+    osc.connect(gain).connect(this.master);
+    osc.start();
+    lfo.start();
+    this.engine = { osc, lfo, lfoGain, gain };
   }
 
   private createNoiseBuffer(): AudioBuffer {
