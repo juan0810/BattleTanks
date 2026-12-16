@@ -8,8 +8,8 @@ Existen las escenas de intro de nivel y game over, y el título muestra el menú
 
 ## Depende de
 
-- T06-03
-- T06-04
+- T06-03 (`hiScore` en `localStorage`; ya hecha)
+- T06-04 (fuente bitmap con `¡ Ó É`; ya hecha)
 
 ## Contexto mínimo
 
@@ -24,11 +24,18 @@ Existen las escenas de intro de nivel y game over, y el título muestra el menú
 - `src/scenes/gameOverScene.ts` (nuevo)
 - `src/scenes/titleScene.ts`
 
-**No tocar**: `gameScene.ts` (se integra en T06-08), `sim/`.
+**No tocar**: `src/main.ts`, `src/editor/editor.ts`, `src/scenes/gameScene.ts` (los tres se adaptan en T06-08), `src/sim/`.
 
 ## Contrato
 
 ```ts
+export interface TitleOptions {
+  hiScore: number;
+  onStart: () => void;
+  onEditor: () => void;
+  onUserLevels: () => void;
+}
+
 export class StageIntroScene implements Scene {
   constructor(app: App, levelIndex: number, onDone: () => void);
 }
@@ -36,7 +43,13 @@ export class StageIntroScene implements Scene {
 export class GameOverScene implements Scene {
   constructor(app: App, score: number, hiScore: number, isNewHiScore: boolean, onDone: () => void);
 }
+
+export class TitleScene implements Scene {
+  constructor(app: App, opts?: TitleOptions);
+}
 ```
+
+`opts` es opcional a propósito: `main.ts`, `editor.ts` y `gameScene.ts` siguen construyendo `new TitleScene(app)` y esta ficha no los toca. El cableado real con la campaña y el récord llega en T06-08.
 
 StageIntro:
 - Fondo gris, texto `NIVEL {levelIndex + 1}` centrado.
@@ -49,15 +62,19 @@ GameOver:
 
 TitleScene:
 - Menú con cursor (`ArrowUp/ArrowDown` o W/S) con opciones: `1 JUGADOR`, `NIVELES PROPIOS`, `EDITOR`.
-- `1 JUGADOR` llama a `onStartCampaign()` pasado por constructor o inicia la campaña mediante callback proporcionado; para no acoplar a GameScene aquí, cambia el constructor a `constructor(app: App, opts: { hiScore: number; onStart: () => void; onEditor: () => void; onUserLevels: () => void })`.
-- `EDITOR` llama `onEditor()`.
-- `NIVELES PROPIOS` puede mostrar mensaje breve o llamar `onUserLevels()` (la selección real llega en fase 09); debe ser seleccionable sin crashear.
-- Muestra récord (`HI-SCORE` / valor).
+- `1 JUGADOR` llama `opts.onStart()`; `EDITOR` llama `opts.onEditor()`.
+- `NIVELES PROPIOS` llama `opts.onUserLevels()` (la selección real llega en fase 09); debe ser seleccionable sin crashear.
+- Muestra récord: `HI-SCORE` y el valor de `opts.hiScore` (6 dígitos con ceros, p. ej. `001200`).
+- Sin `opts`, estos son los valores por defecto (mantienen el comportamiento actual sin tocar los llamadores):
+  - `hiScore: 0`;
+  - `onStart`: abre `GameScene` con `BUILTIN_LEVELS[0]`;
+  - `onEditor`: abre `EditorScene`;
+  - `onUserLevels`: no hace nada.
 
 ## Pasos
 
 1. Implementa `StageIntroScene` y `GameOverScene`.
-2. Rehaz `TitleScene` para menú + récord usando callbacks.
+2. Rehaz `TitleScene` para menú + récord usando callbacks, con `opts?` y los valores por defecto indicados.
 3. Mantén el estilo visual simple con `drawText` y rectángulos.
 
 ## Criterios de aceptación
@@ -65,6 +82,7 @@ TitleScene:
 - [ ] StageIntro muestra el nivel y termina por tiempo o Enter/Space.
 - [ ] GameOver muestra fin de partida y marca récord nuevo cuando corresponde.
 - [ ] TitleScene permite elegir opciones con teclado y muestra el récord.
+- [ ] `new TitleScene(app)` sin opciones sigue compilando y funcionando (nivel 0 y editor).
 - [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
@@ -80,6 +98,7 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Notas
 
 - No metas lógica de campaña dentro de las escenas; reciben datos/callbacks.
+- El acoplamiento de `titleScene.ts` con `GameScene`/`EditorScene` (solo en los valores por defecto) es temporal de compatibilidad: T06-08 pasa los callbacks reales y puede eliminarlo.
 - `GameScene` se adaptará en T06-08 a este nuevo `TitleScene`.
 
 ## Al terminar
@@ -89,4 +108,5 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 
 ## Registro de cambios
 
+- 2026-12-16 — Contrato ajustado: `TitleOptions` opcional con valores por defecto, para no tocar `main.ts`, `editor.ts` ni `gameScene.ts` (el cableado real es T06-08). Se fijan en `No tocar` los tres archivos.
 - 2026-12-15 — Ficha creada.
