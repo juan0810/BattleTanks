@@ -1,6 +1,6 @@
 # T06-05 — HUD definitivo
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -48,9 +48,9 @@ La posición exacta puede ajustarse, pero debe caber en el panel lateral (`HUD_X
 
 ## Criterios de aceptación
 
-- [ ] Muestra iconos pendientes, `I-P` con reserva, nivel (`levelIndex+1`) y puntos.
-- [ ] No rompe `starFrame`/`pendingEnemyIcons`/`reserveLives`.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] Muestra iconos pendientes, `I-P` con reserva, nivel (`levelIndex+1`) y puntos.
+- [x] No rompe `starFrame`/`pendingEnemyIcons`/`reserveLives`.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -74,3 +74,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-16 — HUD actualizado: `I-P`, indicador de nivel (`levelIndex+1`) y puntos; verificación completa en verde.
