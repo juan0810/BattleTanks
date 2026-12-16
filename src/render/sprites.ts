@@ -1,4 +1,4 @@
-import { BULLET_SIZE, CELL, Dir, SUB, Terrain, type EnemyKind } from '../sim/types';
+import { BULLET_SIZE, CELL, Dir, SUB, Terrain, type EnemyKind, type PowerUpKind } from '../sim/types';
 import type { EnemyPaletteKey } from './tankLook';
 
 type Canvas = HTMLCanvasElement;
@@ -6,6 +6,8 @@ type Canvas = HTMLCanvasElement;
 export interface Sprites {
   /** Un tile de SUB×SUB por tipo de terreno (el vacío no tiene). */
   tiles: Partial<Record<Terrain, Canvas>>;
+  /** 2 fotogramas de agua de SUB×SUB. */
+  water: Canvas[];
   base: Canvas;
   baseDestroyed: Canvas;
   /** tanks[dirección][fotograma de oruga 0|1] del jugador */
@@ -18,6 +20,8 @@ export interface Sprites {
   spawnStar: Canvas[];
   /** Icono de enemigo pendiente, 7×7. */
   enemyIcon: Canvas;
+  /** Iconos de power-up de 16×16, por tipo. */
+  powerUps: Record<PowerUpKind, Canvas>;
 }
 
 interface TankPalette {
@@ -202,12 +206,20 @@ function rock(ctx: CanvasRenderingContext2D): void {
   ctx.fillRect(2, 2, 2, 1);
 }
 
-function water(ctx: CanvasRenderingContext2D): void {
-  ctx.fillStyle = '#1f4fd8';
-  ctx.fillRect(0, 0, SUB, SUB);
-  ctx.fillStyle = '#7fb0ff';
-  ctx.fillRect(1, 2, 3, 1);
-  ctx.fillRect(5, 5, 2, 1);
+function water(frame: 0 | 1): (ctx: CanvasRenderingContext2D) => void {
+  return (ctx) => {
+    ctx.fillStyle = '#1f4fd8';
+    ctx.fillRect(0, 0, SUB, SUB);
+    ctx.fillStyle = '#7fb0ff';
+    if (frame === 0) {
+      ctx.fillRect(1, 2, 3, 1);
+      ctx.fillRect(5, 5, 2, 1);
+    } else {
+      ctx.fillRect(3, 1, 3, 1);
+      ctx.fillRect(1, 5, 2, 1);
+      ctx.fillRect(6, 3, 1, 1);
+    }
+  };
 }
 
 function bush(ctx: CanvasRenderingContext2D): void {
@@ -288,12 +300,103 @@ function enemyIconSprite(): Canvas {
   });
 }
 
+function powerUpBase(draw: (ctx: CanvasRenderingContext2D) => void): Canvas {
+  return make(CELL, CELL, (ctx) => {
+    ctx.fillStyle = '#101010';
+    ctx.fillRect(0, 0, CELL, CELL);
+    ctx.strokeStyle = '#f0f0f0';
+    ctx.strokeRect(0.5, 0.5, CELL - 1, CELL - 1);
+    draw(ctx);
+  });
+}
+
+function powerUpShield(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#f0c020';
+  ctx.fillRect(5, 3, 6, 2);
+  ctx.fillRect(4, 5, 8, 5);
+  ctx.fillRect(5, 10, 6, 2);
+  ctx.fillRect(7, 12, 2, 1);
+  ctx.fillStyle = '#fff0a0';
+  ctx.fillRect(6, 5, 2, 4);
+}
+
+function powerUpWeapon(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#f8d000';
+  ctx.fillRect(7, 2, 2, 12);
+  ctx.fillRect(2, 7, 12, 2);
+  ctx.fillRect(4, 4, 2, 2);
+  ctx.fillRect(10, 4, 2, 2);
+  ctx.fillRect(4, 10, 2, 2);
+  ctx.fillRect(10, 10, 2, 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(7, 7, 2, 2);
+}
+
+function powerUpFreeze(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#d8e8ff';
+  ctx.fillRect(4, 2, 8, 2);
+  ctx.fillRect(4, 12, 8, 2);
+  ctx.fillRect(5, 4, 6, 1);
+  ctx.fillRect(6, 5, 4, 1);
+  ctx.fillRect(7, 6, 2, 1);
+  ctx.fillRect(6, 9, 4, 1);
+  ctx.fillRect(5, 10, 6, 1);
+  ctx.fillStyle = '#7fb0ff';
+  ctx.fillRect(7, 7, 2, 2);
+}
+
+function powerUpFortify(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#d0a060';
+  ctx.fillRect(7, 3, 2, 9);
+  ctx.fillStyle = '#c8c8c8';
+  ctx.fillRect(4, 10, 8, 3);
+  ctx.fillRect(3, 12, 10, 2);
+  ctx.fillStyle = '#f0e0c0';
+  ctx.fillRect(7, 4, 1, 6);
+}
+
+function powerUpBomb(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#5a6a3a';
+  ctx.fillRect(5, 5, 6, 7);
+  ctx.fillRect(4, 6, 8, 5);
+  ctx.fillStyle = '#8aa060';
+  ctx.fillRect(6, 6, 2, 2);
+  ctx.fillStyle = '#c0c0c0';
+  ctx.fillRect(7, 3, 2, 2);
+  ctx.fillStyle = '#f07030';
+  ctx.fillRect(9, 2, 2, 2);
+  ctx.fillRect(10, 1, 1, 1);
+}
+
+function powerUpLife(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#e0b020';
+  ctx.fillRect(3, 6, 2, 6);
+  ctx.fillRect(11, 6, 2, 6);
+  ctx.fillRect(5, 7, 6, 5);
+  ctx.fillRect(7, 4, 2, 4);
+  ctx.fillStyle = '#fff0a0';
+  ctx.fillRect(7, 4, 1, 3);
+  ctx.fillStyle = '#7a5a08';
+  ctx.fillRect(6, 9, 4, 2);
+}
+
+function powerUpSprites(): Record<PowerUpKind, Canvas> {
+  return {
+    shield: powerUpBase(powerUpShield),
+    weapon: powerUpBase(powerUpWeapon),
+    freeze: powerUpBase(powerUpFreeze),
+    fortify: powerUpBase(powerUpFortify),
+    bomb: powerUpBase(powerUpBomb),
+    life: powerUpBase(powerUpLife),
+  };
+}
+
 const ENEMY_KINDS: EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
 const ENEMY_PALETTE_KEYS: EnemyPaletteKey[] = ['silver', 'red', 'armor4', 'armor3', 'armor2'];
 
 /**
  * Genera todos los sprites por código (sin archivos de imagen).
- * PENDIENTE: explosiones (fase 4), iconos de power-ups (fase 7).
+ * PENDIENTE: explosiones (fase 4).
  */
 export function createSprites(): Sprites {
   const enemies = {} as Record<EnemyKind, Record<EnemyPaletteKey, Canvas[][]>>;
@@ -308,10 +411,10 @@ export function createSprites(): Sprites {
     tiles: {
       [Terrain.Brick]: make(SUB, SUB, brick),
       [Terrain.Rock]: make(SUB, SUB, rock),
-      [Terrain.Water]: make(SUB, SUB, water),
       [Terrain.Bush]: make(SUB, SUB, bush),
       [Terrain.Ice]: make(SUB, SUB, ice),
     },
+    water: [make(SUB, SUB, water(0)), make(SUB, SUB, water(1))],
     base: make(CELL, CELL, base),
     baseDestroyed: make(CELL, CELL, baseDestroyed),
     tanks: tankSet('player', PLAYER_PALETTE),
@@ -319,5 +422,6 @@ export function createSprites(): Sprites {
     bullets: bulletSet(),
     spawnStar: [4, 8, 12, 16].map(spawnStarFrame),
     enemyIcon: enemyIconSprite(),
+    powerUps: powerUpSprites(),
   };
 }

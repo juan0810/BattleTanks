@@ -1,8 +1,10 @@
 import { BASE_CELL, CELL, FIELD_PX, GRID_SUBS, SUB, Terrain, type GameState } from '../sim/types';
+import { isBaseRingSub } from '../sim/map';
 import { drawHud, starFrame } from './hud';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from './layout';
 import type { Sprites } from './sprites';
 import { enemyPaletteKey } from './tankLook';
+import { fortifyShowsBrick, powerUpVisible, waterFrame } from './visuals';
 
 /**
  * Dibuja el estado de la partida. Orden de capas:
@@ -47,9 +49,9 @@ export class Renderer {
     for (const b of state.bullets) {
       ctx.drawImage(this.sprites.bullets[b.dir], FIELD_X + b.x, FIELD_Y + b.y);
     }
-    // PENDIENTE (fase 7): power-ups.
 
     this.drawTerrain(ctx, state, true);
+    this.drawPowerUps(ctx, state);
     drawHud(ctx, state, this.sprites.enemyIcon);
   }
 
@@ -60,9 +62,24 @@ export class Renderer {
       for (let sx = 0; sx < GRID_SUBS; sx++) {
         const terrain = tiles[sy * GRID_SUBS + sx] as Terrain;
         if (terrain === Terrain.Empty || (terrain === Terrain.Bush) !== bushPass) continue;
-        const sprite = this.sprites.tiles[terrain];
+        const sprite = this.terrainSprite(state, terrain, sx, sy);
         if (sprite) ctx.drawImage(sprite, FIELD_X + sx * SUB, FIELD_Y + sy * SUB);
       }
+    }
+  }
+
+  private terrainSprite(state: GameState, terrain: Terrain, sx: number, sy: number): CanvasImageSource | undefined {
+    if (terrain === Terrain.Water) return this.sprites.water[waterFrame(state.tick)];
+    if (terrain === Terrain.Rock && isBaseRingSub(sx, sy) && fortifyShowsBrick(state.fortifyTicks)) {
+      return this.sprites.tiles[Terrain.Brick];
+    }
+    return this.sprites.tiles[terrain];
+  }
+
+  private drawPowerUps(ctx: CanvasRenderingContext2D, state: GameState): void {
+    for (const powerUp of state.powerUps) {
+      if (!powerUpVisible(powerUp.ttl)) continue;
+      ctx.drawImage(this.sprites.powerUps[powerUp.kind], FIELD_X + powerUp.x, FIELD_Y + powerUp.y);
     }
   }
 }
