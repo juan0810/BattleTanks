@@ -1,6 +1,6 @@
 # T07-03 — Iconos de power-up, agua animada y parpadeo de fortificación
 
-> **Estado**: ⬜ Pendiente · **Fase**: [07 — Power-ups y terreno completo](../phases/07-powerups.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [07 — Power-ups y terreno completo](../phases/07-powerups.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -64,12 +64,12 @@ export function fortifyShowsBrick(fortifyTicks: number): boolean;
 
 ## Criterios de aceptación
 
-- [ ] El agua alterna entre 2 dibujos cada 32 ticks.
-- [ ] Hay un icono propio de 16×16 para cada uno de los 6 tipos, generado por código.
-- [ ] Los power-ups se ven por encima de los arbustos y parpadean en los últimos 180 ticks de `ttl`.
-- [ ] En los últimos 180 ticks de una fortificación activa, el anillo alterna cada 16 ticks entre el sprite de roca y el de ladrillo; el mapa no cambia (es solo dibujo).
-- [ ] `render/visuals.ts` se importa en Node sin DOM y sus funciones se prueban en `tests/visuals.test.ts`.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] El agua alterna entre 2 dibujos cada 32 ticks.
+- [x] Hay un icono propio de 16×16 para cada uno de los 6 tipos, generado por código.
+- [x] Los power-ups se ven por encima de los arbustos y parpadean en los últimos 180 ticks de `ttl`.
+- [x] En los últimos 180 ticks de una fortificación activa, el anillo alterna cada 16 ticks entre el sprite de roca y el de ladrillo; el mapa no cambia (es solo dibujo).
+- [x] `render/visuals.ts` se importa en Node sin DOM y sus funciones se prueban en `tests/visuals.test.ts`.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -97,3 +97,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-16 — Visuales de power-ups/agua/fortificación implementadas; ficha verificada.
