@@ -1,6 +1,6 @@
 # T06-06 — Escena de recuento
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -59,10 +59,10 @@ Comportamiento:
 
 ## Criterios de aceptación
 
-- [ ] Muestra kills por tipo y total del jugador 0.
-- [ ] Muestra la bonificación solo cuando `won` es true y `baseBrickDamaged` es false.
-- [ ] `Enter`/`Space`/`Escape` o el fin de la animación dispara `onDone()` una sola vez.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] Muestra kills por tipo y total del jugador 0.
+- [x] Muestra la bonificación solo cuando `won` es true y `baseBrickDamaged` es false.
+- [x] `Enter`/`Space`/`Escape` o el fin de la animación dispara `onDone()` una sola vez.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -86,4 +86,5 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 
 ## Registro de cambios
 
+- 2026-12-16 — Implementada `TallyScene` (recuento por tipo, bonus condicional y salida por `onDone()` una sola vez).
 - 2026-12-15 — Ficha creada.
