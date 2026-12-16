@@ -1,6 +1,6 @@
 # Fase 08 — Audio
 
-> **Estado**: ⬜ Pendiente · **Depende de**: 04 (puede ir en paralelo a 05–07) · **Última revisión**: 2026-12-14
+> **Estado**: 🟡 En curso · **Depende de**: 04 (puede ir en paralelo a 05–07) · **Última revisión**: 2026-12-16
 
 ## Objetivo
 
@@ -56,7 +56,18 @@ Efectos de sonido retro y melodías propias, todo sintetizado ([ADR-0004](../dec
 - `M` silencia o activa el sonido; `+` y `-` cambian el volumen. Se guarda en `localStorage` (`battletanks.audio`).
 - El `AudioContext` se desbloquea con la primera tecla (ya hecho en `main.ts`); si está suspendido, no se programa nada.
 
-## Tareas
+## Tareas atómicas
+
+Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). La columna *Estado* se actualiza al fusionar el PR.
+
+| Ficha | Contenido | Tipo | Depende de | Estado |
+| --- | --- | --- | --- | --- |
+| [T08-01](../tasks/T08-01-synth-sfx-audiobus.md) | `Synth`, catálogo de efectos y `AudioBus` | contrato | — | ⬜ |
+| [T08-02](../tasks/T08-02-musica.md) | Secuenciador y las cuatro piezas | secuencial | T08-01 | ⬜ |
+| [T08-03](../tasks/T08-03-motor-volumen.md) | Motor, volumen, silencio y persistencia | secuencial | T08-02 | ⬜ |
+| [T08-04](../tasks/T08-04-integracion-escenas.md) | Integración en las escenas | final | T08-01, T08-02, T08-03 | ⬜ |
+
+### Lista original
 
 - [ ] `noise`, envolvente, compresor y límite de voces en `Synth`
 - [ ] `sfx.ts` y `AudioBus` completo
@@ -83,9 +94,17 @@ Sin ADR nuevo. Si se pasa a archivos de audio, ampliar [ADR-0004](../decisions/0
 
 ## Preguntas abiertas
 
-- ¿Música de fondo durante la partida? Propuesta: no; el motor y los efectos llenan el espacio sonoro. Opción en ajustes en el futuro.
-- ¿Sonido para los disparos enemigos? Propuesta: sí, a un 30 % del volumen y solo si están en pantalla.
+Ninguna.
+
+### Resueltas (2026-12-16)
+
+- **Música de fondo durante la partida**: no. Solo suenan el motor y los efectos; una opción de música continua queda para ajustes futuros.
+- **Disparos enemigos**: sí, al 30 % del volumen del jugador. Todos los disparos se crean dentro del campo, así que no hace falta filtrar por posición.
+- **Paso del secuenciador**: una semicorchea (`60 / bpm / 4` segundos). Las notas de silencio (`freq = 0`) avanzan el tiempo.
+- **Fachada del audio**: `AudioBus` recibe `Synth` y `Music`; las escenas solo hablan con `AudioBus`.
+- **Ajustes**: `localStorage` guarda `{ volume, muted }` bajo `battletanks.audio`; `M` alterna el silencio y `+`/`-` cambian el volumen en pasos de 0,1.
 
 ## Registro de cambios
 
+- 2026-12-16 — Preguntas abiertas cerradas y fase troceada en T08-01…04.
 - 2026-12-14 — Documento creado.

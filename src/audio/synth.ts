@@ -3,10 +3,43 @@
  * El AudioContext se crea en la primera interacción del usuario,
  * porque los navegadores bloquean el audio antes de eso.
  */
-export class Synth {
+
+/** Una voz programada; permite pararla antes de que termine. */
+export interface Voice {
+  stop(): void;
+}
+
+/** Lo mínimo que necesita el catálogo de efectos para sonar. */
+export interface SoundSink {
+  now(): number;
+  tone(freq: number, durationS: number, type?: OscillatorType, slideTo?: number, gain?: number): void;
+  toneAt(
+    freq: number,
+    when: number,
+    durationS: number,
+    type: OscillatorType,
+    gain?: number,
+    slideTo?: number,
+  ): Voice | null;
+  noise(durationS: number, filterFreq: number, slideTo?: number, gain?: number): void;
+}
+
+const MAX_VOICES = 8;
+const ATTACK_S = 0.005;
+const MIN_GAIN = 0.0001;
+
+interface ActiveVoice {
+  node: AudioScheduledSourceNode;
+  end: number;
+}
+
+export class Synth implements SoundSink {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  private compressor: DynamicsCompressorNode | null = null;
+  private noiseBuffer: AudioBuffer | null = null;
   private volume = 0.4;
+  private readonly voices: ActiveVoice[] = [];
 
   /** Llamar desde un gesto del usuario (tecla o clic). */
   unlock(): void {
@@ -16,8 +49,15 @@ export class Synth {
     }
     this.ctx = new AudioContext();
     this.master = this.ctx.createGain();
+    this.compressor = this.ctx.createDynamicsCompressor();
+    this.compressor.threshold.value = -24;
+    this.compressor.knee.value = 30;
+    this.compressor.ratio.value = 12;
+    this.compressor.attack.value = 0.003;
+    this.compressor.release.value = 0.25;
     this.master.gain.value = this.volume;
-    this.master.connect(this.ctx.destination);
+    this.master.connect(this.compressor).connect(this.ctx.destination);
+    this.noiseBuffer = this.createNoiseBuffer();
   }
 
   setVolume(v: number): void {
@@ -25,21 +65,101 @@ export class Synth {
     if (this.master) this.master.gain.value = this.volume;
   }
 
-  /** Nota simple con caída exponencial; base de todos los efectos. */
-  tone(freq: number, durationS: number, type: OscillatorType = 'square', slideTo?: number): void {
-    if (!this.ctx || !this.master) return;
-    const t = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t);
-    if (slideTo !== undefined) osc.frequency.exponentialRampToValueAtTime(slideTo, t + durationS);
-    gain.gain.setValueAtTime(0.5, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + durationS);
-    osc.connect(gain).connect(this.master);
-    osc.start(t);
-    osc.stop(t + durationS);
+  now(): number {
+    return this.ctx?.currentTime ?? 0;
   }
 
-  // PENDIENTE (fase 8): ruido blanco filtrado para explosiones y motor.
+  /** Nota simple con caída exponencial; base de todos los efectos. */
+  tone(freq: number, durationS: number, type: OscillatorType = 'square', slideTo?: number, gain = 1): void {
+    this.toneAt(freq, this.now(), durationS, type, gain, slideTo);
+  }
+
+  /** Nota programada en un instante concreto (segundos del AudioContext). */
+  toneAt(
+    freq: number,
+    when: number,
+    durationS: number,
+    type: OscillatorType,
+    gain = 1,
+    slideTo?: number,
+  ): Voice | null {
+    if (!this.ctx || !this.master) return null;
+    this.pruneVoices();
+    const t = Math.max(when, this.ctx.currentTime);
+    const end = t + Math.max(durationS, ATTACK_S + 0.001);
+    const osc = this.ctx.createOscillator();
+    const envelope = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(Math.max(1, freq), t);
+    if (slideTo !== undefined) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(1, slideTo), end);
+    }
+    const peak = Math.max(MIN_GAIN, 0.5 * Math.max(0, gain));
+    envelope.gain.setValueAtTime(MIN_GAIN, t);
+    envelope.gain.exponentialRampToValueAtTime(peak, t + ATTACK_S);
+    envelope.gain.exponentialRampToValueAtTime(MIN_GAIN, end);
+    osc.connect(envelope).connect(this.master);
+    osc.start(t);
+    osc.stop(end);
+    this.registerVoice(osc, end);
+    return { stop: () => this.stopVoice(osc) };
+  }
+
+  /** Ruido blanco filtrado en paso bajo, para impactos y explosiones. */
+  noise(durationS: number, filterFreq: number, slideTo?: number, gain = 1): void {
+    if (!this.ctx || !this.master || !this.noiseBuffer) return;
+    this.pruneVoices();
+    const t = this.ctx.currentTime;
+    const end = t + Math.max(durationS, 0.01);
+    const source = this.ctx.createBufferSource();
+    source.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.max(20, filterFreq), t);
+    if (slideTo !== undefined) {
+      filter.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), end);
+    }
+    const envelope = this.ctx.createGain();
+    const peak = Math.max(MIN_GAIN, 0.5 * Math.max(0, gain));
+    envelope.gain.setValueAtTime(MIN_GAIN, t);
+    envelope.gain.exponentialRampToValueAtTime(peak, t + ATTACK_S);
+    envelope.gain.exponentialRampToValueAtTime(MIN_GAIN, end);
+    source.connect(filter).connect(envelope).connect(this.master);
+    source.start(t);
+    source.stop(end);
+    this.registerVoice(source, end);
+  }
+
+  private createNoiseBuffer(): AudioBuffer {
+    const ctx = this.ctx!;
+    const buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    return buffer;
+  }
+
+  private registerVoice(node: AudioScheduledSourceNode, end: number): void {
+    if (this.voices.length >= MAX_VOICES) {
+      const oldest = this.voices.shift();
+      if (oldest) this.stopVoice(oldest.node);
+    }
+    this.voices.push({ node, end });
+  }
+
+  private pruneVoices(): void {
+    const now = this.now();
+    for (let i = this.voices.length - 1; i >= 0; i--) {
+      if (this.voices[i]!.end <= now) this.voices.splice(i, 1);
+    }
+  }
+
+  private stopVoice(node: AudioScheduledSourceNode): void {
+    try {
+      node.stop();
+    } catch {
+      // Ya había terminado; no hay nada que parar.
+    }
+    const index = this.voices.findIndex((voice) => voice.node === node);
+    if (index >= 0) this.voices.splice(index, 1);
+  }
 }
