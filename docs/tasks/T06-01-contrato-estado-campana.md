@@ -1,6 +1,6 @@
 # T06-01 — Contrato de fase 06: estado, PlayerSeed y createState
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -26,6 +26,7 @@ Existen los tipos y campos de la fase 06 y `createState` recibe semillas de juga
 - `tests/sim.test.ts`: adaptación mecánica a la nueva firma.
 - `tests/game.test.ts`: adaptación mecánica a la nueva firma.
 - `tests/tank.test.ts`: adaptación mecánica a la nueva firma.
+- `tests/bullet.test.ts`: adaptación mecánica a la nueva firma (`kills` en el `PlayerState` literal).
 
 **No tocar**: `rules.ts`, `bullet.ts`, `render/`, `audio/`, `campaign.ts` (no existe aún), el resto de tests.
 
@@ -102,10 +103,10 @@ export function createState(
 
 ## Criterios de aceptación
 
-- [ ] `createState(level, seed, [{lives:3,score:100,weaponLevel:2}], 4)` crea un estado con `levelIndex 4`, score 100, weaponLevel 2, kills en cero y retardos inactivos.
-- [ ] El spawner usa `Math.max(90, 190 - 8 * state.levelIndex)`.
-- [ ] Los tests existentes pasan sin cambiar su semántica (solo adaptación mecánica de firma).
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] `createState(level, seed, [{lives:3,score:100,weaponLevel:2}], 4)` crea un estado con `levelIndex 4`, score 100, weaponLevel 2, kills en cero y retardos inactivos.
+- [x] El spawner usa `Math.max(90, 190 - 8 * state.levelIndex)`.
+- [x] Los tests existentes pasan sin cambiar su semántica (solo adaptación mecánica de firma).
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -132,3 +133,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-15 — Ficha creada.
+- 2026-12-16 — Autorizada adaptación mecánica de `tests/bullet.test.ts`; verificación completa en verde.

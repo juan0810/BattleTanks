@@ -19,9 +19,7 @@ export function stateWith(cells: Record<string, string> = {}): GameState {
   const rows = Array.from({ length: 13 }, (_, y) =>
     Array.from({ length: 13 }, (_, x) => cells[`${x},${y}`] ?? '.').join(''),
   );
-  return createState(levelFromCells('test', rows, ['basic']), 1, [
-    { lives: START_LIVES, score: 0, weaponLevel: 0 },
-  ]);
+  return createState(levelFromCells('test', rows, ['basic']), 1, [{ lives: START_LIVES, score: 0, weaponLevel: 0 }]);
 }
 
 /** Comando de entrada. */

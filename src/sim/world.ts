@@ -7,22 +7,10 @@ import { updatePowerUps } from './powerups';
 import { updateRules } from './rules';
 import { updateSpawner } from './spawner';
 import { spawnPlayerTank, updateTank } from './tank';
-import {
-  NO_INPUT,
-  Terrain,
-  type GameState,
-  type InputCmd,
-  type PlayerSeed,
-  type SimEvent,
-} from './types';
+import { NO_INPUT, Terrain, type GameState, type InputCmd, type PlayerSeed, type SimEvent } from './types';
 
 /** Crea el estado inicial de un nivel. */
-export function createState(
-  level: LevelData,
-  seed: number,
-  seeds: PlayerSeed[],
-  levelIndex = 0,
-): GameState {
+export function createState(level: LevelData, seed: number, seeds: PlayerSeed[], levelIndex = 0): GameState {
   const map = createMap(levelToTiles(level));
   fortifyBase(map, Terrain.Brick);
   const state: GameState = {

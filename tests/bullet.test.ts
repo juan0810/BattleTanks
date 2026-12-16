@@ -512,7 +512,14 @@ describe('updateBullets: base y tanques', () => {
   it('una bala del jugador no daña a otro tanque player', () => {
     const state = stateWith();
     const p2 = addTank(state, 'player', 80, 80, { playerIndex: 1, hp: 1 });
-    state.players.push({ lives: 3, score: 0, weaponLevel: 0, tankId: p2.id, respawnTicks: 0 });
+    state.players.push({
+      lives: 3,
+      score: 0,
+      weaponLevel: 0,
+      tankId: p2.id,
+      respawnTicks: 0,
+      kills: { basic: 0, fast: 0, rapid: 0, armored: 0 },
+    });
     state.bullets.push({
       id: state.nextId++,
       ownerId: state.tanks[0]!.id,
