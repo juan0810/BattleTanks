@@ -26,6 +26,8 @@ export class GameScene implements Scene {
   private confirmExit = false;
   private blink = 0;
   private ended = false;
+  private lastPlayerTankId: number | null = null;
+  private lastMoveTicks = -1;
 
   constructor(
     private readonly app: App,
@@ -36,12 +38,27 @@ export class GameScene implements Scene {
     this.state = createState(level, seed, campaignSeeds(campaign), campaign.levelIndex);
   }
 
+  enter(): void {
+    this.app.audio.stopMusic();
+    this.app.audio.stopEngine();
+    this.updateEngine();
+  }
+
+  exit(): void {
+    this.app.audio.stopEngine();
+    this.app.audio.stopMusic();
+  }
+
   update(): void {
     const { keyboard } = this.app;
-    if (this.ended) return;
+    if (this.ended) {
+      this.app.audio.stopEngine();
+      return;
+    }
     this.blink++;
 
     if (this.confirmExit) {
+      this.app.audio.stopEngine();
       if (keyboard.consume('Enter')) {
         this.app.scenes.change(new TitleScene(this.app));
         return;
@@ -56,17 +73,37 @@ export class GameScene implements Scene {
     }
     if (keyboard.consume('KeyP')) {
       this.paused = !this.paused;
+      if (this.paused) this.app.audio.stopEngine();
       return;
     }
-    if (this.paused) return;
+    if (this.paused) {
+      this.app.audio.stopEngine();
+      return;
+    }
 
     const events = step(this.state, [keyboard.sample()]);
     this.app.audio.handle(events);
     this.effects.handle(events);
     this.effects.update();
+    this.updateEngine();
 
     if (this.state.status === 'won') this.finishWon();
     else if (this.state.status === 'lost') this.finishLost();
+  }
+
+  /** El motor solo cambia cuando el tanque del jugador se ha movido de verdad. */
+  private updateEngine(): void {
+    const player = this.state.tanks.find((tank) => tank.side === 'player' && tank.playerIndex === 0);
+    if (!player) {
+      this.lastPlayerTankId = null;
+      this.lastMoveTicks = -1;
+      this.app.audio.stopEngine();
+      return;
+    }
+    const moving = player.id === this.lastPlayerTankId && player.moveTicks !== this.lastMoveTicks;
+    this.lastPlayerTankId = player.id;
+    this.lastMoveTicks = player.moveTicks;
+    this.app.audio.setEngine(moving);
   }
 
   private finishWon(): void {

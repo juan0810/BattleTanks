@@ -1,6 +1,6 @@
 # Fase 08 — Audio
 
-> **Estado**: 🟡 En curso · **Depende de**: 04 (puede ir en paralelo a 05–07) · **Última revisión**: 2026-12-16
+> **Estado**: ✅ Hecho · **Depende de**: 04 (puede ir en paralelo a 05–07) · **Última revisión**: 2026-12-16
 
 ## Objetivo
 
@@ -62,20 +62,20 @@ Cada tarea es una ficha para opencode (ver [docs/tasks/](../tasks/README.md)). L
 
 | Ficha | Contenido | Tipo | Depende de | Estado |
 | --- | --- | --- | --- | --- |
-| [T08-01](../tasks/T08-01-synth-sfx-audiobus.md) | `Synth`, catálogo de efectos y `AudioBus` | contrato | — | ⬜ |
-| [T08-02](../tasks/T08-02-musica.md) | Secuenciador y las cuatro piezas | secuencial | T08-01 | ⬜ |
-| [T08-03](../tasks/T08-03-motor-volumen.md) | Motor, volumen, silencio y persistencia | secuencial | T08-02 | ⬜ |
-| [T08-04](../tasks/T08-04-integracion-escenas.md) | Integración en las escenas | final | T08-01, T08-02, T08-03 | ⬜ |
+| [T08-01](../tasks/T08-01-synth-sfx-audiobus.md) | `Synth`, catálogo de efectos y `AudioBus` | contrato | — | ✅ |
+| [T08-02](../tasks/T08-02-musica.md) | Secuenciador y las cuatro piezas | secuencial | T08-01 | ✅ |
+| [T08-03](../tasks/T08-03-motor-volumen.md) | Motor, volumen, silencio y persistencia | secuencial | T08-02 | ✅ |
+| [T08-04](../tasks/T08-04-integracion-escenas.md) | Integración en las escenas | final | T08-01, T08-02, T08-03 | ✅ |
 
 ### Lista original
 
-- [ ] `noise`, envolvente, compresor y límite de voces en `Synth`
-- [ ] `sfx.ts` y `AudioBus` completo
-- [ ] Motor del tanque
-- [ ] Secuenciador y las 4 piezas
-- [ ] Música en StageIntro, Tally, GameOver y récord
-- [ ] Volumen, silencio y persistencia
-- [ ] Tests
+- [x] `noise`, envolvente, compresor y límite de voces en `Synth`
+- [x] `sfx.ts` y `AudioBus` completo
+- [x] Motor del tanque
+- [x] Secuenciador y las 4 piezas
+- [x] Música en StageIntro, Tally, GameOver y récord
+- [x] Volumen, silencio y persistencia
+- [x] Tests
 
 ## Criterios de aceptación
 
@@ -108,3 +108,4 @@ Ninguna.
 
 - 2026-12-16 — Preguntas abiertas cerradas y fase troceada en T08-01…04.
 - 2026-12-14 — Documento creado.
+- 2026-12-16 — Fase cerrada: T08-01…04 implementadas y criterios comprobados.

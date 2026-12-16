@@ -80,5 +80,9 @@ Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 | [T07-01 Aparición al primer impacto, sustitución y caducidad](T07-01-aparicion-portador.md) | 07 | secuencial | — |
 | [T07-02 Recogida, puntos y los seis efectos](T07-02-recogida-efectos.md) | 07 | secuencial | T07-01 |
 | [T07-03 Iconos, agua animada y parpadeo de fortificación](T07-03-iconos-agua-parpadeo.md) | 07 | paralela | — |
+| [T08-01 Síntesis, catálogo de efectos y AudioBus](T08-01-synth-sfx-audiobus.md) | 08 | contrato | — |
+| [T08-02 Secuenciador y las cuatro piezas](T08-02-musica.md) | 08 | secuencial | T08-01 |
+| [T08-03 Motor, volumen, silencio y persistencia](T08-03-motor-volumen.md) | 08 | secuencial | T08-02 |
+| [T08-04 Integración del audio en las escenas](T08-04-integracion-escenas.md) | 08 | final | T08-01, T08-02, T08-03 |
 
 El estado de cada ficha está en su cabecera, y el de la fase, en la tabla «Tareas atómicas» de la fase.

@@ -1,4 +1,5 @@
 import type { App } from '../app';
+import { SONGS } from '../audio/songs';
 import type { Scene } from '../core/scenes';
 import { drawText } from '../render/font';
 import { SCREEN_H, SCREEN_W } from '../render/layout';
@@ -51,6 +52,14 @@ export class TallyScene implements Scene {
       this.kills.armored * SCORE_BY_KIND.armored;
   }
 
+  enter(): void {
+    this.app.audio.playMusic(SONGS.tally, 140);
+  }
+
+  exit(): void {
+    this.app.audio.stopMusic();
+  }
+
   private finish(): void {
     if (this.done) return;
     this.done = true;
@@ -73,6 +82,7 @@ export class TallyScene implements Scene {
       if (this.timer >= REVEAL_EVERY) {
         this.timer = 0;
         this.revealedRows++;
+        this.app.audio.play('tallyTick');
       }
       return;
     }

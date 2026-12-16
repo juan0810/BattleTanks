@@ -1,4 +1,5 @@
 import type { App } from '../app';
+import { SONGS } from '../audio/songs';
 import type { Scene } from '../core/scenes';
 import { drawText } from '../render/font';
 import { SCREEN_H, SCREEN_W } from '../render/layout';
@@ -13,6 +14,14 @@ export class StageIntroScene implements Scene {
     private readonly levelIndex: number,
     private readonly onDone: () => void,
   ) {}
+
+  enter(): void {
+    this.app.audio.playMusic(SONGS.intro, 120);
+  }
+
+  exit(): void {
+    this.app.audio.stopMusic();
+  }
 
   update(): void {
     if (this.done) return;

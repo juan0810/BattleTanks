@@ -1,6 +1,6 @@
 # T08-04 — Integración del audio en las escenas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [08 — Audio](../phases/08-audio.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [08 — Audio](../phases/08-audio.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -42,12 +42,12 @@ La intro, el recuento, el game over y el récord suenan con sus piezas, y la par
 
 ## Criterios de aceptación
 
-- [ ] La intro, el recuento y el game over tienen música y se para al cambiar de escena.
-- [ ] El récord usa su propia pieza.
-- [ ] El motor suena al moverse, cambia al parar y se silencia en pausa.
-- [ ] Al morir o terminar el nivel el motor se para.
-- [ ] La partida y el determinismo no cambian.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] La intro, el recuento y el game over tienen música y se para al cambiar de escena.
+- [x] El récord usa su propia pieza.
+- [x] El motor suena al moverse, cambia al parar y se silencia en pausa.
+- [x] Al morir o terminar el nivel el motor se para.
+- [x] La partida y el determinismo no cambian.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -67,3 +67,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-16 — Implementada y verificada.

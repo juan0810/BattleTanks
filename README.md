@@ -6,8 +6,8 @@ Es un juego original dentro del género clásico de «tanques en rejilla con mur
 
 Online Test: https://juan0810.github.io/BattleTanks/
 
-> **Estado: en desarrollo (fases 1–7 de 10 completadas).**
-> Hoy funciona el bucle completo: título, intro de nivel, partida con los 20 enemigos y sus 4 tipos, oleadas, IA, vidas y reaparición, puntuación con vida extra, recuento, campaña encadenada, pausa, game over y récord guardado en `localStorage`. También están los 6 power-ups con sus iconos, agua animada y parpadeo de la fortificación. Hay 1 nivel jugable (el 2–10 llegan en la fase 10). Consulta la [hoja de ruta](#hoja-de-ruta).
+> **Estado: en desarrollo (fases 1–8 de 10 completadas).**
+> Hoy funciona el bucle completo: título, intro de nivel, partida con los 20 enemigos y sus 4 tipos, oleadas, IA, vidas y reaparición, puntuación con vida extra, recuento, campaña encadenada, pausa, game over y récord guardado en `localStorage`. También están los 6 power-ups con sus iconos, agua animada y parpadeo de la fortificación, y el audio sintetizado con efectos, motor del tanque, música en las pantallas y volumen guardado. Hay 1 nivel jugable (el 2–10 llegan en la fase 10). Consulta la [hoja de ruta](#hoja-de-ruta).
 
 ## Índice
 
@@ -62,6 +62,8 @@ Los muros de ladrillo se rompen a trozos con los disparos, así que el mapa camb
 | Abrir el editor (en el título) | `E` |
 | Volver al título | `Esc` (pide confirmación en partida) |
 | Pausa | `P` |
+| Silenciar / activar sonido | `M` |
+| Subir / bajar volumen | `+` / `-` |
 
 El tanque se mueve en 4 direcciones, sin diagonales; si mantienes dos pulsadas, manda la última.
 
@@ -177,9 +179,12 @@ src/
   input/
     keyboard.ts      teclado → InputCmd
   audio/
-    synth.ts         efectos con Web Audio
+    synth.ts         efectos con Web Audio (ruido, envolvente, motor y límite de voces)
+    sfx.ts           catálogo de efectos
     audioBus.ts      SimEvent → sonidos
-    music.ts         secuenciador de melodías (pendiente)
+    music.ts         secuenciador de melodías
+    songs.ts         las 4 piezas originales
+    settings.ts      volumen y silencio en localStorage
   levels/
     format.ts        formato, validación y conversión de niveles
     storage.ts       niveles de usuario en localStorage, importar/exportar
@@ -233,7 +238,7 @@ Para escribir niveles a mano hay un atajo, `levelFromCells()`, que acepta 13 fil
 npm test
 ```
 
-Cubren el generador aleatorio, el movimiento del tanque (giro y alineación, choques con terreno, bordes, base y otros tanques, hielo), el bucle de paso fijo, el formato de nivel, las reglas del terreno (ladrillo por sub-bloques, roca, agua, anillo de la base), que cada nivel incluido sea jugable y el **determinismo** de la simulación (misma semilla y mismas entradas ⇒ mismo hash de estado).
+Cubren el generador aleatorio, el movimiento del tanque (giro y alineación, choques con terreno, bordes, base y otros tanques, hielo), el bucle de paso fijo, el formato de nivel, las reglas del terreno (ladrillo por sub-bloques, roca, agua, anillo de la base), los power-ups, el catálogo de efectos y el secuenciador de música, los ajustes de audio, que cada nivel incluido sea jugable y el **determinismo** de la simulación (misma semilla y mismas entradas ⇒ mismo hash de estado).
 
 ## Hoja de ruta
 
@@ -248,7 +253,7 @@ El plan detallado de cada fase, las decisiones de diseño (ADR) y el tablero de 
 | 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | ✅ Hecho |
 | 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | ✅ Hecho |
 | 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | ✅ Hecho |
-| 8 | Audio: efectos definitivos y música propia | Pendiente |
+| 8 | Audio: efectos definitivos y música propia | ✅ Hecho |
 | 9 | Editor de niveles | Pendiente |
 | 10 | Contenido y pulido: 10 niveles, dificultad, partículas | Pendiente |
 | 11 | *(Futuro)* 2 jugadores online | Fuera del alcance actual |
