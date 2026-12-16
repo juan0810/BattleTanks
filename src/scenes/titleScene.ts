@@ -1,10 +1,13 @@
 import type { App } from '../app';
+import { campaignLevel, createCampaign } from '../campaign';
 import type { Scene } from '../core/scenes';
 import { EditorScene } from '../editor/editor';
 import { BUILTIN_LEVELS } from '../levels/builtin';
+import { loadHiScore } from '../hiscore';
 import { drawText } from '../render/font';
 import { SCREEN_H, SCREEN_W } from '../render/layout';
 import { GameScene } from './gameScene';
+import { StageIntroScene } from './stageIntroScene';
 
 export interface TitleOptions {
   hiScore: number;
@@ -21,19 +24,29 @@ export class TitleScene implements Scene {
 
   constructor(
     private readonly app: App,
-    opts?: TitleOptions,
+    hiScoreOrOpts?: number | TitleOptions,
   ) {
-    this.opts = opts ?? {
-      hiScore: 0,
-      onStart: () => {
-        const first = BUILTIN_LEVELS[0];
-        if (first) this.app.scenes.change(new GameScene(this.app, first));
-      },
-      onEditor: () => {
-        this.app.scenes.change(new EditorScene(this.app));
-      },
-      onUserLevels: () => {},
-    };
+    if (typeof hiScoreOrOpts === 'object') {
+      this.opts = hiScoreOrOpts;
+    } else {
+      const hiScore = hiScoreOrOpts ?? loadHiScore();
+      this.opts = {
+        hiScore,
+        onStart: () => {
+          const campaign = createCampaign(loadHiScore());
+          const level = campaignLevel(campaign, BUILTIN_LEVELS);
+          this.app.scenes.change(
+            new StageIntroScene(this.app, campaign.levelIndex, () => {
+              this.app.scenes.change(new GameScene(this.app, campaign, level));
+            }),
+          );
+        },
+        onEditor: () => {
+          this.app.scenes.change(new EditorScene(this.app));
+        },
+        onUserLevels: () => {},
+      };
+    }
   }
 
   update(): void {
