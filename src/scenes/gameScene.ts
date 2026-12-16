@@ -3,7 +3,7 @@ import type { Scene } from '../core/scenes';
 import type { LevelData } from '../levels/format';
 import { EffectsLayer } from '../render/effects';
 import { FIELD_X, FIELD_Y } from '../render/layout';
-import type { GameState } from '../sim/types';
+import { START_LIVES, type GameState } from '../sim/types';
 import { createState, step } from '../sim/world';
 import { TitleScene } from './titleScene';
 
@@ -21,7 +21,7 @@ export class GameScene implements Scene {
     level: LevelData,
     seed: number = Date.now(),
   ) {
-    this.state = createState(level, seed);
+    this.state = createState(level, seed, [{ lives: START_LIVES, score: 0, weaponLevel: 0 }]);
   }
 
   update(): void {

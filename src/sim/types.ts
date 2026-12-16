@@ -110,12 +110,20 @@ export interface PowerUp {
   ttl: number;
 }
 
+export interface PlayerSeed {
+  lives: number;
+  score: number;
+  weaponLevel: number;
+}
+
 export interface PlayerState {
   lives: number;
   score: number;
   weaponLevel: number;
   tankId: number | null;
   respawnTicks: number;
+  /** Bajas por tipo en el nivel actual (para el recuento). No pasa de nivel. */
+  kills: Record<EnemyKind, number>;
 }
 
 export type GameStatus = 'playing' | 'won' | 'lost';
@@ -141,6 +149,14 @@ export interface GameState {
   freezeTicks: number;
   fortifyTicks: number;
   nextId: number;
+  /** Índice de nivel dentro de la campaña (0 = primer nivel). */
+  levelIndex: number;
+  /** Cuenta atrás de victoria; -1 = inactivo. */
+  endTicks: number;
+  /** Cuenta atrás de derrota; -1 = inactivo. */
+  gameOverTicks: number;
+  /** Se pone a true si se destruye cualquier ladrillo del anillo de la base. */
+  baseBrickDamaged: boolean;
 }
 
 /** Eventos que la simulación emite en cada tick; los consumen render y audio. */
@@ -155,7 +171,8 @@ export type SimEvent =
   | { type: 'powerUpTaken'; kind: PowerUpKind; byPlayer: number }
   | { type: 'baseDestroyed' }
   | { type: 'stageClear' }
-  | { type: 'gameOver' };
+  | { type: 'gameOver' }
+  | { type: 'extraLife'; playerIndex: number };
 
 /** Posiciones fijas del campo, en celdas. */
 export const BASE_CELL = { x: 6, y: 12 } as const;
@@ -180,3 +197,6 @@ export const ENEMY_SPAWN_ORDER = [1, 2, 0] as const;
 /** Números (desde 1) de la oleada que llevan power-up. */
 export const CARRIER_NUMBERS = [4, 11, 18] as const;
 export const PLAYER_RESPAWN_TICKS = 60;
+export const END_TICKS = 180;
+export const GAME_OVER_TICKS = 180;
+export const EXTRA_LIFE_EVERY = 20000;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { levelFromCells } from '../src/levels/format';
 import { ICE_SLIDE_TICKS } from '../src/sim/tank';
-import { Dir } from '../src/sim/types';
+import { Dir, START_LIVES } from '../src/sim/types';
 import { createState } from '../src/sim/world';
 import { cmd, run, stateWith } from './helpers';
 
@@ -57,7 +57,10 @@ describe('movimiento del tanque', () => {
   });
 
   it('no atraviesa a otro tanque', () => {
-    const state = createState(levelFromCells('t', Array(13).fill('.............'), ['basic']), 1, 2);
+    const state = createState(levelFromCells('t', Array(13).fill('.............'), ['basic']), 1, [
+      { lives: START_LIVES, score: 0, weaponLevel: 0 },
+      { lives: START_LIVES, score: 0, weaponLevel: 0 },
+    ]);
     const [p1, p2] = state.tanks;
     p2!.x = 64;
     p2!.y = 150;

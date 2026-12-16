@@ -7,7 +7,6 @@ import {
   ENEMY_SPAWN_ORDER,
   MAX_ENEMIES_ON_FIELD,
   SPAWN_ANIM_TICKS,
-  SPAWN_INTERVAL,
   type GameState,
   type SimEvent,
   type Spawn,
@@ -68,7 +67,7 @@ export function updateSpawner(state: GameState, _events: SimEvent[]): void {
       carrier: CARRIER_NUMBERS.some((n) => n === state.enemiesSpawned),
     });
     state.spawnPoint = (orderIdx + 1) % ENEMY_SPAWN_ORDER.length;
-    state.spawnTicks = SPAWN_INTERVAL;
+    state.spawnTicks = Math.max(90, 190 - 8 * state.levelIndex);
     return;
   }
 }

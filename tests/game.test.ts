@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_LEVELS } from '../src/levels/builtin';
-import { MAX_ENEMIES_ON_FIELD, type GameState } from '../src/sim/types';
+import { MAX_ENEMIES_ON_FIELD, START_LIVES, type GameState } from '../src/sim/types';
 import { createState, hashState, step } from '../src/sim/world';
 import { cmd, run } from './helpers';
 
@@ -10,7 +10,7 @@ const SHOT_EVERY_TICKS = 30;
 
 /** Juega una partida con el jugador quieto, disparando cada 30 ticks. */
 function playFullGame(seed: number, onTick?: (state: GameState) => void): GameState {
-  const state = createState(level, seed);
+  const state = createState(level, seed, [{ lives: START_LIVES, score: 0, weaponLevel: 0 }]);
   for (let tick = 0; tick < FULL_GAME_TICKS; tick++) {
     step(state, [cmd(null, tick % SHOT_EVERY_TICKS === 0)]);
     onTick?.(state);
@@ -47,7 +47,7 @@ describe('integración: partida completa con IA', () => {
   });
 
   it('nace la oleada completa en el orden del nivel', () => {
-    const state = createState(level, 1);
+    const state = createState(level, 1, [{ lives: START_LIVES, score: 0, weaponLevel: 0 }]);
     const born: string[] = [];
     for (let tick = 0; tick < 5000 && born.length < level.wave.length; tick++) {
       step(state, [cmd(null)]);
@@ -64,7 +64,7 @@ describe('integración: partida completa con IA', () => {
   });
 
   it('pierde la partida antes de 20.000 ticks sin moverse ni disparar', () => {
-    const state = createState(level, 1);
+    const state = createState(level, 1, [{ lives: START_LIVES, score: 0, weaponLevel: 0 }]);
     run(state, cmd(null), 20_000);
     expect(state.status).toBe('lost');
   });
