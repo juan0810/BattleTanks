@@ -34,9 +34,18 @@ export function drawHud(ctx: CanvasRenderingContext2D, state: GameState, enemyIc
     }
   }
 
+  const afterIconsY = FIELD_Y + 10 * 8;
   const player = state.players[0];
-  drawText(ctx, 'VIDAS', HUD_X, FIELD_Y + 88, '#202020');
-  drawText(ctx, String(reserveLives(state, 0)), HUD_X, FIELD_Y + 98, '#202020');
-  drawText(ctx, 'PTS', HUD_X, FIELD_Y + 128, '#202020');
-  drawText(ctx, String(player?.score ?? 0), HUD_X, FIELD_Y + 138, '#202020');
+  drawText(ctx, 'I-P', HUD_X, afterIconsY, '#202020');
+  drawText(ctx, String(reserveLives(state, 0)), HUD_X, afterIconsY + 10, '#202020');
+
+  const flagY = afterIconsY + 28;
+  ctx.fillStyle = '#202020';
+  ctx.fillRect(HUD_X + 1, flagY, 2, 14);
+  ctx.fillStyle = '#d04040';
+  ctx.fillRect(HUD_X + 3, flagY, 10, 7);
+  drawText(ctx, String(state.levelIndex + 1), HUD_X + 16, flagY + 4, '#202020');
+
+  drawText(ctx, 'PTS', HUD_X, afterIconsY + 56, '#202020');
+  drawText(ctx, String(player?.score ?? 0), HUD_X, afterIconsY + 66, '#202020');
 }
