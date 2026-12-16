@@ -32,7 +32,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 | 04 | [Disparos y destrucción](phases/04-disparos.md) | ✅ | 03 | — |
 | 05 | [Enemigos e IA](phases/05-enemigos.md) | ✅ | 04 | — |
 | 06 | [Reglas y flujo de partida](phases/06-reglas-flujo.md) | ✅ | 05 | — |
-| 07 | [Power-ups y terreno completo](phases/07-powerups.md) | ⬜ | 06 | Cerrar preguntas y escribir fichas T07 |
+| 07 | [Power-ups y terreno completo](phases/07-powerups.md) | 🟡 | 06 | Lanzar T07-01 y T07-03 |
 | 08 | [Audio](phases/08-audio.md) | ⬜ | 04 | Ruido y efectos definitivos |
 | 09 | [Editor de niveles](phases/09-editor.md) | ⬜ | 06 | Modelo del editor y ratón |
 | 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | ⬜ | 06–09 | 10 niveles y despliegue |

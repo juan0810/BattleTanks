@@ -77,5 +77,8 @@ Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 | [T06-06 Escena de recuento](T06-06-escena-recuento.md) | 06 | paralela | T06-01, T06-03, T06-04 |
 | [T06-07 Intro, game over y título](T06-07-escenas-intro-gameover-titulo.md) | 06 | paralela | T06-03, T06-04 |
 | [T06-08 Integración del flujo de juego](T06-08-integracion-flujo-juego.md) | 06 | secuencial | T06-02, T06-03, T06-05, T06-06, T06-07 |
+| [T07-01 Aparición al primer impacto, sustitución y caducidad](T07-01-aparicion-portador.md) | 07 | secuencial | — |
+| [T07-02 Recogida, puntos y los seis efectos](T07-02-recogida-efectos.md) | 07 | secuencial | T07-01 |
+| [T07-03 Iconos, agua animada y parpadeo de fortificación](T07-03-iconos-agua-parpadeo.md) | 07 | paralela | — |
 
 El estado de cada ficha está en su cabecera, y el de la fase, en la tabla «Tareas atómicas» de la fase.

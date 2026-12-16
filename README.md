@@ -246,7 +246,7 @@ El plan detallado de cada fase, las decisiones de diseño (ADR) y el tablero de 
 | 4 | Disparos y destrucción del terreno, base destruible, explosiones | ✅ Hecho |
 | 5 | Enemigos: aparición, 4 tipos, IA, vidas y reaparición | ✅ Hecho |
 | 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | ✅ Hecho |
-| 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | Pendiente |
+| 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | En curso |
 | 8 | Audio: efectos definitivos y música propia | Pendiente |
 | 9 | Editor de niveles | Pendiente |
 | 10 | Contenido y pulido: 10 niveles, dificultad, partículas | Pendiente |
