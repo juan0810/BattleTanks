@@ -69,6 +69,11 @@ export class Synth implements SoundSink {
     return this.ctx?.currentTime ?? 0;
   }
 
+  /** ¿Hay AudioContext listo para programar notas? */
+  ready(): boolean {
+    return this.ctx !== null && this.ctx.state !== 'closed';
+  }
+
   /** Nota simple con caída exponencial; base de todos los efectos. */
   tone(freq: number, durationS: number, type: OscillatorType = 'square', slideTo?: number, gain = 1): void {
     this.toneAt(freq, this.now(), durationS, type, gain, slideTo);

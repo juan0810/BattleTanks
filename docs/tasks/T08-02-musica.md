@@ -1,6 +1,6 @@
 # T08-02 — Secuenciador y las cuatro piezas
 
-> **Estado**: ⬜ Pendiente · **Fase**: [08 — Audio](../phases/08-audio.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [08 — Audio](../phases/08-audio.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -20,6 +20,7 @@ Existe un secuenciador que programa notas con `AudioContext.currentTime` y cuatr
 **Crear o modificar**:
 - `src/audio/music.ts`: `Note`, `Song`, `secondsPerStep`, `scheduleNotes`, `scheduleSong`, `Music`.
 - `src/audio/songs.ts` (nuevo): `SONGS`.
+- `src/audio/synth.ts`: `ready()`.
 - `src/audio/audioBus.ts`: `playMusic` y `stopMusic`.
 - `src/main.ts`: construir `Music` y pasarlo a `AudioBus`.
 - `tests/music.test.ts` (nuevo): tiempos puros y programación.
@@ -72,12 +73,12 @@ Reglas:
 
 ## Criterios de aceptación
 
-- [ ] `secondsPerStep(120) === 0.125`.
-- [ ] Los silencios avanzan el tiempo pero no generan notas.
-- [ ] `Music.play` no programa si `ready()` es false.
-- [ ] `Music.stop` para todas las voces.
-- [ ] Hay cuatro piezas originales y ninguna usa archivos externos.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] `secondsPerStep(120) === 0.125`.
+- [x] Los silencios avanzan el tiempo pero no generan notas.
+- [x] `Music.play` no programa si `ready()` es false.
+- [x] `Music.stop` para todas las voces.
+- [x] Hay cuatro piezas originales y ninguna usa archivos externos.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -102,3 +103,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-16 — Implementada y verificada.

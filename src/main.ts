@@ -1,5 +1,6 @@
 import type { App } from './app';
 import { AudioBus } from './audio/audioBus';
+import { Music } from './audio/music';
 import { Synth } from './audio/synth';
 import { FixedLoop } from './core/loop';
 import { SceneManager } from './core/scenes';
@@ -34,7 +35,7 @@ const app: App = {
   scenes: new SceneManager(),
   keyboard,
   renderer: new Renderer(createSprites()),
-  audio: new AudioBus(synth),
+  audio: new AudioBus(synth, new Music(synth)),
 };
 app.scenes.change(new TitleScene(app));
 
