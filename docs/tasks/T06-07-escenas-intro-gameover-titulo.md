@@ -1,6 +1,6 @@
 # T06-07 — Escenas StageIntro, GameOver y menú de título
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -79,11 +79,11 @@ TitleScene:
 
 ## Criterios de aceptación
 
-- [ ] StageIntro muestra el nivel y termina por tiempo o Enter/Space.
-- [ ] GameOver muestra fin de partida y marca récord nuevo cuando corresponde.
-- [ ] TitleScene permite elegir opciones con teclado y muestra el récord.
-- [ ] `new TitleScene(app)` sin opciones sigue compilando y funcionando (nivel 0 y editor).
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] StageIntro muestra el nivel y termina por tiempo o Enter/Space.
+- [x] GameOver muestra fin de partida y marca récord nuevo cuando corresponde.
+- [x] TitleScene permite elegir opciones con teclado y muestra el récord.
+- [x] `new TitleScene(app)` sin opciones sigue compilando y funcionando (nivel 0 y editor).
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -108,5 +108,6 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 
 ## Registro de cambios
 
+- 2026-12-16 — Implementadas `StageIntroScene`, `GameOverScene` y menú de título con `TitleOptions` opcional y valores por defecto.
 - 2026-12-16 — Contrato ajustado: `TitleOptions` opcional con valores por defecto, para no tocar `main.ts`, `editor.ts` ni `gameScene.ts` (el cableado real es T06-08). Se fijan en `No tocar` los tres archivos.
 - 2026-12-15 — Ficha creada.
