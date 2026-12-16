@@ -1,6 +1,6 @@
 # T06-04 — Fuente bitmap 8×8
 
-> **Estado**: ⬜ Pendiente · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [06 — Reglas y flujo de partida](../phases/06-reglas-flujo.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -49,10 +49,10 @@ export function drawText(
 
 ## Criterios de aceptación
 
-- [ ] `drawText` conserva la firma y el comportamiento de alineación.
-- [ ] Renderiza los caracteres usados por el juego (`BATTLE TANKS`, `ENTER JUGAR`, `E EDITOR DE NIVELES`, `PAUSA`, `NIVEL`, `FIN DE LA PARTIDA`, `¡NUEVO RÉCORD!`, `1 JUGADOR`, `NIVELES PROPIOS`, `EDITOR`, `VIDAS`, `PTS`, números).
-- [ ] No usa fuentes del navegador ni assets externos.
-- [ ] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
+- [x] `drawText` conserva la firma y el comportamiento de alineación.
+- [x] Renderiza los caracteres usados por el juego (`BATTLE TANKS`, `ENTER JUGAR`, `E EDITOR DE NIVELES`, `PAUSA`, `NIVEL`, `FIN DE LA PARTIDA`, `¡NUEVO RÉCORD!`, `1 JUGADOR`, `NIVELES PROPIOS`, `EDITOR`, `VIDAS`, `PTS`, números).
+- [x] No usa fuentes del navegador ni assets externos.
+- [x] `npm run typecheck && npm run lint && npm run format:check && npm test && npm run build` pasan.
 
 ## Tests obligatorios
 
@@ -76,4 +76,5 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 
 ## Registro de cambios
 
+- 2026-12-16 — Implementada fuente bitmap 8×8 con atlas teñido por color y caché.
 - 2026-12-15 — Ficha creada.
