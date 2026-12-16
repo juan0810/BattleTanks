@@ -1,4 +1,5 @@
 import { blocksBullet, damageTile, getTile, isBaseRingSub } from './map';
+import { spawnPowerUp } from './powerups';
 import {
   BASE_CELL,
   CELL,
@@ -170,6 +171,10 @@ export function updateBullets(state: GameState, events: SimEvent[]): void {
         removed.add(i);
         if (tank.shieldTicks > 0) {
           break;
+        }
+        if (tank.side === 'enemy' && tank.carriesPowerUp) {
+          tank.carriesPowerUp = false;
+          spawnPowerUp(state, events);
         }
         tank.hp--;
         const tx = tank.x + CELL / 2;
