@@ -127,3 +127,19 @@ export function drawText(
     ctx.drawImage(atlas, sx, 0, GW, GH, dx + i * GW, y, GW, GH);
   }
 }
+
+export function drawScaledText(
+    ctx: CanvasRenderingContext2D,
+    text: string,
+    x: number,
+    y: number,
+    color: string,
+    align: 'left' | 'center' | 'right',
+    scale: number,
+  ): void {
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.scale(scale, scale);
+    drawText(ctx, text, 0, 0, color, align);
+    ctx.restore();
+  }
