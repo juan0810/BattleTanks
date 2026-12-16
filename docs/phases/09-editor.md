@@ -1,6 +1,6 @@
 # Fase 09 — Editor de niveles
 
-> **Estado**: ⬜ Pendiente · **Depende de**: 06 · **Última revisión**: 2026-12-14
+> **Estado**: 🟡 En curso · **Depende de**: 06 · **Última revisión**: 2026-12-16
 
 ## Objetivo
 
@@ -45,11 +45,13 @@ Disposición en la pantalla de 256×224:
 │   (rejilla 8 px tenue)   │ G I     │
 │                          │ pincel  │
 │                          │ espejo  │
-│                          │ oleada  │
+│                          │ OL 20   │
 └──────────────────────────┴─────────┘
 ```
 
-- **Ratón** (`input/mouse.ts`, nuevo): convierte las coordenadas del canvas a la resolución lógica teniendo en cuenta la escala CSS. Botón izquierdo pinta; botón derecho borra (pinta vacío).
+La oleada se edita en un panel superpuesto (`O`): en el lateral de 36 px no caben cuatro contadores con botones. El lateral solo muestra el total (`OL 20`).
+
+- **Ratón** (`input/mouse.ts`, nuevo): convierte las coordenadas del canvas a la resolución lógica teniendo en cuenta la escala CSS. Botón izquierdo pinta; botón derecho borra (pinta vacío). Ficha: `T09-03`.
 - **Atajos**: `1`–`6` terreno · `Z`/`X` pincel 8/16 · `H` espejo · `Ctrl+Z` / `Ctrl+Y` deshacer y rehacer · `T` probar · `S` guardar · `L` cargar · `N` nuevo · `Esc` salir (avisa si hay cambios sin guardar).
 - **Probar**: abre `GameScene` con el nivel en edición; al terminar o con `Esc`, vuelve al editor con el modelo intacto.
 - **Textos** (nombre del nivel, importar y exportar): un pequeño panel HTML superpuesto al canvas (`<dialog>` con `<input>` o `<textarea>`), porque escribir texto en un canvas es mucho trabajo para poco beneficio. Exportar copia el JSON al portapapeles y también lo muestra en el `<textarea>`.
@@ -60,15 +62,16 @@ Disposición en la pantalla de 256×224:
 
 ## Tareas
 
-- [ ] `editor/model.ts`: pintar, espejo, zonas protegidas, deshacer y rehacer, `toLevel`, `fromLevel`, `buildWave`
-- [ ] `input/mouse.ts`
-- [ ] Escena del editor: rejilla, paleta, cursor y atajos
-- [ ] Editor de la oleada
-- [ ] Probar y volver
-- [ ] Diálogos HTML de nombre, importar y exportar
-- [ ] Guardar, cargar y borrar con `levels/storage.ts`
-- [ ] Lista de niveles propios en el título
-- [ ] Tests del modelo
+- [ ] [T09-01](../tasks/T09-01-modelo-editor.md) — `editor/model.ts`: pintar, espejo, zonas protegidas, deshacer y rehacer
+- [ ] [T09-02](../tasks/T09-02-oleada-y-nivel.md) — `buildWave`, contadores de oleada, `toLevel` y `fromLevel`
+- [ ] [T09-03](../tasks/T09-03-entrada-raton-ctrl.md) — `input/mouse.ts` y atajos con Ctrl/Cmd en `Keyboard`
+- [ ] [T09-04](../tasks/T09-04-escena-pintado.md) — Escena del editor: rejilla, sombreado, cursor, pintado y atajos
+- [ ] [T09-05](../tasks/T09-05-panel-paleta.md) — Paleta, pincel y espejo en el panel lateral
+- [ ] [T09-06](../tasks/T09-06-editor-oleada.md) — Editor de la oleada
+- [ ] [T09-07](../tasks/T09-07-dialogos-html.md) — Diálogos HTML de texto y elección, y portapapeles
+- [ ] [T09-08](../tasks/T09-08-guardar-cargar-json.md) — Guardar, cargar, importar, exportar y aviso de cambios sin guardar
+- [ ] [T09-09](../tasks/T09-09-probar-volver.md) — Probar y volver: `GameScene` en modo prueba
+- [ ] [T09-10](../tasks/T09-10-niveles-propios-titulo.md) — Lista de niveles propios en el título (final)
 
 ## Criterios de aceptación
 
@@ -84,12 +87,13 @@ Disposición en la pantalla de 256×224:
 ## Decisiones
 
 - Diálogos HTML para la entrada de texto. Si se quisiera todo en canvas (p. ej. para una versión de mando), escribir un ADR.
-
-## Preguntas abiertas
-
-- ¿Simetría también vertical? Propuesta: solo horizontal (la base rompe la simetría vertical).
-- ¿Orden de la oleada editable uno a uno? Propuesta: no; los contadores bastan para empezar.
+- **Simetría solo horizontal** (2026-12-16): la vertical rompe con la base y el jugador abajo; no se implementa.
+- **El orden de la oleada no se edita uno a uno** (2026-12-16): bastan los cuatro contadores y `buildWave`, determinista; la proporción reparte cada tipo y en empate va primero el más débil.
+- **La oleada se edita en un panel superpuesto** (2026-12-16): en el lateral de 36 px no caben cuatro contadores con botones; se abre con `O`.
+- **Probar no puntúa** (2026-12-16): la partida de prueba (`T`) no reparte recuento, no guarda récord y vuelve al editor al terminar o con `Esc`.
+- **Ctrl/Cmd en el teclado** (2026-12-16): `Keyboard` gana `consumeShortcut(code)` para distinguir combos como `Ctrl+Z`/`Ctrl+Y` de la tecla suelta.
 
 ## Registro de cambios
 
 - 2026-12-14 — Documento creado.
+- 2026-12-16 — Preguntas abiertas resueltas; fichas T09-01…T09-10 escritas; el editor de la oleada pasa a panel superpuesto.
