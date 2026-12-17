@@ -1,0 +1,43 @@
+import { levelFromCells } from '../format';
+
+/** Nivel 5 — «Fortaleza». Diseño propio. */
+export const level05 = levelFromCells(
+  'Fortaleza',
+  [
+    '.............',
+    '...RR...RR...',
+    '..R..BBB..R..',
+    '.R..B...B..R.',
+    '.R.B.....B.R.',
+    '...B.....B...',
+    'RR.B.....B.RR',
+    '...B.....B...',
+    '.R.B.....B.R.',
+    '.R..B...B..R.',
+    '..R..BBB..R..',
+    '...RR.....RR.',
+    '.............',
+  ],
+  [
+    'basic',
+    'rapid',
+    'basic',
+    'fast',
+    'armored',
+    'basic',
+    'rapid',
+    'basic',
+    'fast',
+    'rapid',
+    'basic',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'basic',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+  ],
+);

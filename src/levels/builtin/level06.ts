@@ -1,0 +1,43 @@
+import { levelFromCells } from '../format';
+
+/** Nivel 6 — «Lago helado». Diseño propio. */
+export const level06 = levelFromCells(
+  'Lago helado',
+  [
+    '.............',
+    '.III.....III.',
+    '.I.I.RRR.I.I.',
+    '.III.R.R.III.',
+    '.....R.R.....',
+    '.WW..R.R..WW.',
+    '.WW..I.I..WW.',
+    '.WW..I.I..WW.',
+    '.....I.I.....',
+    '.III.III.III.',
+    '.I.I.....I.I.',
+    '.III.....III.',
+    '.............',
+  ],
+  [
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+  ],
+);
