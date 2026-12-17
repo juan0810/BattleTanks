@@ -17,7 +17,16 @@ import {
   waveTotal,
   type EditorModel,
 } from '../src/editor/model';
-import { PALETTE_ROW_H, PALETTE_Y, PANEL_W, PANEL_X, paletteAt, subAt } from '../src/editor/layout';
+import {
+  PALETTE_ROW_H,
+  PALETTE_Y,
+  PANEL_W,
+  PANEL_X,
+  WAVE_PANEL,
+  paletteAt,
+  subAt,
+  waveHit,
+} from '../src/editor/layout';
 import { BUILTIN_LEVELS } from '../src/levels/builtin';
 import { levelToTiles, validateLevel } from '../src/levels/format';
 import { FIELD_X, FIELD_Y } from '../src/render/layout';
@@ -437,5 +446,43 @@ describe('editor layout: paletteAt', () => {
 
   it('la frontera entre dos filas pertenece a la fila 1', () => {
     expect(paletteAt(PANEL_X, PALETTE_Y + PALETTE_ROW_H)).toBe(1);
+  });
+});
+
+describe('editor layout: waveHit', () => {
+  const minusX = WAVE_PANEL.x + 120;
+  const plusX = WAVE_PANEL.x + 140;
+  const rowY = (i: number): number => WAVE_PANEL.y + 24 + i * 14;
+
+  it('los botones de la fila 0 son basic con delta +1 y -1', () => {
+    expect(waveHit(plusX, rowY(0))).toEqual({ kind: 'basic', delta: 1 });
+    expect(waveHit(minusX, rowY(0))).toEqual({ kind: 'basic', delta: -1 });
+  });
+
+  it('las filas 1, 2 y 3 devuelven fast, rapid y armored', () => {
+    const kinds = ['fast', 'rapid', 'armored'];
+    for (let i = 1; i <= 3; i++) {
+      expect(waveHit(plusX, rowY(i))).toEqual({ kind: kinds[i - 1], delta: 1 });
+      expect(waveHit(minusX, rowY(i))).toEqual({ kind: kinds[i - 1], delta: -1 });
+    }
+  });
+
+  it('acepta el centro y las esquinas de cada botón', () => {
+    for (const [bx, delta] of [
+      [minusX, -1],
+      [plusX, 1],
+    ] as const) {
+      const expected = { kind: 'basic', delta };
+      expect(waveHit(bx, rowY(0))).toEqual(expected);
+      expect(waveHit(bx + 6, rowY(0) + 6)).toEqual(expected);
+      expect(waveHit(bx + 11, rowY(0) + 11)).toEqual(expected);
+    }
+  });
+
+  it('un píxel entre botones o fuera del panel devuelve null', () => {
+    expect(waveHit(minusX + 12, rowY(0) + 6)).toBeNull();
+    expect(waveHit(WAVE_PANEL.x, WAVE_PANEL.y)).toBeNull();
+    expect(waveHit(WAVE_PANEL.x + WAVE_PANEL.w, rowY(0) + 6)).toBeNull();
+    expect(waveHit(plusX, rowY(4))).toBeNull();
   });
 });

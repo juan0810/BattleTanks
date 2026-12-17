@@ -3,17 +3,31 @@ import type { Scene } from '../core/scenes';
 import { drawScaledText, drawText } from '../render/font';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from '../render/layout';
 import { TitleScene } from '../scenes/titleScene';
-import { FIELD_PX, GRID_SUBS, SUB, Terrain } from '../sim/types';
-import { PALETTE_ROW_H, PALETTE_Y, PANEL_W, PANEL_X, paletteAt, subAt } from './layout';
-import { beginStroke, createModel, endStroke, isProtected, paint, redo, undo, type EditorModel } from './model';
+import { FIELD_PX, GRID_SUBS, SUB, Terrain, type EnemyKind } from '../sim/types';
+import { PALETTE_ROW_H, PALETTE_Y, PANEL_W, PANEL_X, WAVE_PANEL, paletteAt, subAt, waveHit } from './layout';
+import {
+  beginStroke,
+  createModel,
+  endStroke,
+  isProtected,
+  paint,
+  redo,
+  setWaveCount,
+  undo,
+  waveTotal,
+  type EditorModel,
+} from './model';
 
 const TERRAIN_COLORS = ['#000000', '#b83818', '#808080', '#2050c8', '#208040', '#c8e0f0'] as const;
 const PALETTE_LETTERS = ['.', 'B', 'R', 'W', 'G', 'I'] as const;
+const WAVE_KINDS: readonly EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
+const WAVE_LABELS = ['BASICO', 'RAPIDO', 'TIRO RAPIDO', 'BLINDADO'] as const;
 
 /** Editor de niveles: rejilla, pintado con ratón, espejo y deshacer/rehacer. */
 export class EditorScene implements Scene {
   private stroking = false;
   private wasDown = false;
+  private waveOpen = false;
 
   constructor(
     private readonly app: App,
@@ -30,8 +44,21 @@ export class EditorScene implements Scene {
     if (keyboard.consume('KeyH')) this.model.mirror = !this.model.mirror;
     if (keyboard.consumeShortcut('KeyZ')) undo(this.model);
     if (keyboard.consumeShortcut('KeyY')) redo(this.model);
+    if (keyboard.consume('KeyO')) this.toggleWave();
     if (keyboard.consume('Escape')) {
-      this.app.scenes.change(new TitleScene(this.app));
+      if (this.waveOpen) {
+        this.waveOpen = false;
+      } else {
+        this.app.scenes.change(new TitleScene(this.app));
+      }
+      return;
+    }
+    if (this.waveOpen) {
+      if (this.app.mouse.consumeDown('left')) {
+        const mouse = this.app.mouse.state();
+        const hit = waveHit(mouse.x, mouse.y);
+        if (hit !== null) setWaveCount(this.model, hit.kind, hit.delta);
+      }
       return;
     }
     if (this.app.mouse.consumeDown('left')) {
@@ -40,6 +67,15 @@ export class EditorScene implements Scene {
       if (picked !== null) this.model.brush = picked;
     }
     this.updateMouse();
+  }
+
+  private toggleWave(): void {
+    this.waveOpen = !this.waveOpen;
+    if (this.waveOpen && this.stroking) {
+      endStroke(this.model);
+      this.stroking = false;
+      this.wasDown = false;
+    }
   }
 
   private updateMouse(): void {
@@ -80,6 +116,38 @@ export class EditorScene implements Scene {
     this.drawProtected(ctx);
     this.drawCursor(ctx);
     this.drawPanel(ctx);
+    if (this.waveOpen) this.drawWavePanel(ctx);
+  }
+
+  private drawWavePanel(ctx: CanvasRenderingContext2D): void {
+    const { x, y, w, h } = WAVE_PANEL;
+    ctx.fillStyle = '#101010';
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = '#e8c020';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    drawText(ctx, 'OLEADA', x + 8, y + 8, '#e8c020');
+    drawText(ctx, `TOTAL ${waveTotal(this.model.wave)}`, x + w - 8, y + 8, '#ffffff', 'right');
+    for (let i = 0; i < WAVE_KINDS.length; i++) {
+      const kind = WAVE_KINDS[i] ?? 'basic';
+      const rowY = y + 24 + i * 14;
+      drawText(ctx, WAVE_LABELS[i] ?? '', x + 8, rowY + 3, '#ffffff');
+      const count = this.model.wave[kind];
+      drawText(ctx, String(count), x + 96, rowY + 3, count === 0 ? '#e04040' : '#ffffff', 'center');
+      this.drawWaveButton(ctx, x + 120, rowY, -1);
+      this.drawWaveButton(ctx, x + 140, rowY, 1);
+    }
+  }
+
+  private drawWaveButton(ctx: CanvasRenderingContext2D, x: number, y: number, delta: 1 | -1): void {
+    ctx.fillStyle = '#202020';
+    ctx.fillRect(x, y, 12, 12);
+    ctx.strokeStyle = '#e8c020';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, 11, 11);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x + 3, y + 5, 6, 2);
+    if (delta > 0) ctx.fillRect(x + 5, y + 3, 2, 6);
   }
 
   private drawPanel(ctx: CanvasRenderingContext2D): void {

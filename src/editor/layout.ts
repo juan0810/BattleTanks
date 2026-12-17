@@ -1,5 +1,5 @@
 import { FIELD_X, FIELD_Y } from '../render/layout';
-import { GRID_SUBS, SUB, type Terrain } from '../sim/types';
+import { GRID_SUBS, SUB, type EnemyKind, type Terrain } from '../sim/types';
 
 /** Panel lateral del editor. */
 export const PANEL_X = 220;
@@ -8,6 +8,15 @@ export const PANEL_W = 36;
 /** Paleta de terrenos del panel lateral. */
 export const PALETTE_Y = 32;
 export const PALETTE_ROW_H = 14;
+
+export interface WaveHit {
+  kind: EnemyKind;
+  delta: 1 | -1;
+}
+
+export const WAVE_PANEL = { x: 40, y: 68, w: 176, h: 88 } as const;
+
+const WAVE_ORDER: readonly EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
 
 /** Píxeles de pantalla → sub-bloque del campo; `null` si está fuera del campo. */
 export function subAt(px: number, py: number): { sx: number; sy: number } | null {
@@ -23,4 +32,16 @@ export function paletteAt(px: number, py: number): Terrain | null {
   const row = Math.floor((py - PALETTE_Y) / PALETTE_ROW_H);
   if (row < 0 || row >= 6) return null;
   return row as Terrain;
+}
+
+/** Botón `−`/`+` del panel de oleada que hay en (px, py); `null` si no hay ninguno. */
+export function waveHit(px: number, py: number): WaveHit | null {
+  for (const [i, kind] of WAVE_ORDER.entries()) {
+    const y = WAVE_PANEL.y + 24 + i * 14;
+    const minusX = WAVE_PANEL.x + 120;
+    const plusX = WAVE_PANEL.x + 140;
+    if (px >= minusX && px < minusX + 12 && py >= y && py < y + 12) return { kind, delta: -1 };
+    if (px >= plusX && px < plusX + 12 && py >= y && py < y + 12) return { kind, delta: 1 };
+  }
+  return null;
 }
