@@ -8,6 +8,7 @@ import { drawText, drawScaledText } from '../render/font';
 import { SCREEN_H, SCREEN_W } from '../render/layout';
 import { GameScene } from './gameScene';
 import { StageIntroScene } from './stageIntroScene';
+import { UserLevelsScene } from './userLevelsScene';
 
 export interface TitleOptions {
   hiScore: number;
@@ -60,7 +61,7 @@ export class TitleScene implements Scene {
         onEditor: () => {
           this.app.scenes.change(new EditorScene(this.app));
         },
-        onUserLevels: () => {},
+        onUserLevels: () => this.app.scenes.change(new UserLevelsScene(this.app)),
       };
     }
   }

@@ -1,6 +1,6 @@
 # T09-08 — Guardar, cargar, importar, exportar y aviso de cambios sin guardar
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -58,13 +58,13 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `S` guarda con el nombre pedido y reemplaza el nivel del mismo nombre; `GUARDADO` aparece brevemente.
-- [ ] `L` lista los niveles guardados y carga el elegido con sus tiles y su oleada.
-- [ ] `E` muestra el JSON y lo copia al portapapeles; `I` acepta ese mismo JSON y reconstruye el nivel.
-- [ ] Un JSON inválido muestra `JSON NO VALIDO` y deja el modelo intacto.
-- [ ] `N` y `Esc` con cambios sin guardar piden confirmación; sin cambios no.
-- [ ] Mientras hay un diálogo abierto, pintar y los atajos no responden.
-- [ ] Recargar la página y volver a `L` sigue mostrando el nivel guardado.
+- [x] `S` guarda con el nombre pedido y reemplaza el nivel del mismo nombre; `GUARDADO` aparece brevemente.
+- [x] `L` lista los niveles guardados y carga el elegido con sus tiles y su oleada.
+- [x] `E` muestra el JSON y lo copia al portapapeles; `I` acepta ese mismo JSON y reconstruye el nivel.
+- [x] Un JSON inválido muestra `JSON NO VALIDO` y deja el modelo intacto.
+- [x] `N` y `Esc` con cambios sin guardar piden confirmación; sin cambios no.
+- [x] Mientras hay un diálogo abierto, pintar y los atajos no responden.
+- [x] Recargar la página y volver a `L` sigue mostrando el nivel guardado.
 
 ## Tests obligatorios
 
@@ -84,3 +84,7 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementado en `src/editor/editor.ts`: atajos S/L/I/E/N/Esc, diálogos HTML, estado `dirty` y mensajes temporales.
+- 2026-12-17 — Revisión de UI: ayuda fija bajo el campo con los controles del editor, cómo probar y cómo guardar.
+- 2026-12-17 — Corregido: no se guarda con el nombre vacío (muestra `NOMBRE OBLIGATORIO`) y los diálogos de texto no interceptan las teclas de control del juego.
+- 2026-12-17 — Revisión de flujo: al aceptar el nombre, guardar vuelve directamente al título (`S GUARDAR Y SALIR`); los nombres de nivel se normalizan a mayúsculas.

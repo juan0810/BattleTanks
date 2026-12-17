@@ -3,16 +3,35 @@ import {
   MAX_UNDO,
   WAVE_TOTAL,
   beginStroke,
+  buildWave,
   createModel,
   endStroke,
+  fromLevel,
   isProtected,
   paint,
   redo,
   resetModel,
+  setWaveCount,
+  toLevel,
   undo,
+  waveTotal,
   type EditorModel,
 } from '../src/editor/model';
-import { GRID_SUBS, Terrain } from '../src/sim/types';
+import {
+  EDITOR_SUB,
+  PALETTE_ROW_H,
+  PALETTE_Y,
+  PANEL_W,
+  PANEL_X,
+  WAVE_PANEL,
+  paletteAt,
+  subAt,
+  waveHit,
+} from '../src/editor/layout';
+import { BUILTIN_LEVELS } from '../src/levels/builtin';
+import { levelToTiles, validateLevel } from '../src/levels/format';
+import { FIELD_X, FIELD_Y } from '../src/render/layout';
+import { GRID_SUBS, Terrain, type EnemyKind } from '../src/sim/types';
 
 function tileAt(model: EditorModel, sx: number, sy: number): number {
   return model.tiles[sy * GRID_SUBS + sx] as number;
@@ -26,6 +45,12 @@ function bricksOf(model: EditorModel): string[] {
     }
   }
   return result;
+}
+
+function waveCounts(wave: readonly EnemyKind[]): Record<EnemyKind, number> {
+  const counts: Record<EnemyKind, number> = { basic: 0, fast: 0, rapid: 0, armored: 0 };
+  for (const kind of wave) counts[kind]++;
+  return counts;
 }
 
 describe('editor model', () => {
@@ -286,5 +311,181 @@ describe('editor model', () => {
 
     resetModel(model, 'NUEVO DOS');
     expect(model.name).toBe('NUEVO DOS');
+  });
+});
+
+describe('editor oleada y nivel', () => {
+  it('buildWave respeta el ejemplo exacto y es determinista', () => {
+    const input = { basic: 12, fast: 4, rapid: 3, armored: 1 };
+    const expected =
+      'basic,basic,basic,fast,basic,rapid,basic,basic,fast,basic,basic,rapid,basic,fast,basic,basic,basic,fast,rapid,armored'.split(
+        ',',
+      );
+    expect(buildWave(input)).toEqual(expected);
+    expect(buildWave(input)).toEqual(buildWave(input));
+  });
+
+  it('buildWave reparte en partes iguales repitiendo el orden de tipos', () => {
+    const expected = Array.from({ length: 5 }, () => ['basic', 'fast', 'rapid', 'armored']).flat();
+    expect(buildWave({ basic: 5, fast: 5, rapid: 5, armored: 5 })).toEqual(expected);
+  });
+
+  it('buildWave con un solo tipo o con todo a cero', () => {
+    expect(buildWave({ basic: 20, fast: 0, rapid: 0, armored: 0 })).toEqual(Array(20).fill('basic'));
+    expect(buildWave({ basic: 0, fast: 0, rapid: 0, armored: 0 })).toEqual([]);
+  });
+
+  it('waveTotal suma los cuatro contadores', () => {
+    expect(waveTotal({ basic: 12, fast: 4, rapid: 3, armored: 1 })).toBe(20);
+    expect(waveTotal({ basic: 1, fast: 2, rapid: 3, armored: 4 })).toBe(10);
+  });
+
+  it('setWaveCount reparte la diferencia manteniendo la suma', () => {
+    const model = createModel();
+    model.wave = { basic: 12, fast: 4, rapid: 3, armored: 1 };
+    expect(setWaveCount(model, 'armored', 1)).toBe(true);
+    expect(model.wave).toEqual({ basic: 11, fast: 4, rapid: 3, armored: 2 });
+    model.wave = { basic: 20, fast: 0, rapid: 0, armored: 0 };
+    expect(setWaveCount(model, 'basic', -1)).toBe(true);
+    expect(model.wave).toEqual({ basic: 19, fast: 1, rapid: 0, armored: 0 });
+  });
+
+  it('setWaveCount rechaza contadores fuera de rango y delta 0 no cambia nada', () => {
+    const model = createModel();
+    model.wave = { basic: 12, fast: 0, rapid: 3, armored: 5 };
+    expect(setWaveCount(model, 'fast', -1)).toBe(false);
+    expect(model.wave).toEqual({ basic: 12, fast: 0, rapid: 3, armored: 5 });
+    model.wave = { basic: 20, fast: 0, rapid: 0, armored: 0 };
+    expect(setWaveCount(model, 'basic', 1)).toBe(false);
+    expect(model.wave).toEqual({ basic: 20, fast: 0, rapid: 0, armored: 0 });
+    expect(setWaveCount(model, 'fast', 0)).toBe(true);
+    expect(model.wave).toEqual({ basic: 20, fast: 0, rapid: 0, armored: 0 });
+  });
+
+  it('tras cualquier secuencia válida de setWaveCount la suma sigue siendo 20', () => {
+    const model = createModel();
+    const ops: [EnemyKind, number][] = [
+      ['armored', 1],
+      ['fast', 2],
+      ['basic', -2],
+      ['rapid', 1],
+      ['armored', 1],
+      ['basic', 1],
+      ['fast', -1],
+      ['rapid', 5],
+    ];
+    for (const [kind, delta] of ops) {
+      expect(setWaveCount(model, kind, delta)).toBe(true);
+      expect(waveTotal(model.wave)).toBe(20);
+      expect(Object.values(model.wave).every((n) => n >= 0)).toBe(true);
+    }
+  });
+
+  it('toLevel pone SIN NOMBRE si el nombre está vacío y valida', () => {
+    const model = createModel('   ');
+    const level = toLevel(model);
+    expect(level.name).toBe('SIN NOMBRE');
+    expect(() => validateLevel(level)).not.toThrow();
+    expect(level.rows).toHaveLength(26);
+    expect(level.rows.every((row) => row.length === 26)).toBe(true);
+    expect(level.wave).toHaveLength(20);
+  });
+
+  it('fromLevel copia los tiles y cuenta los tipos de la oleada', () => {
+    const rows = Array.from({ length: GRID_SUBS }, () => '.'.repeat(GRID_SUBS));
+    rows[0] = 'B' + '.'.repeat(GRID_SUBS - 1);
+    const level = validateLevel({ name: 'MINI', rows, wave: ['basic', 'fast', 'rapid'] });
+    const model = fromLevel(level);
+    expect(model.name).toBe('MINI');
+    expect(model.wave).toEqual({ basic: 1, fast: 1, rapid: 1, armored: 0 });
+    expect(model.tiles).toEqual(levelToTiles(level));
+  });
+
+  it('ida y vuelta toLevel(fromLevel(level01)) conserva nombre, filas y contadores', () => {
+    const level01 = BUILTIN_LEVELS[0]!;
+    const round = toLevel(fromLevel(level01));
+    expect(round.name).toBe(level01.name);
+    expect(round.rows).toEqual(level01.rows);
+    expect(waveCounts(round.wave)).toEqual(waveCounts(level01.wave));
+  });
+});
+
+describe('editor layout: subAt', () => {
+  it('esquina superior izquierda y su último píxel son el sub-bloque (0, 0)', () => {
+    expect(subAt(FIELD_X, FIELD_Y)).toEqual({ sx: 0, sy: 0 });
+    expect(subAt(FIELD_X + EDITOR_SUB - 1, FIELD_Y + EDITOR_SUB - 1)).toEqual({ sx: 0, sy: 0 });
+  });
+
+  it('el siguiente sub-bloque empieza en +EDITOR_SUB', () => {
+    expect(subAt(FIELD_X + EDITOR_SUB, FIELD_Y)).toEqual({ sx: 1, sy: 0 });
+  });
+
+  it('la esquina inferior derecha es el sub-bloque (25, 25)', () => {
+    const last = GRID_SUBS * EDITOR_SUB - 1;
+    expect(subAt(FIELD_X + last, FIELD_Y + last)).toEqual({ sx: 25, sy: 25 });
+  });
+
+  it('fuera del campo devuelve null', () => {
+    const size = GRID_SUBS * EDITOR_SUB;
+    expect(subAt(FIELD_X - 1, FIELD_Y)).toBeNull();
+    expect(subAt(FIELD_X + size, FIELD_Y + 100)).toBeNull();
+  });
+});
+
+describe('editor layout: paletteAt', () => {
+  it('cartografía cada fila al terreno correspondiente', () => {
+    expect(paletteAt(PANEL_X, PALETTE_Y)).toBe(Terrain.Empty);
+    for (let i = 0; i < 6; i++) {
+      expect(paletteAt(PANEL_X + PANEL_W - 1, PALETTE_Y + i * PALETTE_ROW_H)).toBe(i);
+    }
+  });
+
+  it('fuera de la paleta devuelve null', () => {
+    expect(paletteAt(PANEL_X, PALETTE_Y - 1)).toBeNull();
+    expect(paletteAt(PANEL_X, PALETTE_Y + 6 * PALETTE_ROW_H)).toBeNull();
+    expect(paletteAt(PANEL_X - 1, PALETTE_Y)).toBeNull();
+    expect(paletteAt(PANEL_X + PANEL_W, PALETTE_Y)).toBeNull();
+  });
+
+  it('la frontera entre dos filas pertenece a la fila 1', () => {
+    expect(paletteAt(PANEL_X, PALETTE_Y + PALETTE_ROW_H)).toBe(1);
+  });
+});
+
+describe('editor layout: waveHit', () => {
+  const minusX = WAVE_PANEL.x + 120;
+  const plusX = WAVE_PANEL.x + 140;
+  const rowY = (i: number): number => WAVE_PANEL.y + 24 + i * 14;
+
+  it('los botones de la fila 0 son basic con delta +1 y -1', () => {
+    expect(waveHit(plusX, rowY(0))).toEqual({ kind: 'basic', delta: 1 });
+    expect(waveHit(minusX, rowY(0))).toEqual({ kind: 'basic', delta: -1 });
+  });
+
+  it('las filas 1, 2 y 3 devuelven fast, rapid y armored', () => {
+    const kinds = ['fast', 'rapid', 'armored'];
+    for (let i = 1; i <= 3; i++) {
+      expect(waveHit(plusX, rowY(i))).toEqual({ kind: kinds[i - 1], delta: 1 });
+      expect(waveHit(minusX, rowY(i))).toEqual({ kind: kinds[i - 1], delta: -1 });
+    }
+  });
+
+  it('acepta el centro y las esquinas de cada botón', () => {
+    for (const [bx, delta] of [
+      [minusX, -1],
+      [plusX, 1],
+    ] as const) {
+      const expected = { kind: 'basic', delta };
+      expect(waveHit(bx, rowY(0))).toEqual(expected);
+      expect(waveHit(bx + 6, rowY(0) + 6)).toEqual(expected);
+      expect(waveHit(bx + 11, rowY(0) + 11)).toEqual(expected);
+    }
+  });
+
+  it('un píxel entre botones o fuera del panel devuelve null', () => {
+    expect(waveHit(minusX + 12, rowY(0) + 6)).toBeNull();
+    expect(waveHit(WAVE_PANEL.x, WAVE_PANEL.y)).toBeNull();
+    expect(waveHit(WAVE_PANEL.x + WAVE_PANEL.w, rowY(0) + 6)).toBeNull();
+    expect(waveHit(plusX, rowY(4))).toBeNull();
   });
 });

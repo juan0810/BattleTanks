@@ -1,6 +1,6 @@
 # T09-10 — Lista de niveles propios en el título
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -60,11 +60,11 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `NIVELES PROPIOS` en el título abre la lista de `loadUserLevels()`.
-- [ ] Las flechas/W/S mueven el cursor en bucle y `Enter` juega el nivel seleccionado.
-- [ ] `Supr` pide confirmación con un segundo `Supr` y borra del `localStorage` y de la lista.
-- [ ] Lista vacía muestra el aviso y `Esc` vuelve al título.
-- [ ] Tras borrar el último nivel de la lista no queda cursor fuera de rango.
+- [x] `NIVELES PROPIOS` en el título abre la lista de `loadUserLevels()`.
+- [x] Las flechas/W/S mueven el cursor en bucle y `Enter` juega el nivel seleccionado.
+- [x] `Supr` pide confirmación con un segundo `Supr` y borra del `localStorage` y de la lista.
+- [x] Lista vacía muestra el aviso y `Esc` vuelve al título.
+- [x] Tras borrar el último nivel de la lista no queda cursor fuera de rango.
 
 ## Tests obligatorios
 
@@ -84,3 +84,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementado: `src/scenes/userLevelsScene.ts` y conexión de `onUserLevels` en `src/scenes/titleScene.ts`.

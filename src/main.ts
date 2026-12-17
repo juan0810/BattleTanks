@@ -5,7 +5,8 @@ import { loadAudioSettings, saveAudioSettings, withMuted, withVolume } from './a
 import { Synth } from './audio/synth';
 import { FixedLoop } from './core/loop';
 import { SceneManager } from './core/scenes';
-import { Keyboard } from './input/keyboard';
+import { Keyboard, isTypingTarget } from './input/keyboard';
+import { Mouse } from './input/mouse';
 import { SCREEN_H, SCREEN_W } from './render/layout';
 import { Renderer } from './render/renderer';
 import { createSprites } from './render/sprites';
@@ -33,9 +34,11 @@ synth.setVolume(settings.volume);
 synth.setMuted(settings.muted);
 const keyboard = new Keyboard();
 keyboard.attach(window);
+const mouse = new Mouse();
+mouse.attach(canvas);
 window.addEventListener('keydown', () => synth.unlock(), { once: true });
 window.addEventListener('keydown', (event) => {
-  if (event.repeat) return;
+  if (event.repeat || isTypingTarget(event.target)) return;
   const current = { volume: synth.getVolume(), muted: synth.isMuted() };
   if (event.code === 'KeyM') {
     const next = withMuted(current, !synth.isMuted());
@@ -55,6 +58,7 @@ window.addEventListener('keydown', (event) => {
 const app: App = {
   scenes: new SceneManager(),
   keyboard,
+  mouse,
   renderer: new Renderer(createSprites()),
   audio: new AudioBus(synth, new Music(synth)),
 };
@@ -64,6 +68,7 @@ const loop = new FixedLoop(
   () => {
     app.scenes.update();
     keyboard.endTick();
+    mouse.endTick();
   },
   (alpha) => app.scenes.render(ctx, alpha),
 );

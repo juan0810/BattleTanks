@@ -1,6 +1,6 @@
 # T09-06 — Editor de la oleada
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -61,10 +61,10 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `O` abre y cierra el panel; `Escape` con el panel abierto solo lo cierra.
-- [ ] Se ven los cuatro contadores, su etiqueta, el total y los botones `−`/`+`.
-- [ ] Pulsar `+`/`−` cambia los contadores manteniendo la suma; bajar de 0 o pasar del total no cambia nada.
-- [ ] Con el panel abierto no se pinta en el campo.
+- [x] `O` abre y cierra el panel; `Escape` con el panel abierto solo lo cierra.
+- [x] Se ven los cuatro contadores, su etiqueta, el total y los botones `−`/`+`.
+- [x] Pulsar `+`/`−` cambia los contadores manteniendo la suma; bajar de 0 o pasar del total no cambia nada.
+- [x] Con el panel abierto no se pinta en el campo.
 
 ## Tests obligatorios
 
@@ -88,3 +88,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementado: `waveHit` y `WAVE_PANEL` en `src/editor/layout.ts`, panel de oleada en `src/editor/editor.ts` y tests en `tests/editor.test.ts`.
