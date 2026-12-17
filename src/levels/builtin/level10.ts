@@ -1,0 +1,43 @@
+import { levelFromCells } from '../format';
+
+/** Nivel 10 — «Asedio final». Diseño propio. */
+export const level10 = levelFromCells(
+  'Asedio final',
+  [
+    '.............',
+    '.R.B.WWW.B.R.',
+    '.R.B.III.B.R.',
+    '.R...I.I...R.',
+    '...BB.R.BB...',
+    '.WW.B...B.WW.',
+    '.WW..GGG..WW.',
+    '.WW..B.B..WW.',
+    '...RR...RR...',
+    '.G.BBIIIBB.G.',
+    '..R.......R..',
+    '..BB.....BB..',
+    '.............',
+  ],
+  [
+    'armored',
+    'fast',
+    'rapid',
+    'armored',
+    'armored',
+    'fast',
+    'rapid',
+    'basic',
+    'armored',
+    'fast',
+    'rapid',
+    'armored',
+    'armored',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+  ],
+);
