@@ -1,7 +1,7 @@
 # T09-01 — Modelo del editor: pincel, espejo, zonas protegidas y deshacer
 
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -106,11 +106,11 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `src/editor/model.ts` no importa nada de `render/`, `scenes/`, `input/`, `audio/` ni usa `document`, `window`, `localStorage`, `Date`, `performance`, `setTimeout` ni `Math.random`.
-- [ ] El modelo es JSON plano: `tiles` es un array de números y el resto campos simples o arrays de números.
-- [ ] Ninguna operación escribe en un sub-bloque de `isProtected`, aunque el pincel 2 toque varios.
-- [ ] Una pincelada completa produce una sola entrada de deshacer.
-- [ ] `npm run build` incluye el módulo sin errores de tipos.
+- [x] `src/editor/model.ts` no importa nada de `render/`, `scenes/`, `input/`, `audio/` ni usa `document`, `window`, `localStorage`, `Date`, `performance`, `setTimeout` ni `Math.random`.
+- [x] El modelo es JSON plano: `tiles` es un array de números y el resto campos simples o arrays de números.
+- [x] Ninguna operación escribe en un sub-bloque de `isProtected`, aunque el pincel 2 toque varios.
+- [x] Una pincelada completa produce una sola entrada de deshacer.
+- [x] `npm run build` incluye el módulo sin errores de tipos.
 
 ## Tests obligatorios
 
@@ -142,3 +142,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementada: `src/editor/model.ts` y `tests/editor.test.ts`.
