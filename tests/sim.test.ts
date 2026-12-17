@@ -70,6 +70,42 @@ describe('niveles incluidos', () => {
       expect(hasOpenPath(map, cell, BASE_APPROACH_CELLS)).toBe(true);
     }
   });
+
+  it('la campaña incluye los 10 niveles en orden', () => {
+    expect(BUILTIN_LEVELS.map((level) => level.name)).toEqual([
+      'Primer contacto',
+      'Muralla',
+      'Islas',
+      'Bosque',
+      'Fortaleza',
+      'Lago helado',
+      'Laberinto',
+      'Puentes',
+      'Acero',
+      'Asedio final',
+    ]);
+  });
+
+  it('la composición de oleada de cada nivel queda fijada', () => {
+    const expected = [
+      { basic: 14, fast: 3, rapid: 2, armored: 1 },
+      { basic: 12, fast: 4, rapid: 2, armored: 2 },
+      { basic: 10, fast: 5, rapid: 3, armored: 2 },
+      { basic: 8, fast: 6, rapid: 3, armored: 3 },
+      { basic: 8, fast: 4, rapid: 5, armored: 3 },
+      { basic: 6, fast: 6, rapid: 4, armored: 4 },
+      { basic: 6, fast: 5, rapid: 5, armored: 4 },
+      { basic: 4, fast: 6, rapid: 5, armored: 5 },
+      { basic: 4, fast: 4, rapid: 6, armored: 6 },
+      { basic: 2, fast: 5, rapid: 5, armored: 8 },
+    ];
+    expect(BUILTIN_LEVELS).toHaveLength(expected.length);
+    BUILTIN_LEVELS.forEach((level, index) => {
+      const counts = { basic: 0, fast: 0, rapid: 0, armored: 0 };
+      for (const kind of level.wave) counts[kind] += 1;
+      expect(counts).toEqual(expected[index]);
+    });
+  });
 });
 
 describe('camino jugable (BFS)', () => {
@@ -268,6 +304,21 @@ describe('simulación', () => {
       return hashState(state);
     };
     expect(run()).toBe(run());
+  });
+
+  it('es determinista con el nivel 10', () => {
+    const level10 = BUILTIN_LEVELS[9]!;
+    const inputs: InputCmd[] = Array.from({ length: 600 }, (_, i) => ({
+      dir: ((i >> 4) % 4) as Dir,
+      fire: i % 7 === 0,
+    }));
+    const run = (seed: number): number => {
+      const state = createState(level10, seed, [{ lives: START_LIVES, score: 0, weaponLevel: 0 }]);
+      for (const cmd of inputs) step(state, [cmd]);
+      return hashState(state);
+    };
+    expect(run(42)).toBe(run(42));
+    expect(run(42)).not.toBe(run(43));
   });
 
   it('el estado sobrevive a una ida y vuelta por JSON', () => {
