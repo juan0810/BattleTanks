@@ -15,6 +15,15 @@ import { StageIntroScene } from './stageIntroScene';
 import { TallyScene } from './tallyScene';
 import { TitleScene } from './titleScene';
 
+export interface GameSceneOptions {
+  /**
+   * Si existe, la partida es una prueba del editor: al salir con Esc o al terminar
+   * se llama a `onExit` en lugar de ir al título, al recuento o a game over,
+   * sin guardar récord.
+   */
+  onExit?: () => void;
+}
+
 /**
  * Partida en curso: alimenta la simulación con la entrada del teclado
  * y reparte los eventos al audio y a los efectos visuales.
@@ -34,6 +43,7 @@ export class GameScene implements Scene {
     private readonly campaign: Campaign,
     level: LevelData,
     seed: number = Date.now(),
+    private readonly options: GameSceneOptions = {},
   ) {
     this.state = createState(level, seed, campaignSeeds(campaign), campaign.levelIndex);
   }
@@ -60,7 +70,8 @@ export class GameScene implements Scene {
     if (this.confirmExit) {
       this.app.audio.stopEngine();
       if (keyboard.consume('Enter')) {
-        this.app.scenes.change(new TitleScene(this.app));
+        if (this.options.onExit) this.options.onExit();
+        else this.app.scenes.change(new TitleScene(this.app));
         return;
       }
       if (keyboard.consume('Escape')) this.confirmExit = false;
@@ -108,6 +119,11 @@ export class GameScene implements Scene {
 
   private finishWon(): void {
     this.ended = true;
+    if (this.options.onExit) {
+      this.exit();
+      this.options.onExit();
+      return;
+    }
     const wonCampaign = campaignAfterWin(this.campaign, this.state);
     const withScore = campaignWithHiScore(wonCampaign, this.state);
     const hiScore = Math.max(withScore.hiScore, ...wonCampaign.players.map((p) => p.score));
@@ -130,6 +146,11 @@ export class GameScene implements Scene {
 
   private finishLost(): void {
     this.ended = true;
+    if (this.options.onExit) {
+      this.exit();
+      this.options.onExit();
+      return;
+    }
     const prevHi = this.campaign.hiScore;
     const withScore = campaignWithHiScore(this.campaign, this.state);
     saveHiScore(withScore.hiScore);

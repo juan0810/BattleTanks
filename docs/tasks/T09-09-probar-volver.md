@@ -1,6 +1,6 @@
 # T09-09 — Probar y volver: `GameScene` en modo prueba
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -73,10 +73,10 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `T` inicia una partida con el nivel en edición.
-- [ ] `Esc` + `Enter` vuelve al editor con el mismo modelo y sin tocar `localStorage` ni el récord.
-- [ ] Ganar o perder en modo prueba vuelve al editor sin recuento, sin game over y sin guardar `hiScore`.
-- [ ] Los llamadores actuales de `GameScene` (título, intro, recuento) siguen funcionando igual.
+- [x] `T` inicia una partida con el nivel en edición.
+- [x] `Esc` + `Enter` vuelve al editor con el mismo modelo y sin tocar `localStorage` ni el récord.
+- [x] Ganar o perder en modo prueba vuelve al editor sin recuento, sin game over y sin guardar `hiScore`.
+- [x] Los llamadores actuales de `GameScene` (título, intro, recuento) siguen funcionando igual.
 
 ## Tests obligatorios
 
@@ -96,3 +96,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementado: `GameSceneOptions.onExit` en `src/scenes/gameScene.ts` y tecla `T` en `src/editor/editor.ts`.

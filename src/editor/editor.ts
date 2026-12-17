@@ -1,8 +1,11 @@
 import type { App } from '../app';
+import { createCampaign } from '../campaign';
 import type { Scene } from '../core/scenes';
+import { loadHiScore } from '../hiscore';
 import { exportLevel, importLevel, loadUserLevels, saveUserLevel } from '../levels/storage';
 import { drawScaledText, drawText } from '../render/font';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from '../render/layout';
+import { GameScene } from '../scenes/gameScene';
 import { TitleScene } from '../scenes/titleScene';
 import { FIELD_PX, GRID_SUBS, SUB, Terrain, type EnemyKind } from '../sim/types';
 import { copyToClipboard, promptChoice, promptText } from './dialogs';
@@ -113,6 +116,10 @@ export class EditorScene implements Scene {
       this.handleEscape();
       return;
     }
+    if (keyboard.consume('KeyT')) {
+      if (!this.waveOpen && !this.exitConfirm) this.startTest();
+      return;
+    }
 
     if (this.waveOpen) {
       if (this.app.mouse.consumeDown('left')) {
@@ -190,6 +197,20 @@ export class EditorScene implements Scene {
       return;
     }
     this.app.scenes.change(new TitleScene(this.app));
+  }
+
+  private startTest(): void {
+    const model = this.model;
+    const dirty = this.dirty;
+    this.app.scenes.change(
+      new GameScene(this.app, createCampaign(loadHiScore()), toLevel(model), Date.now(), {
+        onExit: () => {
+          const editor = new EditorScene(this.app, model);
+          editor.dirty = dirty;
+          this.app.scenes.change(editor);
+        },
+      }),
+    );
   }
 
   private async save(): Promise<void> {
