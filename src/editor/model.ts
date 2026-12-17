@@ -1,3 +1,4 @@
+import { levelToTiles, tilesToRows, validateLevel, type LevelData } from '../levels/format';
 import { isBaseRingSub } from '../sim/map';
 import {
   BASE_CELL,
@@ -171,4 +172,80 @@ export function resetModel(model: EditorModel, name = 'NUEVO'): void {
   model.undo.length = 0;
   model.redo.length = 0;
   strokeSnapshot = null;
+}
+
+const WAVE_KINDS: readonly EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
+
+/** Suma de los cuatro contadores de la oleada. */
+export function waveTotal(counts: Record<EnemyKind, number>): number {
+  return counts.basic + counts.fast + counts.rapid + counts.armored;
+}
+
+/**
+ * Orden de aparición determinista a partir de los contadores.
+ * Devuelve exactamente `waveTotal(counts)` elementos.
+ */
+export function buildWave(counts: Record<EnemyKind, number>): EnemyKind[] {
+  const wave: EnemyKind[] = [];
+  const used: Record<EnemyKind, number> = { basic: 0, fast: 0, rapid: 0, armored: 0 };
+  const total = waveTotal(counts);
+  for (let n = 0; n < total; n++) {
+    let best: EnemyKind | null = null;
+    for (const kind of WAVE_KINDS) {
+      if (used[kind] >= counts[kind]) continue;
+      if (best === null || (used[kind] + 1) * counts[best] < (used[best] + 1) * counts[kind]) best = kind;
+    }
+    if (best === null) break;
+    used[best]++;
+    wave.push(best);
+  }
+  return wave;
+}
+
+/**
+ * Suma `delta` al contador de `kind` manteniendo constante la suma total.
+ * Devuelve `false` sin tocar nada si el contador saldría de `0..total`.
+ */
+export function setWaveCount(model: EditorModel, kind: EnemyKind, delta: number): boolean {
+  const total = waveTotal(model.wave);
+  const next = model.wave[kind] + delta;
+  if (next < 0 || next > total) return false;
+  if (delta === 0) return true;
+  model.wave[kind] = next;
+  if (delta > 0) {
+    let remaining = delta;
+    for (const other of WAVE_KINDS) {
+      if (other === kind) continue;
+      const take = Math.min(remaining, model.wave[other]);
+      model.wave[other] -= take;
+      remaining -= take;
+      if (remaining === 0) break;
+    }
+  } else {
+    for (const other of WAVE_KINDS) {
+      if (other === kind) continue;
+      model.wave[other] += -delta;
+      break;
+    }
+  }
+  return true;
+}
+
+/** Nivel listo para jugar o guardar. */
+export function toLevel(model: EditorModel): LevelData {
+  return validateLevel({
+    name: model.name.trim() || 'SIN NOMBRE',
+    rows: tilesToRows(model.tiles),
+    wave: buildWave(model.wave),
+  });
+}
+
+/** Modelo del editor a partir de un nivel guardado o importado. */
+export function fromLevel(level: LevelData): EditorModel {
+  const model = createModel(level.name);
+  model.tiles = levelToTiles(level);
+  const wave: Record<EnemyKind, number> = { basic: 0, fast: 0, rapid: 0, armored: 0 };
+  for (const kind of level.wave) wave[kind]++;
+  model.wave = wave;
+  return model;
 }

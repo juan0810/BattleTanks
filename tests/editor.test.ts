@@ -3,16 +3,23 @@ import {
   MAX_UNDO,
   WAVE_TOTAL,
   beginStroke,
+  buildWave,
   createModel,
   endStroke,
+  fromLevel,
   isProtected,
   paint,
   redo,
   resetModel,
+  setWaveCount,
+  toLevel,
   undo,
+  waveTotal,
   type EditorModel,
 } from '../src/editor/model';
-import { GRID_SUBS, Terrain } from '../src/sim/types';
+import { BUILTIN_LEVELS } from '../src/levels/builtin';
+import { levelToTiles, validateLevel } from '../src/levels/format';
+import { GRID_SUBS, Terrain, type EnemyKind } from '../src/sim/types';
 
 function tileAt(model: EditorModel, sx: number, sy: number): number {
   return model.tiles[sy * GRID_SUBS + sx] as number;
@@ -26,6 +33,12 @@ function bricksOf(model: EditorModel): string[] {
     }
   }
   return result;
+}
+
+function waveCounts(wave: readonly EnemyKind[]): Record<EnemyKind, number> {
+  const counts: Record<EnemyKind, number> = { basic: 0, fast: 0, rapid: 0, armored: 0 };
+  for (const kind of wave) counts[kind]++;
+  return counts;
 }
 
 describe('editor model', () => {
@@ -286,5 +299,101 @@ describe('editor model', () => {
 
     resetModel(model, 'NUEVO DOS');
     expect(model.name).toBe('NUEVO DOS');
+  });
+});
+
+describe('editor oleada y nivel', () => {
+  it('buildWave respeta el ejemplo exacto y es determinista', () => {
+    const input = { basic: 12, fast: 4, rapid: 3, armored: 1 };
+    const expected =
+      'basic,basic,basic,fast,basic,rapid,basic,basic,fast,basic,basic,rapid,basic,fast,basic,basic,basic,fast,rapid,armored'.split(
+        ',',
+      );
+    expect(buildWave(input)).toEqual(expected);
+    expect(buildWave(input)).toEqual(buildWave(input));
+  });
+
+  it('buildWave reparte en partes iguales repitiendo el orden de tipos', () => {
+    const expected = Array.from({ length: 5 }, () => ['basic', 'fast', 'rapid', 'armored']).flat();
+    expect(buildWave({ basic: 5, fast: 5, rapid: 5, armored: 5 })).toEqual(expected);
+  });
+
+  it('buildWave con un solo tipo o con todo a cero', () => {
+    expect(buildWave({ basic: 20, fast: 0, rapid: 0, armored: 0 })).toEqual(Array(20).fill('basic'));
+    expect(buildWave({ basic: 0, fast: 0, rapid: 0, armored: 0 })).toEqual([]);
+  });
+
+  it('waveTotal suma los cuatro contadores', () => {
+    expect(waveTotal({ basic: 12, fast: 4, rapid: 3, armored: 1 })).toBe(20);
+    expect(waveTotal({ basic: 1, fast: 2, rapid: 3, armored: 4 })).toBe(10);
+  });
+
+  it('setWaveCount reparte la diferencia manteniendo la suma', () => {
+    const model = createModel();
+    model.wave = { basic: 12, fast: 4, rapid: 3, armored: 1 };
+    expect(setWaveCount(model, 'armored', 1)).toBe(true);
+    expect(model.wave).toEqual({ basic: 11, fast: 4, rapid: 3, armored: 2 });
+    model.wave = { basic: 20, fast: 0, rapid: 0, armored: 0 };
+    expect(setWaveCount(model, 'basic', -1)).toBe(true);
+    expect(model.wave).toEqual({ basic: 19, fast: 1, rapid: 0, armored: 0 });
+  });
+
+  it('setWaveCount rechaza contadores fuera de rango y delta 0 no cambia nada', () => {
+    const model = createModel();
+    model.wave = { basic: 12, fast: 0, rapid: 3, armored: 5 };
+    expect(setWaveCount(model, 'fast', -1)).toBe(false);
+    expect(model.wave).toEqual({ basic: 12, fast: 0, rapid: 3, armored: 5 });
+    model.wave = { basic: 20, fast: 0, rapid: 0, armored: 0 };
+    expect(setWaveCount(model, 'basic', 1)).toBe(false);
+    expect(model.wave).toEqual({ basic: 20, fast: 0, rapid: 0, armored: 0 });
+    expect(setWaveCount(model, 'fast', 0)).toBe(true);
+    expect(model.wave).toEqual({ basic: 20, fast: 0, rapid: 0, armored: 0 });
+  });
+
+  it('tras cualquier secuencia válida de setWaveCount la suma sigue siendo 20', () => {
+    const model = createModel();
+    const ops: [EnemyKind, number][] = [
+      ['armored', 1],
+      ['fast', 2],
+      ['basic', -2],
+      ['rapid', 1],
+      ['armored', 1],
+      ['basic', 1],
+      ['fast', -1],
+      ['rapid', 5],
+    ];
+    for (const [kind, delta] of ops) {
+      expect(setWaveCount(model, kind, delta)).toBe(true);
+      expect(waveTotal(model.wave)).toBe(20);
+      expect(Object.values(model.wave).every((n) => n >= 0)).toBe(true);
+    }
+  });
+
+  it('toLevel pone SIN NOMBRE si el nombre está vacío y valida', () => {
+    const model = createModel('   ');
+    const level = toLevel(model);
+    expect(level.name).toBe('SIN NOMBRE');
+    expect(() => validateLevel(level)).not.toThrow();
+    expect(level.rows).toHaveLength(26);
+    expect(level.rows.every((row) => row.length === 26)).toBe(true);
+    expect(level.wave).toHaveLength(20);
+  });
+
+  it('fromLevel copia los tiles y cuenta los tipos de la oleada', () => {
+    const rows = Array.from({ length: GRID_SUBS }, () => '.'.repeat(GRID_SUBS));
+    rows[0] = 'B' + '.'.repeat(GRID_SUBS - 1);
+    const level = validateLevel({ name: 'MINI', rows, wave: ['basic', 'fast', 'rapid'] });
+    const model = fromLevel(level);
+    expect(model.name).toBe('MINI');
+    expect(model.wave).toEqual({ basic: 1, fast: 1, rapid: 1, armored: 0 });
+    expect(model.tiles).toEqual(levelToTiles(level));
+  });
+
+  it('ida y vuelta toLevel(fromLevel(level01)) conserva nombre, filas y contadores', () => {
+    const level01 = BUILTIN_LEVELS[0]!;
+    const round = toLevel(fromLevel(level01));
+    expect(round.name).toBe(level01.name);
+    expect(round.rows).toEqual(level01.rows);
+    expect(waveCounts(round.wave)).toEqual(waveCounts(level01.wave));
   });
 });

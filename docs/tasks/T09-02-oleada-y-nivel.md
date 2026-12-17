@@ -1,6 +1,6 @@
 # T09-02 — Oleada determinista y conversión a `LevelData`
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -80,11 +80,11 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `buildWave` es determinista: mismas entradas, mismo array, sin `Math.random` ni `Date`.
-- [ ] `buildWave` devuelve exactamente la suma de los contadores y respeta sus proporciones.
-- [ ] `setWaveCount` nunca deja la suma distinta de la inicial ni un contador negativo.
-- [ ] `toLevel(model)` pasa siempre `validateLevel`.
-- [ ] `toLevel(fromLevel(level01))` conserva nombre, filas y contadores de `level01`.
+- [x] `buildWave` es determinista: mismas entradas, mismo array, sin `Math.random` ni `Date`.
+- [x] `buildWave` devuelve exactamente la suma de los contadores y respeta sus proporciones.
+- [x] `setWaveCount` nunca deja la suma distinta de la inicial ni un contador negativo.
+- [x] `toLevel(model)` pasa siempre `validateLevel`.
+- [x] `toLevel(fromLevel(level01))` conserva nombre, filas y contadores de `level01`.
 
 ## Tests obligatorios
 
@@ -115,3 +115,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementada: `waveTotal`, `buildWave`, `setWaveCount`, `toLevel` y `fromLevel` en `src/editor/model.ts`, con tests en `tests/editor.test.ts`.
