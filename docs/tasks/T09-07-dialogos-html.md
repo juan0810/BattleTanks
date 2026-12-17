@@ -1,6 +1,6 @@
 # T09-07 — Diálogos HTML: texto, elección y portapapeles
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -75,11 +75,11 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `promptText` resuelve el texto recortado, `null` al cancelar o con Esc, y no deja el `<dialog>` en el DOM.
-- [ ] `multiline` cambia el campo a `<textarea>` y `editable: false` lo deja de solo lectura.
-- [ ] `promptChoice` con lista devuelve el elegido; con lista vacía, `null`.
-- [ ] `copyToClipboard` no lanza nunca y devuelve boolean.
-- [ ] El juego se sigue construyendo (`npm run build`) sin tocar ningún otro archivo.
+- [x] `promptText` resuelve el texto recortado, `null` al cancelar o con Esc, y no deja el `<dialog>` en el DOM.
+- [x] `multiline` cambia el campo a `<textarea>` y `editable: false` lo deja de solo lectura.
+- [x] `promptChoice` con lista devuelve el elegido; con lista vacía, `null`.
+- [x] `copyToClipboard` no lanza nunca y devuelve boolean.
+- [x] El juego se sigue construyendo (`npm run build`) sin tocar ningún otro archivo.
 
 ## Tests obligatorios
 
@@ -99,3 +99,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementado: `src/editor/dialogs.ts` con `promptText`, `promptChoice` y `copyToClipboard`.
