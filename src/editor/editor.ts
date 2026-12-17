@@ -46,8 +46,8 @@ const HELP_LINES = [
   '1-6 TERRENO  Z/X PINCEL',
   'H ESPEJO  CTRL-Z/Y DESHACER',
   'O OLEADA  T PROBAR  N NUEVO',
-  'S GUARDAR  L CARGAR  I/E JSON',
-  'ESC SALIR  EN PRUEBA ESC ENTER',
+  'S GUARDAR Y SALIR  L CARGAR',
+  'I/E JSON  ESC SALIR',
 ] as const;
 const MESSAGE_TICKS = 30;
 
@@ -241,10 +241,10 @@ export class EditorScene implements Scene {
       this.showMessage('NOMBRE OBLIGATORIO');
       return;
     }
-    this.model.name = name;
+    this.model.name = name.toUpperCase();
     saveUserLevel(toLevel(this.model));
     this.dirty = false;
-    this.showMessage('GUARDADO');
+    this.app.scenes.change(new TitleScene(this.app));
   }
 
   private async load(): Promise<void> {
@@ -253,13 +253,14 @@ export class EditorScene implements Scene {
     this.dialogOpen = true;
     const chosen = await promptChoice(
       'CARGAR NIVEL',
-      levels.map((level) => level.name),
+      levels.map((level) => level.name.toUpperCase()),
     );
     this.closeDialog();
     if (chosen === null) return;
-    const level = levels.find((item) => item.name === chosen);
+    const level = levels.find((item) => item.name.toUpperCase() === chosen);
     if (!level) return;
     this.model = fromLevel(level);
+    this.model.name = level.name.toUpperCase();
     this.dirty = true;
     this.stroking = false;
     this.wasDown = false;
@@ -273,6 +274,7 @@ export class EditorScene implements Scene {
     try {
       const level = importLevel(json);
       this.model = fromLevel(level);
+      this.model.name = level.name.toUpperCase();
       this.dirty = true;
       this.stroking = false;
       this.wasDown = false;
@@ -347,7 +349,7 @@ export class EditorScene implements Scene {
     ctx.fillStyle = 'rgba(0,0,0,0.8)';
     ctx.fillRect(FIELD_X, boxY, EDITOR_FIELD_PX, 44);
     drawText(ctx, 'SALIR SIN GUARDAR?', centerX, boxY + 6, '#e8c020', 'center');
-    drawText(ctx, 'S GUARDAR', centerX, boxY + 20, '#ffffff', 'center');
+    drawText(ctx, 'S GUARDAR Y SALIR', centerX, boxY + 20, '#ffffff', 'center');
     drawText(ctx, 'ESC SALIR', centerX, boxY + 32, '#ffffff', 'center');
   }
 

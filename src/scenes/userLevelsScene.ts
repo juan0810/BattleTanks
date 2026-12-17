@@ -93,7 +93,14 @@ export class UserLevelsScene implements Scene {
       const level = this.levels[i];
       if (!level) continue;
       const selected = i === this.cursor;
-      drawText(ctx, level.name, SCREEN_W / 2, startY + i * 14, selected ? '#e8c020' : '#ffffff', 'center');
+      drawText(
+        ctx,
+        level.name.toUpperCase(),
+        SCREEN_W / 2,
+        startY + i * 14,
+        selected ? '#e8c020' : '#ffffff',
+        'center',
+      );
     }
 
     if (this.confirmDelete) {

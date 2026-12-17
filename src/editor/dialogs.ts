@@ -34,6 +34,7 @@ dialog[data-editor-dialog] textarea {
   box-sizing: border-box;
   width: 100%;
 }
+dialog[data-editor-dialog] input { text-transform: uppercase; }
 dialog[data-editor-dialog] textarea { resize: vertical; }
 dialog[data-editor-dialog] .bt-actions { display: flex; justify-content: flex-end; gap: 8px; }
 dialog[data-editor-dialog] .bt-actions button { text-align: center; }

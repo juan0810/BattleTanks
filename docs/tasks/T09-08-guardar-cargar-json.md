@@ -87,3 +87,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 - 2026-12-17 — Implementado en `src/editor/editor.ts`: atajos S/L/I/E/N/Esc, diálogos HTML, estado `dirty` y mensajes temporales.
 - 2026-12-17 — Revisión de UI: ayuda fija bajo el campo con los controles del editor, cómo probar y cómo guardar.
 - 2026-12-17 — Corregido: no se guarda con el nombre vacío (muestra `NOMBRE OBLIGATORIO`) y los diálogos de texto no interceptan las teclas de control del juego.
+- 2026-12-17 — Revisión de flujo: al aceptar el nombre, guardar vuelve directamente al título (`S GUARDAR Y SALIR`); los nombres de nivel se normalizan a mayúsculas.
