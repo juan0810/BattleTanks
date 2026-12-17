@@ -97,6 +97,7 @@ export class GameScene implements Scene {
     }
 
     const events = step(this.state, [keyboard.sample()]);
+    this.app.renderer.handle(events);
     this.app.audio.handle(events);
     this.effects.handle(events);
     this.debris.handle(events);
