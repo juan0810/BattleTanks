@@ -8,7 +8,7 @@ Aquí está todo lo necesario para entender por qué el juego es como es y cómo
 | [phases/](phases/) | Un plan detallado por fase (stream): diseño, tareas, criterios de aceptación y tests |
 | [decisions/](decisions/) | Registro de decisiones (ADR): qué se decidió, por qué y qué alternativas se descartaron |
 | [tasks/](tasks/README.md) | Fichas de tareas atómicas para opencode: convenciones, ciclo de vida e índice |
-| [backlog/](backlog/README.md) | Mejoras para después de la 1.0 y decisiones sobre el trabajo con tareas atómicas |
+| [backlog/](backlog/README.md) | Mejoras para después de la 1.0: estado, hoja de ruta y tablero |
 | [../AGENTS.md](../AGENTS.md) | Instrucciones que opencode lee en cada sesión |
 
 ## Cómo se implementa: tareas atómicas con opencode

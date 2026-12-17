@@ -7,7 +7,7 @@ Las reglas que sigue el agente están en [`AGENTS.md`](../../AGENTS.md). Este do
 ## Reglas
 
 - **Una tarea = una ficha = un PR = una sesión.**
-- **Tamaño S**: menos de 150 líneas de código de producción, sin contar los tests. Si sale más, se parte. Lo revisaremos tras el piloto (ver [backlog](../backlog/README.md#verificación-del-enfoque)).
+- **Tamaño S**: menos de 150 líneas de código de producción, sin contar los tests. Si sale más, se parte. Ver [backlog](../backlog/README.md).
 - **Sin preguntas abiertas**: una ficha no se lanza mientras quede algo por decidir. Las decisiones se toman en la fase, o en un ADR si condicionan otras fases.
 - **Contrato primero**: las fichas que cambian tipos de `sim/types.ts` o firmas compartidas son de tipo *contrato* y van solas. Las *paralelas* solo consumen contratos ya fusionados y no comparten archivos con otras paralelas abiertas.
 - **El estado vive en la ficha.** opencode solo edita su ficha. La fase y los tableros los actualizamos nosotros.
