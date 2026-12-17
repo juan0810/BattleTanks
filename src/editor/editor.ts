@@ -1,18 +1,23 @@
 import type { App } from '../app';
 import type { Scene } from '../core/scenes';
+import { exportLevel, importLevel, loadUserLevels, saveUserLevel } from '../levels/storage';
 import { drawScaledText, drawText } from '../render/font';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from '../render/layout';
 import { TitleScene } from '../scenes/titleScene';
 import { FIELD_PX, GRID_SUBS, SUB, Terrain, type EnemyKind } from '../sim/types';
+import { copyToClipboard, promptChoice, promptText } from './dialogs';
 import { PALETTE_ROW_H, PALETTE_Y, PANEL_W, PANEL_X, WAVE_PANEL, paletteAt, subAt, waveHit } from './layout';
 import {
   beginStroke,
   createModel,
   endStroke,
+  fromLevel,
   isProtected,
   paint,
   redo,
+  resetModel,
   setWaveCount,
+  toLevel,
   undo,
   waveTotal,
   type EditorModel,
@@ -22,12 +27,19 @@ const TERRAIN_COLORS = ['#000000', '#b83818', '#808080', '#2050c8', '#208040', '
 const PALETTE_LETTERS = ['.', 'B', 'R', 'W', 'G', 'I'] as const;
 const WAVE_KINDS: readonly EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
 const WAVE_LABELS = ['BASICO', 'RAPIDO', 'TIRO RAPIDO', 'BLINDADO'] as const;
+const MESSAGE_TICKS = 30;
 
-/** Editor de niveles: rejilla, pintado con ratón, espejo y deshacer/rehacer. */
+/** Editor de niveles: rejilla, pintado con ratón, paleta, oleada y archivos. */
 export class EditorScene implements Scene {
   private stroking = false;
   private wasDown = false;
   private waveOpen = false;
+  private dirty = false;
+  private dialogOpen = false;
+  private exitConfirm = false;
+  private confirmNew = false;
+  private message = '';
+  private messageTicks = 0;
 
   constructor(
     private readonly app: App,
@@ -35,47 +47,204 @@ export class EditorScene implements Scene {
   ) {}
 
   update(): void {
+    if (this.messageTicks > 0) this.messageTicks--;
+    if (this.dialogOpen) return;
     const { keyboard } = this.app;
+
+    let edited = false;
     for (let i = 1; i <= 6; i++) {
-      if (keyboard.consume(`Digit${i}`)) this.model.brush = (i - 1) as Terrain;
-    }
-    if (keyboard.consume('KeyZ')) this.model.brushSize = 1;
-    if (keyboard.consume('KeyX')) this.model.brushSize = 2;
-    if (keyboard.consume('KeyH')) this.model.mirror = !this.model.mirror;
-    if (keyboard.consumeShortcut('KeyZ')) undo(this.model);
-    if (keyboard.consumeShortcut('KeyY')) redo(this.model);
-    if (keyboard.consume('KeyO')) this.toggleWave();
-    if (keyboard.consume('Escape')) {
-      if (this.waveOpen) {
-        this.waveOpen = false;
-      } else {
-        this.app.scenes.change(new TitleScene(this.app));
+      if (keyboard.consume(`Digit${i}`)) {
+        this.model.brush = (i - 1) as Terrain;
+        edited = true;
       }
+    }
+    if (keyboard.consume('KeyZ')) {
+      this.model.brushSize = 1;
+      edited = true;
+    }
+    if (keyboard.consume('KeyX')) {
+      this.model.brushSize = 2;
+      edited = true;
+    }
+    if (keyboard.consume('KeyH')) {
+      this.model.mirror = !this.model.mirror;
+      edited = true;
+    }
+    if (keyboard.consumeShortcut('KeyZ') && undo(this.model)) {
+      this.dirty = true;
+      edited = true;
+    }
+    if (keyboard.consumeShortcut('KeyY') && redo(this.model)) {
+      this.dirty = true;
+      edited = true;
+    }
+    if (edited) this.cancelConfirmations();
+
+    if (keyboard.consume('KeyO')) {
+      this.toggleWave();
+      this.cancelConfirmations();
       return;
     }
+    if (keyboard.consume('KeyS')) {
+      this.cancelConfirmations();
+      void this.save();
+      return;
+    }
+    if (keyboard.consume('KeyL')) {
+      this.cancelConfirmations();
+      void this.load();
+      return;
+    }
+    if (keyboard.consume('KeyI')) {
+      this.cancelConfirmations();
+      void this.importJson();
+      return;
+    }
+    if (keyboard.consume('KeyE')) {
+      this.cancelConfirmations();
+      void this.exportJson();
+      return;
+    }
+    if (keyboard.consume('KeyN')) {
+      this.handleNew();
+      return;
+    }
+    if (keyboard.consume('Escape')) {
+      this.handleEscape();
+      return;
+    }
+
     if (this.waveOpen) {
       if (this.app.mouse.consumeDown('left')) {
         const mouse = this.app.mouse.state();
         const hit = waveHit(mouse.x, mouse.y);
-        if (hit !== null) setWaveCount(this.model, hit.kind, hit.delta);
+        if (hit !== null && setWaveCount(this.model, hit.kind, hit.delta)) {
+          this.dirty = true;
+          this.cancelConfirmations();
+        }
       }
       return;
     }
     if (this.app.mouse.consumeDown('left')) {
       const mouse = this.app.mouse.state();
       const picked = paletteAt(mouse.x, mouse.y);
-      if (picked !== null) this.model.brush = picked;
+      if (picked !== null) {
+        this.model.brush = picked;
+        this.cancelConfirmations();
+      }
     }
     this.updateMouse();
+  }
+
+  private cancelConfirmations(): void {
+    this.confirmNew = false;
+    this.exitConfirm = false;
+  }
+
+  private showMessage(text: string): void {
+    this.message = text;
+    this.messageTicks = MESSAGE_TICKS;
+  }
+
+  private closeDialog(): void {
+    this.dialogOpen = false;
+    this.app.keyboard.consume('Escape');
   }
 
   private toggleWave(): void {
     this.waveOpen = !this.waveOpen;
     if (this.waveOpen && this.stroking) {
-      endStroke(this.model);
+      if (endStroke(this.model)) this.dirty = true;
       this.stroking = false;
       this.wasDown = false;
     }
+  }
+
+  private handleNew(): void {
+    if (this.dirty && !this.confirmNew) {
+      this.confirmNew = true;
+      this.exitConfirm = false;
+      this.showMessage('N OTRA VEZ');
+      return;
+    }
+    this.cancelConfirmations();
+    resetModel(this.model);
+    this.dirty = true;
+    this.stroking = false;
+    this.wasDown = false;
+  }
+
+  private handleEscape(): void {
+    if (this.waveOpen) {
+      this.waveOpen = false;
+      return;
+    }
+    if (this.exitConfirm) {
+      this.exitConfirm = false;
+      this.app.scenes.change(new TitleScene(this.app));
+      return;
+    }
+    if (this.dirty) {
+      this.exitConfirm = true;
+      this.confirmNew = false;
+      return;
+    }
+    this.app.scenes.change(new TitleScene(this.app));
+  }
+
+  private async save(): Promise<void> {
+    this.dialogOpen = true;
+    const name = await promptText({ title: 'NOMBRE DEL NIVEL', value: this.model.name });
+    this.closeDialog();
+    if (name === null) return;
+    this.model.name = name;
+    saveUserLevel(toLevel(this.model));
+    this.dirty = false;
+    this.showMessage('GUARDADO');
+  }
+
+  private async load(): Promise<void> {
+    const levels = loadUserLevels();
+    if (levels.length === 0) return;
+    this.dialogOpen = true;
+    const chosen = await promptChoice(
+      'CARGAR NIVEL',
+      levels.map((level) => level.name),
+    );
+    this.closeDialog();
+    if (chosen === null) return;
+    const level = levels.find((item) => item.name === chosen);
+    if (!level) return;
+    this.model = fromLevel(level);
+    this.dirty = true;
+    this.stroking = false;
+    this.wasDown = false;
+  }
+
+  private async importJson(): Promise<void> {
+    this.dialogOpen = true;
+    const json = await promptText({ title: 'IMPORTAR JSON', multiline: true });
+    this.closeDialog();
+    if (json === null) return;
+    try {
+      const level = importLevel(json);
+      this.model = fromLevel(level);
+      this.dirty = true;
+      this.stroking = false;
+      this.wasDown = false;
+    } catch {
+      this.showMessage('JSON NO VALIDO');
+    }
+  }
+
+  private async exportJson(): Promise<void> {
+    const json = exportLevel(toLevel(this.model));
+    const copied = copyToClipboard(json);
+    this.dialogOpen = true;
+    await promptText({ title: 'EXPORTAR JSON', value: json, multiline: true, editable: false });
+    this.closeDialog();
+    await copied;
+    this.showMessage('EXPORTADO');
   }
 
   private updateMouse(): void {
@@ -88,13 +257,14 @@ export class EditorScene implements Scene {
         beginStroke(this.model);
         paint(this.model, sub.sx, sub.sy, erase);
         this.stroking = true;
+        this.cancelConfirmations();
       }
     } else if (down && this.stroking) {
       const sub = subAt(mouse.x, mouse.y);
       if (sub !== null) paint(this.model, sub.sx, sub.sy, erase);
     }
     if (!down && this.stroking) {
-      endStroke(this.model);
+      if (endStroke(this.model)) this.dirty = true;
       this.stroking = false;
     }
     this.wasDown = down;
@@ -117,6 +287,18 @@ export class EditorScene implements Scene {
     this.drawCursor(ctx);
     this.drawPanel(ctx);
     if (this.waveOpen) this.drawWavePanel(ctx);
+    if (this.exitConfirm) this.drawExitConfirm(ctx);
+    if (this.messageTicks > 0) {
+      drawText(ctx, this.message, SCREEN_W / 2, SCREEN_H - 8, '#e8c020', 'center');
+    }
+  }
+
+  private drawExitConfirm(ctx: CanvasRenderingContext2D): void {
+    ctx.fillStyle = 'rgba(0,0,0,0.75)';
+    ctx.fillRect(FIELD_X, FIELD_Y + 84, FIELD_PX, 44);
+    drawText(ctx, 'SALIR SIN GUARDAR?', FIELD_X + FIELD_PX / 2, FIELD_Y + 90, '#e8c020', 'center');
+    drawText(ctx, 'S GUARDAR', FIELD_X + FIELD_PX / 2, FIELD_Y + 104, '#ffffff', 'center');
+    drawText(ctx, 'ESC SALIR', FIELD_X + FIELD_PX / 2, FIELD_Y + 116, '#ffffff', 'center');
   }
 
   private drawWavePanel(ctx: CanvasRenderingContext2D): void {
@@ -204,6 +386,7 @@ export class EditorScene implements Scene {
   }
 
   private drawCursor(ctx: CanvasRenderingContext2D): void {
+    if (this.dialogOpen) return;
     const mouse = this.app.mouse.state();
     const sub = subAt(mouse.x, mouse.y);
     if (sub === null) return;
