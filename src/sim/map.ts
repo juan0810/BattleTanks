@@ -1,4 +1,4 @@
-import { BASE_CELL, CELL, GRID_SUBS, SUB, Terrain, type TileMap } from './types';
+import { BASE_CELL, CELL, GRID_CELLS, GRID_SUBS, SUB, Terrain, type TileMap } from './types';
 
 export function createMap(tiles: number[]): TileMap {
   if (tiles.length !== GRID_SUBS * GRID_SUBS) throw new Error('Tamaño de mapa incorrecto');
@@ -21,6 +21,61 @@ export function setTile(map: TileMap, sx: number, sy: number, terrain: Terrain):
 
 export function blocksTank(terrain: Terrain): boolean {
   return terrain === Terrain.Brick || terrain === Terrain.Rock || terrain === Terrain.Water;
+}
+
+export interface CellPos {
+  x: number;
+  y: number;
+}
+
+/** Celdas exteriores (13×13) ortogonalmente adyacentes al anillo de la base. */
+export const BASE_APPROACH_CELLS: readonly CellPos[] = [
+  { x: 5, y: 10 },
+  { x: 6, y: 10 },
+  { x: 7, y: 10 },
+  { x: 4, y: 11 },
+  { x: 8, y: 11 },
+  { x: 4, y: 12 },
+  { x: 8, y: 12 },
+];
+
+/** ¿La celda (cx, cy) está dentro del tablero y sus 4 sub-bloques dejan pasar a un tanque? */
+export function isOpenCell(map: TileMap, cx: number, cy: number): boolean {
+  if (cx < 0 || cy < 0 || cx >= GRID_CELLS || cy >= GRID_CELLS) return false;
+  for (let sy = cy * 2; sy < cy * 2 + 2; sy++) {
+    for (let sx = cx * 2; sx < cx * 2 + 2; sx++) {
+      if (blocksTank(getTile(map, sx, sy))) return false;
+    }
+  }
+  return true;
+}
+
+/** ¿Hay camino 4-direccional por celdas abiertas desde `from` hasta alguna de `goals`? */
+export function hasOpenPath(map: TileMap, from: CellPos, goals: readonly CellPos[]): boolean {
+  if (goals.length === 0 || !isOpenCell(map, from.x, from.y)) return false;
+  const dirs: readonly CellPos[] = [
+    { x: 0, y: -1 },
+    { x: 1, y: 0 },
+    { x: 0, y: 1 },
+    { x: -1, y: 0 },
+  ];
+  const visited = new Array<boolean>(GRID_CELLS * GRID_CELLS).fill(false);
+  const queue: CellPos[] = [from];
+  visited[from.y * GRID_CELLS + from.x] = true;
+  for (let head = 0; head < queue.length; head++) {
+    const cell = queue[head];
+    if (goals.some((goal) => goal.x === cell.x && goal.y === cell.y)) return true;
+    for (const dir of dirs) {
+      const nx = cell.x + dir.x;
+      const ny = cell.y + dir.y;
+      if (nx < 0 || ny < 0 || nx >= GRID_CELLS || ny >= GRID_CELLS) continue;
+      const index = ny * GRID_CELLS + nx;
+      if (visited[index] || !isOpenCell(map, nx, ny)) continue;
+      visited[index] = true;
+      queue.push({ x: nx, y: ny });
+    }
+  }
+  return false;
 }
 
 export function blocksBullet(terrain: Terrain): boolean {

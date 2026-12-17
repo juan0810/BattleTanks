@@ -1,17 +1,29 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_LEVELS } from '../src/levels/builtin';
 import { levelFromCells, levelToTiles, tilesToRows, validateLevel } from '../src/levels/format';
-import { createMap, damageTile, fortifyBase, getTile, rectBlockedForTank } from '../src/sim/map';
+import {
+  BASE_APPROACH_CELLS,
+  createMap,
+  damageTile,
+  fortifyBase,
+  getTile,
+  hasOpenPath,
+  isOpenCell,
+  rectBlockedForTank,
+  setTile,
+} from '../src/sim/map';
 import {
   BASE_CELL,
   Dir,
   ENEMIES_PER_LEVEL,
   ENEMY_SPAWN_CELLS,
+  GRID_CELLS,
   GRID_SUBS,
   PLAYER_SPAWN_CELLS,
   START_LIVES,
   Terrain,
   type InputCmd,
+  type TileMap,
 } from '../src/sim/types';
 import { createState, hashState, step } from '../src/sim/world';
 
@@ -53,6 +65,99 @@ describe('niveles incluidos', () => {
     for (const cell of mustBeFree) {
       expect(rectBlockedForTank(map, cell.x * 16, cell.y * 16, 16, 16)).toBe(false);
     }
+    fortifyBase(map, Terrain.Brick);
+    for (const cell of ENEMY_SPAWN_CELLS) {
+      expect(hasOpenPath(map, cell, BASE_APPROACH_CELLS)).toBe(true);
+    }
+  });
+});
+
+describe('camino jugable (BFS)', () => {
+  const fillCell = (map: TileMap, cx: number, cy: number, terrain: Terrain): void => {
+    for (let sy = cy * 2; sy < cy * 2 + 2; sy++) {
+      for (let sx = cx * 2; sx < cx * 2 + 2; sx++) setTile(map, sx, sy, terrain);
+    }
+  };
+
+  it('BASE_APPROACH_CELLS tiene exactamente las 7 celdas del contrato', () => {
+    expect(BASE_APPROACH_CELLS).toEqual([
+      { x: 5, y: 10 },
+      { x: 6, y: 10 },
+      { x: 7, y: 10 },
+      { x: 4, y: 11 },
+      { x: 8, y: 11 },
+      { x: 4, y: 12 },
+      { x: 8, y: 12 },
+    ]);
+  });
+
+  it('isOpenCell respeta los bordes del tablero', () => {
+    const map = createMap(emptyTiles());
+    expect(isOpenCell(map, 0, 0)).toBe(true);
+    expect(isOpenCell(map, 12, 12)).toBe(true);
+    expect(isOpenCell(map, -1, 0)).toBe(false);
+    expect(isOpenCell(map, 13, 0)).toBe(false);
+    expect(isOpenCell(map, 0, -1)).toBe(false);
+    expect(isOpenCell(map, 0, 13)).toBe(false);
+  });
+
+  it('arbustos e hielo pasan; ladrillo, roca y agua bloquean', () => {
+    const map = createMap(emptyTiles());
+    fillCell(map, 2, 2, Terrain.Bush);
+    expect(isOpenCell(map, 2, 2)).toBe(true);
+    fillCell(map, 3, 2, Terrain.Ice);
+    expect(isOpenCell(map, 3, 2)).toBe(true);
+    for (const terrain of [Terrain.Brick, Terrain.Rock, Terrain.Water]) {
+      fillCell(map, 4, 2, terrain);
+      expect(isOpenCell(map, 4, 2)).toBe(false);
+    }
+  });
+
+  it('un solo sub-bloque bloqueado invalida la celda', () => {
+    const map = createMap(emptyTiles());
+    setTile(map, 9, 5, Terrain.Brick);
+    expect(isOpenCell(map, 4, 2)).toBe(false);
+    setTile(map, 9, 5, Terrain.Empty);
+    expect(isOpenCell(map, 4, 2)).toBe(true);
+  });
+
+  it('hasOpenPath alcanza el objetivo en un mapa vacío', () => {
+    const map = createMap(emptyTiles());
+    expect(hasOpenPath(map, { x: 0, y: 0 }, [{ x: 6, y: 10 }])).toBe(true);
+    expect(hasOpenPath(map, { x: 6, y: 10 }, [{ x: 6, y: 10 }])).toBe(true);
+  });
+
+  it('sin objetivos o desde una celda bloqueada no hay camino', () => {
+    const map = createMap(emptyTiles());
+    expect(hasOpenPath(map, { x: 0, y: 0 }, [])).toBe(false);
+    fillCell(map, 0, 0, Terrain.Rock);
+    expect(hasOpenPath(map, { x: 0, y: 0 }, [{ x: 6, y: 10 }])).toBe(false);
+  });
+
+  it('un muro de ladrillo bloquea y un hueco de una celda deja pasar', () => {
+    const map = createMap(emptyTiles());
+    for (let cx = 0; cx < GRID_CELLS; cx++) fillCell(map, cx, 5, Terrain.Brick);
+    expect(hasOpenPath(map, { x: 0, y: 0 }, [{ x: 6, y: 10 }])).toBe(false);
+    fillCell(map, 3, 5, Terrain.Empty);
+    expect(hasOpenPath(map, { x: 0, y: 0 }, [{ x: 6, y: 10 }])).toBe(true);
+  });
+
+  it('una diagonal entre dos celdas abiertas sin paso ortogonal no comunica', () => {
+    const map = createMap(emptyTiles());
+    for (let cx = 0; cx < GRID_CELLS; cx++) fillCell(map, cx, 5, Terrain.Brick);
+    for (let cy = 0; cy < GRID_CELLS; cy++) fillCell(map, 3, cy, Terrain.Brick);
+    fillCell(map, 3, 5, Terrain.Empty);
+    expect(hasOpenPath(map, { x: 3, y: 5 }, [{ x: 4, y: 4 }])).toBe(false);
+    fillCell(map, 3, 4, Terrain.Empty);
+    expect(hasOpenPath(map, { x: 3, y: 5 }, [{ x: 4, y: 4 }])).toBe(true);
+  });
+
+  it('hasOpenPath no muta el mapa', () => {
+    const map = createMap(emptyTiles());
+    fillCell(map, 6, 5, Terrain.Water);
+    const before = map.tiles.slice();
+    hasOpenPath(map, { x: 0, y: 0 }, BASE_APPROACH_CELLS);
+    expect(map.tiles).toEqual(before);
   });
 });
 

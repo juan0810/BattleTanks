@@ -1,6 +1,6 @@
 # T10-01 — Camino jugable (BFS) en los niveles
 
-> **Estado**: ⬜ Pendiente · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -68,11 +68,11 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `isOpenCell` acepta vacío, arbustos e hielo y rechaza ladrillo, roca, agua, celdas fuera del tablero y celdas con un solo sub-bloque bloqueado.
-- [ ] `hasOpenPath` es 4-direccional, sin diagonales, y no muta el mapa.
-- [ ] `BASE_APPROACH_CELLS` tiene exactamente las 7 celdas del contrato.
-- [ ] El test de niveles incluidos comprueba el camino BFS desde los 3 puntos de aparición enemigos hasta el anillo con el anillo ya fortificado como ladrillo.
-- [ ] `tests/sim.test.ts` existente sigue pasando y la verificación completa está en verde.
+- [x] `isOpenCell` acepta vacío, arbustos e hielo y rechaza ladrillo, roca, agua, celdas fuera del tablero y celdas con un solo sub-bloque bloqueado.
+- [x] `hasOpenPath` es 4-direccional, sin diagonales y no muta el mapa.
+- [x] `BASE_APPROACH_CELLS` tiene exactamente las 7 celdas del contrato.
+- [x] El test de niveles incluidos comprueba el camino BFS desde los 3 puntos de aparición enemigos hasta el anillo con el anillo ya fortificado como ladrillo.
+- [x] `tests/sim.test.ts` existente sigue pasando y la verificación completa está en verde.
 
 ## Tests obligatorios
 
@@ -100,3 +100,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-17 — Ficha creada.
+- 2026-12-17 — Implementado `CellPos`, `BASE_APPROACH_CELLS`, `isOpenCell` y `hasOpenPath` en `sim/map.ts`; añadidos los tests BFS y ampliado el test de niveles incluidos. Verificación completa en verde.
