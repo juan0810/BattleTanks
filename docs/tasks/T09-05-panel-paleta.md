@@ -1,6 +1,6 @@
 # T09-05 — Panel lateral: paleta, pincel y espejo
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -52,10 +52,10 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] Se ven los seis terrenos con su letra y muestra, y el pincel actual resaltado.
-- [ ] Clic en una fila cambia el pincel y el cambio se refleja al pintar en el campo.
-- [ ] Clic en la paleta no pinta ni ensucia el terreno.
-- [ ] Se ven el tamaño de pincel (`8`/`16`) y el espejo (`SI`/`NO`).
+- [x] Se ven los seis terrenos con su letra y muestra, y el pincel actual resaltado.
+- [x] Clic en una fila cambia el pincel y el cambio se refleja al pintar en el campo.
+- [x] Clic en la paleta no pinta ni ensucia el terreno.
+- [x] Se ven el tamaño de pincel (`8`/`16`) y el espejo (`SI`/`NO`).
 
 ## Tests obligatorios
 
@@ -79,3 +79,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementada: `paletteAt` en `src/editor/layout.ts`, paleta e indicadores en `src/editor/editor.ts` y tests en `tests/editor.test.ts`.

@@ -17,7 +17,7 @@ import {
   waveTotal,
   type EditorModel,
 } from '../src/editor/model';
-import { subAt } from '../src/editor/layout';
+import { PALETTE_ROW_H, PALETTE_Y, PANEL_W, PANEL_X, paletteAt, subAt } from '../src/editor/layout';
 import { BUILTIN_LEVELS } from '../src/levels/builtin';
 import { levelToTiles, validateLevel } from '../src/levels/format';
 import { FIELD_X, FIELD_Y } from '../src/render/layout';
@@ -417,5 +417,25 @@ describe('editor layout: subAt', () => {
   it('fuera del campo devuelve null', () => {
     expect(subAt(FIELD_X - 1, FIELD_Y)).toBeNull();
     expect(subAt(FIELD_X + 208, FIELD_Y + 100)).toBeNull();
+  });
+});
+
+describe('editor layout: paletteAt', () => {
+  it('cartografía cada fila al terreno correspondiente', () => {
+    expect(paletteAt(PANEL_X, PALETTE_Y)).toBe(Terrain.Empty);
+    for (let i = 0; i < 6; i++) {
+      expect(paletteAt(PANEL_X + PANEL_W - 1, PALETTE_Y + i * PALETTE_ROW_H)).toBe(i);
+    }
+  });
+
+  it('fuera de la paleta devuelve null', () => {
+    expect(paletteAt(PANEL_X, PALETTE_Y - 1)).toBeNull();
+    expect(paletteAt(PANEL_X, PALETTE_Y + 6 * PALETTE_ROW_H)).toBeNull();
+    expect(paletteAt(PANEL_X - 1, PALETTE_Y)).toBeNull();
+    expect(paletteAt(PANEL_X + PANEL_W, PALETTE_Y)).toBeNull();
+  });
+
+  it('la frontera entre dos filas pertenece a la fila 1', () => {
+    expect(paletteAt(PANEL_X, PALETTE_Y + PALETTE_ROW_H)).toBe(1);
   });
 });

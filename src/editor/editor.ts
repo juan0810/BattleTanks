@@ -1,12 +1,14 @@
 import type { App } from '../app';
 import type { Scene } from '../core/scenes';
+import { drawScaledText, drawText } from '../render/font';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from '../render/layout';
 import { TitleScene } from '../scenes/titleScene';
 import { FIELD_PX, GRID_SUBS, SUB, Terrain } from '../sim/types';
-import { subAt } from './layout';
+import { PALETTE_ROW_H, PALETTE_Y, PANEL_W, PANEL_X, paletteAt, subAt } from './layout';
 import { beginStroke, createModel, endStroke, isProtected, paint, redo, undo, type EditorModel } from './model';
 
 const TERRAIN_COLORS = ['#000000', '#b83818', '#808080', '#2050c8', '#208040', '#c8e0f0'] as const;
+const PALETTE_LETTERS = ['.', 'B', 'R', 'W', 'G', 'I'] as const;
 
 /** Editor de niveles: rejilla, pintado con ratón, espejo y deshacer/rehacer. */
 export class EditorScene implements Scene {
@@ -31,6 +33,11 @@ export class EditorScene implements Scene {
     if (keyboard.consume('Escape')) {
       this.app.scenes.change(new TitleScene(this.app));
       return;
+    }
+    if (this.app.mouse.consumeDown('left')) {
+      const mouse = this.app.mouse.state();
+      const picked = paletteAt(mouse.x, mouse.y);
+      if (picked !== null) this.model.brush = picked;
     }
     this.updateMouse();
   }
@@ -72,6 +79,25 @@ export class EditorScene implements Scene {
     this.drawGrid(ctx);
     this.drawProtected(ctx);
     this.drawCursor(ctx);
+    this.drawPanel(ctx);
+  }
+
+  private drawPanel(ctx: CanvasRenderingContext2D): void {
+    for (let i = 0; i < 6; i++) {
+      const y = PALETTE_Y + i * PALETTE_ROW_H;
+      const selected = this.model.brush === i;
+      if (selected) {
+        ctx.strokeStyle = '#e8c020';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(PANEL_X + 0.5, y + 0.5, PANEL_W - 1, PALETTE_ROW_H - 1);
+      }
+      drawText(ctx, PALETTE_LETTERS[i] ?? '.', PANEL_X + 2, y + 3, selected ? '#e8c020' : '#ffffff');
+      ctx.fillStyle = TERRAIN_COLORS[i] ?? '#000000';
+      ctx.fillRect(PANEL_X + 22, y + 2, 10, 10);
+    }
+    const infoY = PALETTE_Y + 6 * PALETTE_ROW_H + 4;
+    drawScaledText(ctx, `P ${this.model.brushSize === 2 ? 16 : 8}`, PANEL_X + 1, infoY, '#ffffff', 'left', 0.75);
+    drawScaledText(ctx, this.model.mirror ? 'ESP SI' : 'ESP NO', PANEL_X + 1, infoY + 10, '#ffffff', 'left', 0.75);
   }
 
   private drawGrid(ctx: CanvasRenderingContext2D): void {
