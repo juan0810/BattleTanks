@@ -34,11 +34,11 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 | 06 | [Reglas y flujo de partida](phases/06-reglas-flujo.md) | ✅ | 05 | — |
 | 07 | [Power-ups y terreno completo](phases/07-powerups.md) | ✅ | 06 | — |
 | 08 | [Audio](phases/08-audio.md) | ✅ | 04 | — |
-| 09 | [Editor de niveles](phases/09-editor.md) | 🟡 | 06 | T09-01 (modelo del editor) |
-| 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | ⬜ | 06–09 | 10 niveles y despliegue |
+| 09 | [Editor de niveles](phases/09-editor.md) | ✅ | 06 | — |
+| 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | 🟡 | 06–09 | T10-01…04 (paralelas) |
 | 11 | [Online 2 jugadores](phases/11-online.md) | 💤 | 06 | Prototipo de lockstep |
 
-Orden recomendado: 09 → 10.
+Orden recomendado: 10 (la fase 09 ya está cerrada; la 11 queda fuera del alcance actual).
 
 ## Cómo trabajar con estos documentos
 

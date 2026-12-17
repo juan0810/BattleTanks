@@ -94,5 +94,14 @@ Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 | [T09-08 Guardar, cargar, importar, exportar y aviso de cambios sin guardar](T09-08-guardar-cargar-json.md) | 09 | secuencial | T09-06, T09-07 |
 | [T09-09 Probar y volver: `GameScene` en modo prueba](T09-09-probar-volver.md) | 09 | contrato | T09-08 |
 | [T09-10 Lista de niveles propios en el título](T09-10-niveles-propios-titulo.md) | 09 | final | T09-08 |
+| [T10-01 Camino jugable (BFS) en los niveles](T10-01-camino-bfs.md) | 10 | paralela | — |
+| [T10-02 Niveles 2–4: Muralla, Islas, Bosque](T10-02-niveles-2-4.md) | 10 | paralela | — |
+| [T10-03 Niveles 5–7: Fortaleza, Lago helado, Laberinto](T10-03-niveles-5-7.md) | 10 | paralela | — |
+| [T10-04 Niveles 8–10: Puentes, Acero, Asedio final](T10-04-niveles-8-10.md) | 10 | paralela | — |
+| [T10-05 Campaña de 10 niveles y determinismo con el nivel 10](T10-05-campana-10-niveles.md) | 10 | secuencial | T10-01…04 |
+| [T10-06 Escombros al romper ladrillo y temblor de pantalla](T10-06-escombros-temblor.md) | 10 | paralela | — |
+| [T10-07 Transiciones entre escenas: cortinilla vertical](T10-07-transiciones-escena.md) | 10 | paralela | — |
+| [T10-08 Terreno estático en caché](T10-08-terreno-cache.md) | 10 | secuencial | T10-06 |
+| [T10-09 README final: 10 niveles, editor, controles y publicación](T10-09-readme-final.md) | 10 | final | T10-05…08 |
 
 El estado de cada ficha está en su cabecera, y el de la fase, en la tabla «Tareas atómicas» de la fase.

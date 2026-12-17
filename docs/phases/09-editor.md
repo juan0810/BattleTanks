@@ -1,6 +1,6 @@
 # Fase 09 — Editor de niveles
 
-> **Estado**: 🟡 En curso · **Depende de**: 06 · **Última revisión**: 2026-12-16
+> **Estado**: ✅ Hecho · **Depende de**: 06 · **Última revisión**: 2026-12-17
 
 ## Objetivo
 
@@ -62,16 +62,16 @@ La oleada se edita en un panel superpuesto (`O`): en el lateral de 36 px no cabe
 
 ## Tareas
 
-- [ ] [T09-01](../tasks/T09-01-modelo-editor.md) — `editor/model.ts`: pintar, espejo, zonas protegidas, deshacer y rehacer
-- [ ] [T09-02](../tasks/T09-02-oleada-y-nivel.md) — `buildWave`, contadores de oleada, `toLevel` y `fromLevel`
-- [ ] [T09-03](../tasks/T09-03-entrada-raton-ctrl.md) — `input/mouse.ts` y atajos con Ctrl/Cmd en `Keyboard`
-- [ ] [T09-04](../tasks/T09-04-escena-pintado.md) — Escena del editor: rejilla, sombreado, cursor, pintado y atajos
-- [ ] [T09-05](../tasks/T09-05-panel-paleta.md) — Paleta, pincel y espejo en el panel lateral
-- [ ] [T09-06](../tasks/T09-06-editor-oleada.md) — Editor de la oleada
-- [ ] [T09-07](../tasks/T09-07-dialogos-html.md) — Diálogos HTML de texto y elección, y portapapeles
-- [ ] [T09-08](../tasks/T09-08-guardar-cargar-json.md) — Guardar, cargar, importar, exportar y aviso de cambios sin guardar
-- [ ] [T09-09](../tasks/T09-09-probar-volver.md) — Probar y volver: `GameScene` en modo prueba
-- [ ] [T09-10](../tasks/T09-10-niveles-propios-titulo.md) — Lista de niveles propios en el título (final)
+- [x] [T09-01](../tasks/T09-01-modelo-editor.md) — `editor/model.ts`: pintar, espejo, zonas protegidas, deshacer y rehacer
+- [x] [T09-02](../tasks/T09-02-oleada-y-nivel.md) — `buildWave`, contadores de oleada, `toLevel` y `fromLevel`
+- [x] [T09-03](../tasks/T09-03-entrada-raton-ctrl.md) — `input/mouse.ts` y atajos con Ctrl/Cmd en `Keyboard`
+- [x] [T09-04](../tasks/T09-04-escena-pintado.md) — Escena del editor: rejilla, sombreado, cursor, pintado y atajos
+- [x] [T09-05](../tasks/T09-05-panel-paleta.md) — Paleta, pincel y espejo en el panel lateral
+- [x] [T09-06](../tasks/T09-06-editor-oleada.md) — Editor de la oleada
+- [x] [T09-07](../tasks/T09-07-dialogos-html.md) — Diálogos HTML de texto y elección, y portapapeles
+- [x] [T09-08](../tasks/T09-08-guardar-cargar-json.md) — Guardar, cargar, importar, exportar y aviso de cambios sin guardar
+- [x] [T09-09](../tasks/T09-09-probar-volver.md) — Probar y volver: `GameScene` en modo prueba
+- [x] [T09-10](../tasks/T09-10-niveles-propios-titulo.md) — Lista de niveles propios en el título (final)
 
 ## Criterios de aceptación
 
@@ -97,3 +97,4 @@ La oleada se edita en un panel superpuesto (`O`): en el lateral de 36 px no cabe
 
 - 2026-12-14 — Documento creado.
 - 2026-12-16 — Preguntas abiertas resueltas; fichas T09-01…T09-10 escritas; el editor de la oleada pasa a panel superpuesto.
+- 2026-12-17 — Fase cerrada: T09-01…T09-10 fusionadas (PR #67), criterios y tests comprobados; verificación completa en verde.

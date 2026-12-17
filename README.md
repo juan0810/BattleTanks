@@ -6,8 +6,8 @@ Es un juego original dentro del género clásico de «tanques en rejilla con mur
 
 Online Test: https://juan0810.github.io/BattleTanks/
 
-> **Estado: en desarrollo (fases 1–8 de 10 completadas).**
-> Hoy funciona el bucle completo: título, intro de nivel, partida con los 20 enemigos y sus 4 tipos, oleadas, IA, vidas y reaparición, puntuación con vida extra, recuento, campaña encadenada, pausa, game over y récord guardado en `localStorage`. También están los 6 power-ups con sus iconos, agua animada y parpadeo de la fortificación, y el audio sintetizado con efectos, motor del tanque, música en las pantallas y volumen guardado. Hay 1 nivel jugable (el 2–10 llegan en la fase 10). Consulta la [hoja de ruta](#hoja-de-ruta).
+> **Estado: en desarrollo (fases 1–9 de 10 completadas).**
+> Hoy funciona el bucle completo: título, intro de nivel, partida con los 20 enemigos y sus 4 tipos, oleadas, IA, vidas y reaparición, puntuación con vida extra, recuento, campaña encadenada, pausa, game over y récord guardado en `localStorage`. También están los 6 power-ups con sus iconos, agua animada y parpadeo de la fortificación, el audio sintetizado con efectos, motor del tanque, música en las pantallas y volumen guardado, y el editor de niveles con niveles propios en el título. Hay 1 nivel jugable (el 2–10 llegan en la fase 10). Consulta la [hoja de ruta](#hoja-de-ruta).
 
 ## Índice
 
@@ -59,8 +59,8 @@ Los muros de ladrillo se rompen a trozos con los disparos, así que el mapa camb
 | Mover | Flechas o `W` `A` `S` `D` |
 | Disparar | `Espacio` o `J` |
 | Empezar partida (en el título) | `Enter` |
-| Abrir el editor (en el título) | `E` |
-| Volver al título | `Esc` (pide confirmación en partida) |
+| Abrir el editor (menú del título) | Elegir `EDITOR` y pulsar `Enter` |
+| Volver al título | `Esc` y luego `Enter` (pide confirmación en partida) |
 | Pausa | `P` |
 | Silenciar / activar sonido | `M` |
 | Subir / bajar volumen | `+` / `-` |
@@ -127,15 +127,17 @@ Aparecen en una posición aleatoria del campo y desaparecen si no los recoges a 
 
 ## Editor de niveles
 
-Desde el título, con `E`. *(Pendiente, fase 9: hoy solo muestra una pantalla provisional.)*
+Desde el título, en la opción `EDITOR` (se elige con flechas o `W`/`S` y se confirma con `Enter` o `Espacio`).
 
-- Paleta con todos los tipos de terreno; se pinta y se borra con el ratón.
+- Paleta con todos los tipos de terreno; se pinta con el botón izquierdo y se borra con el derecho.
+- Pincel de sub-bloque (8 px) o de celda (16 px) con `Z`/`X`.
 - La base y los puntos de aparición están protegidos y no se pueden tapar.
-- Simetría horizontal opcional.
-- Botón para probar el nivel al momento.
-- Guardado en `localStorage` e importación/exportación en JSON.
+- Simetría horizontal opcional con `H`; deshacer y rehacer con `Ctrl+Z`/`Ctrl+Y`.
+- Contadores de oleada en un panel superpuesto (`O`) que siempre suman 20 enemigos.
+- Botón para probar el nivel al momento con `T` (vuelve al editor al terminar o con `Esc`).
+- Guardado en `localStorage` (`S`/`L`), importación/exportación en JSON (`I`/`E`) y aviso de cambios sin guardar.
 
-La parte de guardado, importación y exportación ya está implementada en `src/levels/storage.ts`; falta la interfaz.
+Los niveles guardados se juegan desde `NIVELES PROPIOS` en el título y se pueden borrar con `Supr` (dos veces).
 
 ## Arquitectura
 
@@ -198,12 +200,15 @@ src/
   campaign.ts        estado que pasa de un nivel al siguiente
   hiscore.ts         récord en localStorage
   editor/
-    editor.ts        editor de niveles (pendiente)
+    editor.ts        editor de niveles: ratón, paleta, oleada, probar y archivos
+    model.ts         modelo puro del editor (pintar, espejo, deshacer, oleada)
+    layout.ts        disposición de la pantalla del editor
+    dialogs.ts       diálogos HTML (texto, elección y portapapeles)
 tests/               Vitest
 docs/                plan general, planes por fase (phases/) y decisiones (decisions/)
 ```
 
-Los módulos marcados como pendientes ya existen con su firma definitiva y un comentario que describe su contrato; `world.step()` ya los llama en orden, de modo que cada fase consiste en rellenar su módulo.
+La simulación no tiene módulos pendientes: todos los descritos arriba están implementados.
 
 ## Formato de nivel
 
@@ -254,6 +259,6 @@ El plan detallado de cada fase, las decisiones de diseño (ADR) y el tablero de 
 | 6 | Reglas y flujo: victoria/derrota, HUD completo, pausa, pantallas, récord | ✅ Hecho |
 | 7 | Power-ups y niveles de arma; agua, arbustos y hielo completos | ✅ Hecho |
 | 8 | Audio: efectos definitivos y música propia | ✅ Hecho |
-| 9 | Editor de niveles | Pendiente |
-| 10 | Contenido y pulido: 10 niveles, dificultad, partículas | Pendiente |
+| 9 | Editor de niveles | ✅ Hecho |
+| 10 | Contenido y pulido: 10 niveles, dificultad, partículas | 🟡 En curso |
 | 11 | *(Futuro)* 2 jugadores online | Fuera del alcance actual |
