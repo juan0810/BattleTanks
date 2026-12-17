@@ -1,6 +1,6 @@
 # T10-07 — Transiciones entre escenas: cortinilla vertical de 0,3 s
 
-> **Estado**: ⬜ Pendiente · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -67,12 +67,12 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] El primer `change` sin escena actual entra sin transición.
-- [ ] Un `change` posterior congela a la escena vieja 9 ticks, llama a su `exit()`, entra la nueva con `enter()` y la congela 9 ticks más antes de actualizarla.
-- [ ] `change` durante una transición sustituye el destino y reinicia el cierre.
-- [ ] La cortinilla tapa toda la pantalla en el punto de cambio y se abre en la fase de apertura.
-- [ ] La API y los tests existentes siguen pasando.
-- [ ] La verificación completa pasa.
+- [x] El primer `change` sin escena actual entra sin transición.
+- [x] Un `change` posterior congela a la escena vieja 9 ticks, llama a su `exit()`, entra la nueva con `enter()` y la congela 9 ticks más antes de actualizarla.
+- [x] `change` durante una transición sustituye el destino y reinicia el cierre.
+- [x] La cortinilla tapa toda la pantalla en el punto de cambio y se abre en la fase de apertura.
+- [x] La API y los tests existentes siguen pasando.
+- [x] La verificación completa pasa.
 
 ## Tests obligatorios
 
@@ -98,3 +98,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-17 — Ficha creada.
+- 2026-12-17 — Implementada transición de cortinilla en `SceneManager` y tests asociados.
