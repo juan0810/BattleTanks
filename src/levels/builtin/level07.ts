@@ -1,0 +1,43 @@
+import { levelFromCells } from '../format';
+
+/** Nivel 7 — «Laberinto». Diseño propio. */
+export const level07 = levelFromCells(
+  'Laberinto',
+  [
+    '.............',
+    '.BBB.BBB.BBB.',
+    '.B.........B.',
+    '.B.BB.B.BB.B.',
+    '....B.B.B....',
+    '.BB.B...B.BB.',
+    '....B.B.B....',
+    '.BB.B...B.BB.',
+    '....B.B.B....',
+    '.B.BB.B.BB.B.',
+    '.B.........B.',
+    '.BBB.....BBB.',
+    '.............',
+  ],
+  [
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'basic',
+    'armored',
+    'fast',
+    'rapid',
+    'basic',
+    'armored',
+    'fast',
+    'rapid',
+    'basic',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+  ],
+);
