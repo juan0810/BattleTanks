@@ -1,6 +1,6 @@
 # T09-04 — Escena del editor: rejilla, cursor y pintado
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -74,13 +74,13 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] Arrastrar con el botón izquierdo pinta todos los sub-bloques por los que pasa el puntero; con el derecho borra.
-- [ ] Con `mirror`, la pincelada se repite en el espejo horizontal.
-- [ ] Las zonas protegidas se ven sombreadas y nunca cambian al pintar.
-- [ ] `1`–`6`, `Z`/`X`, `H`, `Ctrl+Z`/`Ctrl+Y` (y `Cmd` en macOS) funcionan.
-- [ ] Una pincelada (pulsar, arrastrar, soltar) es una sola entrada de deshacer.
-- [ ] `Esc` vuelve al título.
-- [ ] La escena se construye sin argumento de modelo o con un `EditorModel` existente.
+- [x] Arrastrar con el botón izquierdo pinta todos los sub-bloques por los que pasa el puntero; con el derecho borra.
+- [x] Con `mirror`, la pincelada se repite en el espejo horizontal.
+- [x] Las zonas protegidas se ven sombreadas y nunca cambian al pintar.
+- [x] `1`–`6`, `Z`/`X`, `H`, `Ctrl+Z`/`Ctrl+Y` (y `Cmd` en macOS) funcionan.
+- [x] Una pincelada (pulsar, arrastrar, soltar) es una sola entrada de deshacer.
+- [x] `Esc` vuelve al título.
+- [x] La escena se construye sin argumento de modelo o con un `EditorModel` existente.
 
 ## Tests obligatorios
 
@@ -104,3 +104,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementada: `src/editor/layout.ts` (`subAt`) y escena de pintado en `src/editor/editor.ts`, con tests en `tests/editor.test.ts`.

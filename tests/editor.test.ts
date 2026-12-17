@@ -17,8 +17,10 @@ import {
   waveTotal,
   type EditorModel,
 } from '../src/editor/model';
+import { subAt } from '../src/editor/layout';
 import { BUILTIN_LEVELS } from '../src/levels/builtin';
 import { levelToTiles, validateLevel } from '../src/levels/format';
+import { FIELD_X, FIELD_Y } from '../src/render/layout';
 import { GRID_SUBS, Terrain, type EnemyKind } from '../src/sim/types';
 
 function tileAt(model: EditorModel, sx: number, sy: number): number {
@@ -395,5 +397,25 @@ describe('editor oleada y nivel', () => {
     expect(round.name).toBe(level01.name);
     expect(round.rows).toEqual(level01.rows);
     expect(waveCounts(round.wave)).toEqual(waveCounts(level01.wave));
+  });
+});
+
+describe('editor layout: subAt', () => {
+  it('esquina superior izquierda y su último píxel son el sub-bloque (0, 0)', () => {
+    expect(subAt(FIELD_X, FIELD_Y)).toEqual({ sx: 0, sy: 0 });
+    expect(subAt(FIELD_X + 7, FIELD_Y + 7)).toEqual({ sx: 0, sy: 0 });
+  });
+
+  it('el siguiente sub-bloque empieza en +8', () => {
+    expect(subAt(FIELD_X + 8, FIELD_Y)).toEqual({ sx: 1, sy: 0 });
+  });
+
+  it('la esquina inferior derecha es el sub-bloque (25, 25)', () => {
+    expect(subAt(FIELD_X + 207, FIELD_Y + 207)).toEqual({ sx: 25, sy: 25 });
+  });
+
+  it('fuera del campo devuelve null', () => {
+    expect(subAt(FIELD_X - 1, FIELD_Y)).toBeNull();
+    expect(subAt(FIELD_X + 208, FIELD_Y + 100)).toBeNull();
   });
 });
