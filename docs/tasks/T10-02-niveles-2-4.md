@@ -1,6 +1,6 @@
 # T10-02 — Niveles 2–4: Muralla, Islas, Bosque
 
-> **Estado**: ⬜ Pendiente · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -179,9 +179,9 @@ export const level04 = levelFromCells(
 
 ## Criterios de aceptación
 
-- [ ] Los tres archivos existen con los nombres `level02`, `level03`, `level04`, los nombres de nivel `Muralla`, `Islas`, `Bosque`, las 13 filas exactas y las oleadas exactas de 20 enemigos.
-- [ ] No se modifica ningún otro archivo.
-- [ ] La verificación completa pasa.
+- [x] Los tres archivos existen con los nombres `level02`, `level03`, `level04`, los nombres de nivel `Muralla`, `Islas`, `Bosque`, las 13 filas exactas y las oleadas exactas de 20 enemigos.
+- [x] No se modifica ningún otro archivo.
+- [x] La verificación completa pasa.
 
 ## Tests obligatorios
 
@@ -201,3 +201,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-17 — Ficha creada.
+- 2026-12-17 — Implementados `level02`-`level04` (Muralla, Islas, Bosque) con oleadas exactas; verificación completa en verde.
