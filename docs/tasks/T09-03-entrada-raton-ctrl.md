@@ -1,6 +1,6 @@
 # T09-03 — Entrada: ratón escalado y atajos con Ctrl
 
-> **Estado**: ⬜ Pendiente · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [09 — Editor de niveles](../phases/09-editor.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -106,10 +106,10 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `toLogical` acierta con escala entera y con offsets del canvas, y recorta a los bordes.
-- [ ] El botón derecho no abre el menú contextual sobre el canvas.
-- [ ] `Ctrl+Z`/`Ctrl+Y`/`Cmd+Z`/`Cmd+Y` llegan por `consumeShortcut` y no disparan `consume('KeyZ')`/`consume('KeyY')`.
-- [ ] El resto de la entrada (teclado, simulación, escenas) sigue igual.
+- [x] `toLogical` acierta con escala entera y con offsets del canvas, y recorta a los bordes.
+- [x] El botón derecho no abre el menú contextual sobre el canvas.
+- [x] `Ctrl+Z`/`Ctrl+Y`/`Cmd+Z`/`Cmd+Y` llegan por `consumeShortcut` y no disparan `consume('KeyZ')`/`consume('KeyY')`.
+- [x] El resto de la entrada (teclado, simulación, escenas) sigue igual.
 
 ## Tests obligatorios
 
@@ -134,3 +134,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-16 — Ficha creada.
+- 2026-12-17 — Implementada: `src/input/mouse.ts`, `consumeShortcut` en `Keyboard`, ratón en `App`/`main.ts` y tests en `tests/mouse.test.ts`.

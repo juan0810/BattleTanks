@@ -21,11 +21,16 @@ export class Keyboard {
   private readonly heldDirs: Dir[] = [];
   private fireHeld = false;
   private readonly justPressed = new Set<string>();
+  private readonly shortcuts = new Set<string>();
 
   attach(target: Window): void {
     target.addEventListener('keydown', (e) => {
       if (e.code in DIR_KEYS || FIRE_KEYS.has(e.code)) e.preventDefault();
       if (e.repeat) return;
+      if (e.ctrlKey || e.metaKey) {
+        this.shortcuts.add(e.code);
+        return;
+      }
       this.justPressed.add(e.code);
       const dir = DIR_KEYS[e.code];
       if (dir !== undefined && !this.heldDirs.includes(dir)) this.heldDirs.push(dir);
@@ -55,8 +60,14 @@ export class Keyboard {
     return this.justPressed.delete(code);
   }
 
+  /** ¿Se pulsó Ctrl/Cmd + `code` desde la última consulta? */
+  consumeShortcut(code: string): boolean {
+    return this.shortcuts.delete(code);
+  }
+
   /** Descarta las pulsaciones no consumidas; llamar al final de cada tick. */
   endTick(): void {
     this.justPressed.clear();
+    this.shortcuts.clear();
   }
 }
