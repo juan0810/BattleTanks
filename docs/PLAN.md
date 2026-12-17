@@ -71,7 +71,7 @@ tests/                    Vitest sobre sim/ y levels/
 
 ## Fases de implementación
 
-Estado: fases 1 a 9 completadas. Fase 10 (contenido y pulido) en curso. Cada fase enlaza a su plan detallado.
+Estado: fases 1 a 10 completadas (versión 1.0). Cada fase enlaza a su plan detallado.
 
 1. **[Andamiaje](phases/01-andamiaje.md)** ✅: Vite + TypeScript estricto + Vitest; canvas escalado; bucle de paso fijo; gestor de escenas; RNG; esqueleto de todos los módulos.
 2. **[Mapa y render](phases/02-mapa-render.md)** ✅: formato de nivel, atlas de sprites procedural (ladrillo y roca primero), dibujo del terreno de un nivel de prueba.
@@ -82,7 +82,7 @@ Estado: fases 1 a 9 completadas. Fase 10 (contenido y pulido) en curso. Cada fas
 7. **[Power-ups](phases/07-powerups.md)** ✅: los 6 efectos + niveles de arma (incluido romper roca) + agua/arbustos/hielo completos.
 8. **[Audio](phases/08-audio.md)** ✅: efectos sintetizados y música propia, enlazados a los eventos de la simulación; control de volumen.
 9. **[Editor de niveles](phases/09-editor.md)** ✅: pintar, probar, guardar en `localStorage`, importar/exportar JSON; selección de niveles propios desde el título.
-10. **[Contenido y pulido](phases/10-contenido-pulido.md)** 🟡 en curso: 10 niveles, ajuste de dificultad, partículas, README con controles.
+10. **[Contenido y pulido](phases/10-contenido-pulido.md)** ✅: 10 niveles, ajuste de dificultad, partículas, README con controles.
 11. **[(Futuro, fuera de este alcance) Online 2 jugadores](phases/11-online.md)**: segundo tanque ya soportado por `GameState.players[]`; añadir servidor WebSocket (Node) con lockstep determinista o servidor autoritativo que ejecute `sim/`. Preparado desde ahora mediante: entradas por tick, RNG con semilla, estado serializable y un test de determinismo.
 
 ## Verificación

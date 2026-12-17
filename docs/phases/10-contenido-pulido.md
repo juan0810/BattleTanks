@@ -1,6 +1,6 @@
 # Fase 10 — Contenido y pulido
 
-> **Estado**: 🟡 En curso · **Depende de**: 06, 07, 08, 09 · **Última revisión**: 2026-12-17
+> **Estado**: ✅ Hecho · **Depende de**: 06, 07, 08, 09 · **Última revisión**: 2026-12-17
 
 ## Objetivo
 
@@ -58,26 +58,26 @@ El nivel 1 actual ya cumple la composición de su fila. El test de «niveles jug
 
 | Ficha | Contenido | Tipo | Depende de | Estado |
 | --- | --- | --- | --- | --- |
-| [T10-01](../tasks/T10-01-camino-bfs.md) | Camino jugable (BFS) en los niveles | paralela | — | ⬜ |
-| [T10-02](../tasks/T10-02-niveles-2-4.md) | Niveles 2–4: Muralla, Islas, Bosque | paralela | — | ⬜ |
-| [T10-03](../tasks/T10-03-niveles-5-7.md) | Niveles 5–7: Fortaleza, Lago helado, Laberinto | paralela | — | ⬜ |
-| [T10-04](../tasks/T10-04-niveles-8-10.md) | Niveles 8–10: Puentes, Acero, Asedio final | paralela | — | ⬜ |
-| [T10-05](../tasks/T10-05-campana-10-niveles.md) | Campaña de 10 niveles y determinismo con el nivel 10 | secuencial | T10-01…04 | ⬜ |
-| [T10-06](../tasks/T10-06-escombros-temblor.md) | Escombros al romper ladrillo y temblor de pantalla | paralela | — | ⬜ |
-| [T10-07](../tasks/T10-07-transiciones-escena.md) | Transiciones entre escenas: cortinilla vertical | paralela | — | ⬜ |
-| [T10-08](../tasks/T10-08-terreno-cache.md) | Terreno estático en caché | secuencial | T10-06 | ⬜ |
-| [T10-09](../tasks/T10-09-readme-final.md) | README final: 10 niveles, editor, controles y publicación | final | T10-05…08 | ⬜ |
+| [T10-01](../tasks/T10-01-camino-bfs.md) | Camino jugable (BFS) en los niveles | paralela | — | ✅ |
+| [T10-02](../tasks/T10-02-niveles-2-4.md) | Niveles 2–4: Muralla, Islas, Bosque | paralela | — | ✅ |
+| [T10-03](../tasks/T10-03-niveles-5-7.md) | Niveles 5–7: Fortaleza, Lago helado, Laberinto | paralela | — | ✅ |
+| [T10-04](../tasks/T10-04-niveles-8-10.md) | Niveles 8–10: Puentes, Acero, Asedio final | paralela | — | ✅ |
+| [T10-05](../tasks/T10-05-campana-10-niveles.md) | Campaña de 10 niveles y determinismo con el nivel 10 | secuencial | T10-01…04 | ✅ |
+| [T10-06](../tasks/T10-06-escombros-temblor.md) | Escombros al romper ladrillo y temblor de pantalla | paralela | — | ✅ |
+| [T10-07](../tasks/T10-07-transiciones-escena.md) | Transiciones entre escenas: cortinilla vertical | paralela | — | ✅ |
+| [T10-08](../tasks/T10-08-terreno-cache.md) | Terreno estático en caché | secuencial | T10-06 | ✅ |
+| [T10-09](../tasks/T10-09-readme-final.md) | README final: 10 niveles, editor, controles y publicación | final | T10-05…08 | ✅ |
 
 ### Lista original
 
-- [ ] Niveles 2–10 con el editor — T10-02…T10-05
-- [ ] Test de camino (BFS) en los niveles incluidos — T10-01
-- [ ] Sesiones de ajuste de dificultad, con notas — manual del planificador tras T10-05 (no es una ficha de opencode)
-- [ ] Escombros, temblor y transiciones — T10-06 y T10-07
-- [ ] Terreno en caché — T10-08
+- [x] Niveles 2–10 con el editor — T10-02…T10-05
+- [x] Test de camino (BFS) en los niveles incluidos — T10-01
+- [ ] Sesiones de ajuste de dificultad, con notas — manual del planificador tras T10-05 (no es una ficha de opencode); pendiente y opcional tras la 1.0
+- [x] Escombros, temblor y transiciones — T10-06 y T10-07
+- [x] Terreno en caché — T10-08
 - [x] CI con GitHub Actions — hecho en T01-02
 - [x] Despliegue en GitHub Pages — `deploy.yml` ya operativo
-- [ ] README final — T10-09
+- [x] README final — T10-09
 
 ## Criterios de aceptación
 
@@ -111,3 +111,4 @@ Ninguna.
 
 - 2026-12-14 — Documento creado.
 - 2026-12-17 — Preguntas abiertas resueltas, publicación y README concretados, y fase troceada en T10-01…T10-09.
+- 2026-12-17 — Fase cerrada: T10-01…T10-09 fusionadas (PR #72…#85), verificación en verde y publicación en GitHub Pages correcta. Queda como tarea manual opcional el ajuste fino de dificultad tras la 1.0.

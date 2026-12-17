@@ -18,7 +18,7 @@ Tras la sesión de preguntas, la Parte A queda así. Estas decisiones prevalecen
 | Qué documentos edita opencode | Solo su ficha (estado, criterios y registro). La fase, los tableros y el README los actualizamos nosotros al fusionar o al cerrar la fase. Así se evitan conflictos entre PR paralelos. |
 | A2, A6 | Las hace opencode mediante fichas: A2 = T01-01 + T01-02; A6 = T01-03. |
 
-Hechos: A1 ([`AGENTS.md`](../../AGENTS.md)), A3 ([plantilla](../tasks/_plantilla.md) y [convenciones](../tasks/README.md)), A4 para la fase 04 y A7 (plantillas de issue y PR en `.github/`). Pendientes: A2 y A6 (fichas T01) y A5 (tras la 1.0).
+Hechos: A1 ([`AGENTS.md`](../../AGENTS.md)), A2 (lint, Prettier y CI, T01-01 y T01-02), A3 ([plantilla](../tasks/_plantilla.md) y [convenciones](../tasks/README.md)), A4 en todas las fases, A6 (utilidades de test, T01-03) y A7 (plantillas de issue y PR en `.github/`). Pendiente: A5 (refactor a registros y `tuning.ts`, tras la 1.0).
 
 ## Contexto
 

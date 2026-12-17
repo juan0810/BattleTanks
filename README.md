@@ -45,7 +45,7 @@ npm run dev        # servidor de desarrollo (Vite)
 | `npm test`              | Ejecuta los tests una vez (Vitest)                          |
 | `npm run test:watch`    | Tests en modo observación                                   |
 
-Online Test: https://juan0810.github.io/BattleTanks/ (`deploy.yml` publica `dist/` en GitHub Pages desde `main`; `ci.yml` ejecuta typecheck, lint, formato, tests y build en cada PR).
+`deploy.yml` publica `dist/` en GitHub Pages desde `main`; `ci.yml` ejecuta typecheck, lint, formato, tests y build en cada PR.
 
 ## Cómo se juega
 

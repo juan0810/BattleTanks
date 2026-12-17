@@ -35,10 +35,10 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 | 07 | [Power-ups y terreno completo](phases/07-powerups.md) | ✅ | 06 | — |
 | 08 | [Audio](phases/08-audio.md) | ✅ | 04 | — |
 | 09 | [Editor de niveles](phases/09-editor.md) | ✅ | 06 | — |
-| 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | 🟡 | 06–09 | T10-01…04 (paralelas) |
+| 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | ✅ | 06–09 | — |
 | 11 | [Online 2 jugadores](phases/11-online.md) | 💤 | 06 | Prototipo de lockstep |
 
-Orden recomendado: 10 (la fase 09 ya está cerrada; la 11 queda fuera del alcance actual).
+La versión 1.0 está completa (fases 01–10). Lo siguiente es el [backlog post-1.0](backlog/README.md); la fase 11 queda fuera del alcance actual.
 
 ## Cómo trabajar con estos documentos
 
