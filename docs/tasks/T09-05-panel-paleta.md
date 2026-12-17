@@ -80,3 +80,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 
 - 2026-12-16 — Ficha creada.
 - 2026-12-17 — Implementada: `paletteAt` en `src/editor/layout.ts`, paleta e indicadores en `src/editor/editor.ts` y tests en `tests/editor.test.ts`.
+- 2026-12-17 — Revisión de UI: panel más ancho (88 px) con nombres de terreno y muestras tramadas; campo dibujado a 6 px por sub-bloque para dejar sitio a la paleta y a la ayuda.

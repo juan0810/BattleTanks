@@ -18,6 +18,7 @@ import {
   type EditorModel,
 } from '../src/editor/model';
 import {
+  EDITOR_SUB,
   PALETTE_ROW_H,
   PALETTE_Y,
   PANEL_W,
@@ -412,20 +413,22 @@ describe('editor oleada y nivel', () => {
 describe('editor layout: subAt', () => {
   it('esquina superior izquierda y su último píxel son el sub-bloque (0, 0)', () => {
     expect(subAt(FIELD_X, FIELD_Y)).toEqual({ sx: 0, sy: 0 });
-    expect(subAt(FIELD_X + 7, FIELD_Y + 7)).toEqual({ sx: 0, sy: 0 });
+    expect(subAt(FIELD_X + EDITOR_SUB - 1, FIELD_Y + EDITOR_SUB - 1)).toEqual({ sx: 0, sy: 0 });
   });
 
-  it('el siguiente sub-bloque empieza en +8', () => {
-    expect(subAt(FIELD_X + 8, FIELD_Y)).toEqual({ sx: 1, sy: 0 });
+  it('el siguiente sub-bloque empieza en +EDITOR_SUB', () => {
+    expect(subAt(FIELD_X + EDITOR_SUB, FIELD_Y)).toEqual({ sx: 1, sy: 0 });
   });
 
   it('la esquina inferior derecha es el sub-bloque (25, 25)', () => {
-    expect(subAt(FIELD_X + 207, FIELD_Y + 207)).toEqual({ sx: 25, sy: 25 });
+    const last = GRID_SUBS * EDITOR_SUB - 1;
+    expect(subAt(FIELD_X + last, FIELD_Y + last)).toEqual({ sx: 25, sy: 25 });
   });
 
   it('fuera del campo devuelve null', () => {
+    const size = GRID_SUBS * EDITOR_SUB;
     expect(subAt(FIELD_X - 1, FIELD_Y)).toBeNull();
-    expect(subAt(FIELD_X + 208, FIELD_Y + 100)).toBeNull();
+    expect(subAt(FIELD_X + size, FIELD_Y + 100)).toBeNull();
   });
 });
 

@@ -3,13 +3,24 @@ import { createCampaign } from '../campaign';
 import type { Scene } from '../core/scenes';
 import { loadHiScore } from '../hiscore';
 import { exportLevel, importLevel, loadUserLevels, saveUserLevel } from '../levels/storage';
-import { drawScaledText, drawText } from '../render/font';
+import { drawText } from '../render/font';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from '../render/layout';
 import { GameScene } from '../scenes/gameScene';
 import { TitleScene } from '../scenes/titleScene';
-import { FIELD_PX, GRID_SUBS, SUB, Terrain, type EnemyKind } from '../sim/types';
+import { GRID_SUBS, Terrain, type EnemyKind } from '../sim/types';
 import { copyToClipboard, promptChoice, promptText } from './dialogs';
-import { PALETTE_ROW_H, PALETTE_Y, PANEL_W, PANEL_X, WAVE_PANEL, paletteAt, subAt, waveHit } from './layout';
+import {
+  EDITOR_FIELD_PX,
+  EDITOR_SUB,
+  PALETTE_ROW_H,
+  PALETTE_Y,
+  PANEL_W,
+  PANEL_X,
+  WAVE_PANEL,
+  paletteAt,
+  subAt,
+  waveHit,
+} from './layout';
 import {
   beginStroke,
   createModel,
@@ -27,9 +38,17 @@ import {
 } from './model';
 
 const TERRAIN_COLORS = ['#000000', '#b83818', '#808080', '#2050c8', '#208040', '#c8e0f0'] as const;
-const PALETTE_LETTERS = ['.', 'B', 'R', 'W', 'G', 'I'] as const;
+const TERRAIN_NAMES = ['VACÍO', 'LADRILLO', 'ROCA', 'AGUA', 'CÉSPED', 'HIELO'] as const;
 const WAVE_KINDS: readonly EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
 const WAVE_LABELS = ['BASICO', 'RAPIDO', 'TIRO RAPIDO', 'BLINDADO'] as const;
+const HELP_LINES = [
+  'CLIC IZQ PINTAR  DER BORRAR',
+  '1-6 TERRENO  Z/X PINCEL',
+  'H ESPEJO  CTRL-Z/Y DESHACER',
+  'O OLEADA  T PROBAR  N NUEVO',
+  'S GUARDAR  L CARGAR  I/E JSON',
+  'ESC SALIR  EN PRUEBA ESC ENTER',
+] as const;
 const MESSAGE_TICKS = 30;
 
 /** Editor de niveles: rejilla, pintado con ratón, paleta, oleada y archivos. */
@@ -299,7 +318,7 @@ export class EditorScene implements Scene {
       for (let sx = 0; sx < GRID_SUBS; sx++) {
         const terrain = this.model.tiles[sy * GRID_SUBS + sx] ?? Terrain.Empty;
         ctx.fillStyle = TERRAIN_COLORS[terrain] ?? '#000000';
-        ctx.fillRect(FIELD_X + sx * SUB, FIELD_Y + sy * SUB, SUB, SUB);
+        ctx.fillRect(FIELD_X + sx * EDITOR_SUB, FIELD_Y + sy * EDITOR_SUB, EDITOR_SUB, EDITOR_SUB);
       }
     }
 
@@ -307,19 +326,25 @@ export class EditorScene implements Scene {
     this.drawProtected(ctx);
     this.drawCursor(ctx);
     this.drawPanel(ctx);
+    this.drawHelp(ctx);
     if (this.waveOpen) this.drawWavePanel(ctx);
     if (this.exitConfirm) this.drawExitConfirm(ctx);
     if (this.messageTicks > 0) {
+      const width = this.message.length * 8 + 8;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(SCREEN_W / 2 - width / 2, SCREEN_H - 10, width, 10);
       drawText(ctx, this.message, SCREEN_W / 2, SCREEN_H - 8, '#e8c020', 'center');
     }
   }
 
   private drawExitConfirm(ctx: CanvasRenderingContext2D): void {
-    ctx.fillStyle = 'rgba(0,0,0,0.75)';
-    ctx.fillRect(FIELD_X, FIELD_Y + 84, FIELD_PX, 44);
-    drawText(ctx, 'SALIR SIN GUARDAR?', FIELD_X + FIELD_PX / 2, FIELD_Y + 90, '#e8c020', 'center');
-    drawText(ctx, 'S GUARDAR', FIELD_X + FIELD_PX / 2, FIELD_Y + 104, '#ffffff', 'center');
-    drawText(ctx, 'ESC SALIR', FIELD_X + FIELD_PX / 2, FIELD_Y + 116, '#ffffff', 'center');
+    const centerX = FIELD_X + EDITOR_FIELD_PX / 2;
+    const boxY = FIELD_Y + 58;
+    ctx.fillStyle = 'rgba(0,0,0,0.8)';
+    ctx.fillRect(FIELD_X, boxY, EDITOR_FIELD_PX, 44);
+    drawText(ctx, 'SALIR SIN GUARDAR?', centerX, boxY + 6, '#e8c020', 'center');
+    drawText(ctx, 'S GUARDAR', centerX, boxY + 20, '#ffffff', 'center');
+    drawText(ctx, 'ESC SALIR', centerX, boxY + 32, '#ffffff', 'center');
   }
 
   private drawWavePanel(ctx: CanvasRenderingContext2D): void {
@@ -354,30 +379,114 @@ export class EditorScene implements Scene {
   }
 
   private drawPanel(ctx: CanvasRenderingContext2D): void {
+    ctx.fillStyle = '#080808';
+    ctx.fillRect(PANEL_X, 0, SCREEN_W - PANEL_X, FIELD_Y + EDITOR_FIELD_PX);
+    drawText(ctx, 'TERRENOS', PANEL_X + 4, 8, '#e8c020');
+    ctx.fillStyle = '#404040';
+    ctx.fillRect(PANEL_X, 19, PANEL_W - 4, 1);
     for (let i = 0; i < 6; i++) {
+      const terrain = i as Terrain;
       const y = PALETTE_Y + i * PALETTE_ROW_H;
-      const selected = this.model.brush === i;
+      const selected = this.model.brush === terrain;
       if (selected) {
+        ctx.fillStyle = '#2a2408';
+        ctx.fillRect(PANEL_X, y, PANEL_W, PALETTE_ROW_H);
         ctx.strokeStyle = '#e8c020';
         ctx.lineWidth = 1;
         ctx.strokeRect(PANEL_X + 0.5, y + 0.5, PANEL_W - 1, PALETTE_ROW_H - 1);
       }
-      drawText(ctx, PALETTE_LETTERS[i] ?? '.', PANEL_X + 2, y + 3, selected ? '#e8c020' : '#ffffff');
-      ctx.fillStyle = TERRAIN_COLORS[i] ?? '#000000';
-      ctx.fillRect(PANEL_X + 22, y + 2, 10, 10);
+      this.drawSwatch(ctx, terrain, PANEL_X + 4, y + 3);
+      drawText(ctx, TERRAIN_NAMES[i] ?? '', PANEL_X + 18, y + 4, selected ? '#e8c020' : '#ffffff');
     }
     const infoY = PALETTE_Y + 6 * PALETTE_ROW_H + 4;
-    drawScaledText(ctx, `P ${this.model.brushSize === 2 ? 16 : 8}`, PANEL_X + 1, infoY, '#ffffff', 'left', 0.75);
-    drawScaledText(ctx, this.model.mirror ? 'ESP SI' : 'ESP NO', PANEL_X + 1, infoY + 10, '#ffffff', 'left', 0.75);
+    drawText(ctx, `PINCEL ${this.model.brushSize === 2 ? 16 : 8}`, PANEL_X + 4, infoY, '#ffffff');
+    drawText(ctx, `ESPEJO ${this.model.mirror ? 'SI' : 'NO'}`, PANEL_X + 4, infoY + 12, '#ffffff');
+    drawText(ctx, `OLEADA ${waveTotal(this.model.wave)}`, PANEL_X + 4, infoY + 24, '#ffffff');
+  }
+
+  /** Muestra de 10×10 px con el color y la trama del terreno. */
+  private drawSwatch(ctx: CanvasRenderingContext2D, terrain: Terrain, x: number, y: number): void {
+    const size = 10;
+    ctx.fillStyle = TERRAIN_COLORS[terrain] ?? '#000000';
+    ctx.fillRect(x, y, size, size);
+    if (terrain === Terrain.Empty) {
+      ctx.strokeStyle = '#505050';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+      return;
+    }
+    if (terrain === Terrain.Brick) {
+      ctx.fillStyle = '#e07050';
+      ctx.fillRect(x, y + 2, size, 1);
+      ctx.fillRect(x, y + 5, size, 1);
+      ctx.fillRect(x, y + 8, size, 1);
+      ctx.fillStyle = '#701808';
+      ctx.fillRect(x + 4, y, 1, 3);
+      ctx.fillRect(x + 7, y + 3, 1, 3);
+      ctx.fillRect(x + 2, y + 6, 1, 3);
+      ctx.fillRect(x + 6, y + 9, 1, 1);
+      return;
+    }
+    if (terrain === Terrain.Rock) {
+      ctx.fillStyle = '#a0a0a0';
+      ctx.fillRect(x + 1, y + 1, 4, 3);
+      ctx.fillRect(x + 5, y + 5, 4, 4);
+      ctx.fillStyle = '#505050';
+      ctx.fillRect(x + 6, y + 1, 2, 2);
+      ctx.fillRect(x + 1, y + 7, 3, 2);
+      ctx.fillRect(x + 4, y + 3, 1, 2);
+      return;
+    }
+    if (terrain === Terrain.Water) {
+      ctx.fillStyle = '#6090f0';
+      ctx.fillRect(x + 1, y + 2, 3, 1);
+      ctx.fillRect(x + 6, y + 2, 3, 1);
+      ctx.fillRect(x + 3, y + 5, 3, 1);
+      ctx.fillRect(x + 7, y + 5, 2, 1);
+      ctx.fillRect(x + 1, y + 8, 3, 1);
+      ctx.fillRect(x + 5, y + 8, 2, 1);
+      return;
+    }
+    if (terrain === Terrain.Bush) {
+      ctx.fillStyle = '#40b060';
+      ctx.fillRect(x + 1, y + 1, 2, 2);
+      ctx.fillRect(x + 4, y + 3, 2, 2);
+      ctx.fillRect(x + 7, y + 1, 2, 3);
+      ctx.fillRect(x + 2, y + 6, 3, 2);
+      ctx.fillRect(x + 6, y + 7, 2, 2);
+      ctx.fillStyle = '#14502a';
+      ctx.fillRect(x + 3, y + 4, 2, 1);
+      ctx.fillRect(x + 8, y + 6, 1, 2);
+      return;
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x + 1, y + 1, 4, 1);
+    ctx.fillRect(x + 5, y + 4, 4, 1);
+    ctx.fillRect(x + 2, y + 7, 3, 1);
+    ctx.fillStyle = '#98c0e0';
+    ctx.fillRect(x + 6, y + 1, 2, 2);
+    ctx.fillRect(x + 1, y + 4, 2, 2);
+    ctx.fillRect(x + 7, y + 8, 2, 1);
+  }
+
+  /** Ayuda fija bajo el campo: controles del editor, cómo probar y cómo guardar. */
+  private drawHelp(ctx: CanvasRenderingContext2D): void {
+    const y0 = FIELD_Y + EDITOR_FIELD_PX + 6;
+    ctx.fillStyle = '#303030';
+    ctx.fillRect(FIELD_X, y0 - 4, SCREEN_W - 2 * FIELD_X, 1);
+    for (let i = 0; i < HELP_LINES.length; i++) {
+      const color = i === 4 ? '#e8c020' : i === 3 ? '#ffffff' : '#b0b0b0';
+      drawText(ctx, HELP_LINES[i] ?? '', FIELD_X, y0 + i * 9, color);
+    }
   }
 
   private drawGrid(ctx: CanvasRenderingContext2D): void {
     for (let i = 0; i <= GRID_SUBS; i++) {
-      const x = FIELD_X + i * SUB;
-      const y = FIELD_Y + i * SUB;
+      const x = FIELD_X + i * EDITOR_SUB;
+      const y = FIELD_Y + i * EDITOR_SUB;
       ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.08)';
-      ctx.fillRect(x, FIELD_Y, 1, FIELD_PX);
-      ctx.fillRect(FIELD_X, y, FIELD_PX, 1);
+      ctx.fillRect(x, FIELD_Y, 1, EDITOR_FIELD_PX);
+      ctx.fillRect(FIELD_X, y, EDITOR_FIELD_PX, 1);
     }
   }
 
@@ -388,16 +497,16 @@ export class EditorScene implements Scene {
     for (let sy = 0; sy < GRID_SUBS; sy++) {
       for (let sx = 0; sx < GRID_SUBS; sx++) {
         if (!isProtected(sx, sy)) continue;
-        const x = FIELD_X + sx * SUB;
-        const y = FIELD_Y + sy * SUB;
+        const x = FIELD_X + sx * EDITOR_SUB;
+        const y = FIELD_Y + sy * EDITOR_SUB;
         ctx.save();
         ctx.beginPath();
-        ctx.rect(x, y, SUB, SUB);
+        ctx.rect(x, y, EDITOR_SUB, EDITOR_SUB);
         ctx.clip();
-        for (let d = -SUB + 1; d < SUB; d += 4) {
+        for (let d = -EDITOR_SUB + 1; d < EDITOR_SUB; d += 3) {
           ctx.beginPath();
           ctx.moveTo(x + d, y);
-          ctx.lineTo(x + d + SUB, y + SUB);
+          ctx.lineTo(x + d + EDITOR_SUB, y + EDITOR_SUB);
           ctx.stroke();
         }
         ctx.restore();
@@ -412,9 +521,9 @@ export class EditorScene implements Scene {
     const sub = subAt(mouse.x, mouse.y);
     if (sub === null) return;
     const big = this.model.brushSize === 2;
-    const size = big ? SUB * 2 : SUB;
-    const x = FIELD_X + (big ? (sub.sx >> 1) * SUB * 2 : sub.sx * SUB);
-    const y = FIELD_Y + (big ? (sub.sy >> 1) * SUB * 2 : sub.sy * SUB);
+    const size = big ? EDITOR_SUB * 2 : EDITOR_SUB;
+    const x = FIELD_X + (big ? (sub.sx >> 1) * EDITOR_SUB * 2 : sub.sx * EDITOR_SUB);
+    const y = FIELD_Y + (big ? (sub.sy >> 1) * EDITOR_SUB * 2 : sub.sy * EDITOR_SUB);
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1;
     ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);

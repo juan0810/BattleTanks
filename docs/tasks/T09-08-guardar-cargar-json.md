@@ -85,3 +85,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 
 - 2026-12-16 — Ficha creada.
 - 2026-12-17 — Implementado en `src/editor/editor.ts`: atajos S/L/I/E/N/Esc, diálogos HTML, estado `dirty` y mensajes temporales.
+- 2026-12-17 — Revisión de UI: ayuda fija bajo el campo con los controles del editor, cómo probar y cómo guardar.

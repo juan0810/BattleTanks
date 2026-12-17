@@ -1,13 +1,18 @@
 import { FIELD_X, FIELD_Y } from '../render/layout';
-import { GRID_SUBS, SUB, type EnemyKind, type Terrain } from '../sim/types';
+import { GRID_SUBS, type EnemyKind, type Terrain } from '../sim/types';
+
+/** Píxeles lógicos por sub-bloque en el editor (el campo se ve a 6 px por sub-bloque). */
+export const EDITOR_SUB = 6;
+/** Lado del campo en el editor: 26 sub-bloques de `EDITOR_SUB` px. */
+export const EDITOR_FIELD_PX = GRID_SUBS * EDITOR_SUB;
 
 /** Panel lateral del editor. */
-export const PANEL_X = 220;
-export const PANEL_W = 36;
+export const PANEL_X = 168;
+export const PANEL_W = 88;
 
 /** Paleta de terrenos del panel lateral. */
-export const PALETTE_Y = 32;
-export const PALETTE_ROW_H = 14;
+export const PALETTE_Y = 24;
+export const PALETTE_ROW_H = 16;
 
 export interface WaveHit {
   kind: EnemyKind;
@@ -20,8 +25,8 @@ const WAVE_ORDER: readonly EnemyKind[] = ['basic', 'fast', 'rapid', 'armored'];
 
 /** Píxeles de pantalla → sub-bloque del campo; `null` si está fuera del campo. */
 export function subAt(px: number, py: number): { sx: number; sy: number } | null {
-  const sx = Math.floor((px - FIELD_X) / SUB);
-  const sy = Math.floor((py - FIELD_Y) / SUB);
+  const sx = Math.floor((px - FIELD_X) / EDITOR_SUB);
+  const sy = Math.floor((py - FIELD_Y) / EDITOR_SUB);
   if (sx < 0 || sy < 0 || sx >= GRID_SUBS || sy >= GRID_SUBS) return null;
   return { sx, sy };
 }
