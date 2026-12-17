@@ -1,6 +1,6 @@
 # T10-09 — README final: 10 niveles, editor, controles y publicación
 
-> **Estado**: ⬜ Pendiente · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: final · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -72,13 +72,13 @@ No se añaden capturas, GIF ni imágenes; tampoco se prometen funciones que no e
 
 ## Criterios de aceptación
 
-- [ ] No queda en `README.md` ninguna mención a que falten niveles, editor, CI, despliegue o fases 1–10 por hacer.
-- [ ] Los controles coinciden exactamente con el teclado y el ratón implementados.
-- [ ] Aparecen los 10 niveles con sus nombres y contadores de oleada exactos.
-- [ ] La descripción de power-ups, editor, arquitectura y tests coincide con el código.
-- [ ] La hoja de ruta marca 1–10 como hechos y la 11 como futuro.
-- [ ] No se añaden binarios ni se toca ningún archivo fuera de `README.md`.
-- [ ] La verificación completa pasa.
+- [x] No queda en `README.md` ninguna mención a que falten niveles, editor, CI, despliegue o fases 1–10 por hacer.
+- [x] Los controles coinciden exactamente con el teclado y el ratón implementados.
+- [x] Aparecen los 10 niveles con sus nombres y contadores de oleada exactos.
+- [x] La descripción de power-ups, editor, arquitectura y tests coincide con el código.
+- [x] La hoja de ruta marca 1–10 como hechos y la 11 como futuro.
+- [x] No se añaden binarios ni se toca ningún archivo fuera de `README.md`.
+- [x] La verificación completa pasa.
 
 ## Tests obligatorios
 
@@ -98,3 +98,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-17 — Ficha creada.
+- 2026-12-17 — README reescrito con estado, controles, 10 niveles, editor, arquitectura y hoja de ruta finales; verificación completa en verde.
