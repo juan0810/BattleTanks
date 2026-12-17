@@ -1,6 +1,6 @@
 # T10-08 — Terreno pintado en caché
 
-> **Estado**: ⬜ Pendiente · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -83,11 +83,11 @@ Renderer (misma firma pública `draw(ctx, state)` y constructor `(sprites)`):
 
 ## Criterios de aceptación
 
-- [ ] La caché de suelo se redibuja solo por `brickHit`, `rockHit`, cambio de mapa o cambio de fortificación (inicio/fin).
-- [ ] Un `shot` o `explosion` no provoca redibujado.
-- [ ] El agua sigue alternando sus 2 fotogramas cada 32 ticks; los arbustos se siguen dibujando por encima de los tanques; el anillo fortificado sigue parpadeando en los últimos 180 ticks.
-- [ ] Cambiar de nivel/partida (nuevo `state.map`) redibuja la caché aunque el renderer sea el mismo.
-- [ ] La verificación completa pasa.
+- [x] La caché de suelo se redibuja solo por `brickHit`, `rockHit`, cambio de mapa o cambio de fortificación (inicio/fin).
+- [x] Un `shot` o `explosion` no provoca redibujado.
+- [x] El agua sigue alternando sus 2 fotogramas cada 32 ticks; los arbustos se siguen dibujando por encima de los tanques; el anillo fortificado sigue parpadeando en los últimos 180 ticks.
+- [x] Cambiar de nivel/partida (nuevo `state.map`) redibuja la caché aunque el renderer sea el mismo.
+- [x] La verificación completa pasa.
 
 ## Tests obligatorios
 
@@ -114,3 +114,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-17 — Ficha creada.
+- 2026-12-17 — Caché de terreno implementada y verificada.

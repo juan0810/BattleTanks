@@ -1,9 +1,10 @@
-import { BASE_CELL, CELL, FIELD_PX, GRID_SUBS, SUB, Terrain, type GameState } from '../sim/types';
-import { isBaseRingSub } from '../sim/map';
+import { BASE_CELL, CELL, FIELD_PX, GRID_SUBS, SUB, Terrain, type GameState, type SimEvent } from '../sim/types';
+import { baseRingSubs } from '../sim/map';
 import { drawHud, starFrame } from './hud';
 import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from './layout';
 import type { Sprites } from './sprites';
 import { enemyPaletteKey } from './tankLook';
+import { TerrainCacheState } from './terrainCache';
 import { fortifyShowsBrick, powerUpVisible, waterFrame } from './visuals';
 
 /**
@@ -11,7 +12,16 @@ import { fortifyShowsBrick, powerUpVisible, waterFrame } from './visuals';
  * terreno → base → estrellas de aparición → tanques → balas → arbustos (tapan a los tanques) → efectos → HUD.
  */
 export class Renderer {
+  private readonly terrainCache = new TerrainCacheState();
+  private groundCanvas: HTMLCanvasElement | null = null;
+  private bushCanvas: HTMLCanvasElement | null = null;
+  private lastBushMap: GameState['map'] | null = null;
+
   constructor(private readonly sprites: Sprites) {}
+
+  handle(events: readonly SimEvent[]): void {
+    this.terrainCache.handle(events);
+  }
 
   draw(ctx: CanvasRenderingContext2D, state: GameState): void {
     ctx.fillStyle = '#7c7c7c';
@@ -19,7 +29,11 @@ export class Renderer {
     ctx.fillStyle = '#000000';
     ctx.fillRect(FIELD_X, FIELD_Y, FIELD_PX, FIELD_PX);
 
-    this.drawTerrain(ctx, state, false);
+    this.ensureTerrainCanvases(state);
+    if (this.groundCanvas) ctx.drawImage(this.groundCanvas, FIELD_X, FIELD_Y);
+    this.drawWater(ctx, state);
+    this.drawFortifyBlink(ctx, state);
+
     const baseSprite = state.baseAlive ? this.sprites.base : this.sprites.baseDestroyed;
     ctx.drawImage(baseSprite, FIELD_X + BASE_CELL.x * CELL, FIELD_Y + BASE_CELL.y * CELL);
 
@@ -50,30 +64,86 @@ export class Renderer {
       ctx.drawImage(this.sprites.bullets[b.dir], FIELD_X + b.x, FIELD_Y + b.y);
     }
 
-    this.drawTerrain(ctx, state, true);
+    if (this.bushCanvas) ctx.drawImage(this.bushCanvas, FIELD_X, FIELD_Y);
     this.drawPowerUps(ctx, state);
     drawHud(ctx, state, this.sprites.enemyIcon);
   }
 
-  /** Dibuja el terreno; los arbustos van en una pasada aparte, por encima de los tanques. */
-  private drawTerrain(ctx: CanvasRenderingContext2D, state: GameState, bushPass: boolean): void {
+  private ensureTerrainCanvases(state: GameState): void {
+    const sameBushMap = this.lastBushMap === state.map;
+    if (!this.groundCanvas || !this.bushCanvas) {
+      this.groundCanvas = this.createCanvas();
+      this.bushCanvas = this.createCanvas();
+      this.redrawGround(state);
+      this.redrawBush(state);
+      this.lastBushMap = state.map;
+      return;
+    }
+    if (this.terrainCache.needsRedraw(state.map, state.fortifyTicks > 0)) this.redrawGround(state);
+    if (!sameBushMap) {
+      this.redrawBush(state);
+      this.lastBushMap = state.map;
+    }
+  }
+
+  private createCanvas(): HTMLCanvasElement {
+    const canvas = document.createElement('canvas');
+    canvas.width = FIELD_PX;
+    canvas.height = FIELD_PX;
+    return canvas;
+  }
+
+  private redrawGround(state: GameState): void {
+    if (!this.groundCanvas) return;
+    const ctx = this.groundCanvas.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, FIELD_PX, FIELD_PX);
     const { tiles } = state.map;
     for (let sy = 0; sy < GRID_SUBS; sy++) {
       for (let sx = 0; sx < GRID_SUBS; sx++) {
         const terrain = tiles[sy * GRID_SUBS + sx] as Terrain;
-        if (terrain === Terrain.Empty || (terrain === Terrain.Bush) !== bushPass) continue;
-        const sprite = this.terrainSprite(state, terrain, sx, sy);
-        if (sprite) ctx.drawImage(sprite, FIELD_X + sx * SUB, FIELD_Y + sy * SUB);
+        if (terrain !== Terrain.Brick && terrain !== Terrain.Rock && terrain !== Terrain.Ice) continue;
+        const sprite = this.sprites.tiles[terrain];
+        if (sprite) ctx.drawImage(sprite, sx * SUB, sy * SUB);
       }
     }
   }
 
-  private terrainSprite(state: GameState, terrain: Terrain, sx: number, sy: number): CanvasImageSource | undefined {
-    if (terrain === Terrain.Water) return this.sprites.water[waterFrame(state.tick)];
-    if (terrain === Terrain.Rock && isBaseRingSub(sx, sy) && fortifyShowsBrick(state.fortifyTicks)) {
-      return this.sprites.tiles[Terrain.Brick];
+  private redrawBush(state: GameState): void {
+    if (!this.bushCanvas) return;
+    const ctx = this.bushCanvas.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, FIELD_PX, FIELD_PX);
+    const { tiles } = state.map;
+    for (let sy = 0; sy < GRID_SUBS; sy++) {
+      for (let sx = 0; sx < GRID_SUBS; sx++) {
+        const terrain = tiles[sy * GRID_SUBS + sx] as Terrain;
+        if (terrain !== Terrain.Bush) continue;
+        const sprite = this.sprites.tiles[terrain];
+        if (sprite) ctx.drawImage(sprite, sx * SUB, sy * SUB);
+      }
     }
-    return this.sprites.tiles[terrain];
+  }
+
+  private drawWater(ctx: CanvasRenderingContext2D, state: GameState): void {
+    const { tiles } = state.map;
+    const frame = waterFrame(state.tick);
+    for (let sy = 0; sy < GRID_SUBS; sy++) {
+      for (let sx = 0; sx < GRID_SUBS; sx++) {
+        if ((tiles[sy * GRID_SUBS + sx] as Terrain) !== Terrain.Water) continue;
+        ctx.drawImage(this.sprites.water[frame], FIELD_X + sx * SUB, FIELD_Y + sy * SUB);
+      }
+    }
+  }
+
+  private drawFortifyBlink(ctx: CanvasRenderingContext2D, state: GameState): void {
+    if (state.fortifyTicks <= 0 || !fortifyShowsBrick(state.fortifyTicks)) return;
+    const brick = this.sprites.tiles[Terrain.Brick];
+    if (!brick) return;
+    for (const sub of baseRingSubs()) {
+      if ((state.map.tiles[sub.y * GRID_SUBS + sub.x] as Terrain) !== Terrain.Rock) continue;
+      ctx.drawImage(brick, FIELD_X + sub.x * SUB, FIELD_Y + sub.y * SUB);
+    }
   }
 
   private drawPowerUps(ctx: CanvasRenderingContext2D, state: GameState): void {
