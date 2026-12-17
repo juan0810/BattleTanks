@@ -5,9 +5,11 @@ import type { Scene } from '../core/scenes';
 import { BUILTIN_LEVELS } from '../levels/builtin';
 import type { LevelData } from '../levels/format';
 import { saveHiScore } from '../hiscore';
+import { DebrisLayer } from '../render/debris';
 import { EffectsLayer } from '../render/effects';
 import { drawText } from '../render/font';
-import { FIELD_X, FIELD_Y } from '../render/layout';
+import { FIELD_X, FIELD_Y, SCREEN_H, SCREEN_W } from '../render/layout';
+import { ScreenShake } from '../render/shake';
 import { createState, step } from '../sim/world';
 import type { GameState } from '../sim/types';
 import { GameOverScene } from './gameOverScene';
@@ -31,6 +33,8 @@ export interface GameSceneOptions {
 export class GameScene implements Scene {
   private readonly state: GameState;
   private readonly effects = new EffectsLayer();
+  private readonly debris = new DebrisLayer();
+  private readonly shake = new ScreenShake();
   private paused = false;
   private confirmExit = false;
   private blink = 0;
@@ -95,7 +99,11 @@ export class GameScene implements Scene {
     const events = step(this.state, [keyboard.sample()]);
     this.app.audio.handle(events);
     this.effects.handle(events);
+    this.debris.handle(events);
+    this.shake.handle(events);
     this.effects.update();
+    this.debris.update();
+    this.shake.update();
     this.updateEngine();
 
     if (this.state.status === 'won') this.finishWon();
@@ -171,8 +179,15 @@ export class GameScene implements Scene {
   }
 
   render(ctx: CanvasRenderingContext2D): void {
+    ctx.fillStyle = '#7c7c7c';
+    ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    const offset = this.shake.offset();
+    ctx.save();
+    ctx.translate(offset.x, offset.y);
     this.app.renderer.draw(ctx, this.state);
     this.effects.draw(ctx, FIELD_X, FIELD_Y);
+    this.debris.draw(ctx, FIELD_X, FIELD_Y);
+    ctx.restore();
     if (this.paused && !this.confirmExit && Math.floor(this.blink / 30) % 2 === 0) {
       drawText(ctx, 'PAUSA', FIELD_X + 104, FIELD_Y + 100, '#ffffff', 'center');
     }

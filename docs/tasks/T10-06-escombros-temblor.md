@@ -1,6 +1,6 @@
 # T10-06 — Escombros al romper ladrillo y temblor de pantalla
 
-> **Estado**: ⬜ Pendiente · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -108,11 +108,11 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] Cada `brickHit` crea 4 partículas de 1 px que suben y caen con gravedad y desaparecen a los 24 ticks; `rockHit`, `explosion` y demás eventos no crean escombros.
-- [ ] El temblor se dispara con `baseDestroyed` y con `powerUpTaken` de tipo `bomb`, dura 20 ticks con offsets de ±2 px y vuelve a `{ x: 0, y: 0 }`.
-- [ ] Ambos efectos viven en `src/render/` sin tocar `sim/` ni `EffectsLayer`, y no usan `Math.random`.
-- [ ] Los rótulos de pausa/salida no tiemblan.
-- [ ] La verificación completa pasa.
+- [x] Cada `brickHit` crea 4 partículas de 1 px que suben y caen con gravedad y desaparecen a los 24 ticks; `rockHit`, `explosion` y demás eventos no crean escombros.
+- [x] El temblor se dispara con `baseDestroyed` y con `powerUpTaken` de tipo `bomb`, dura 20 ticks con offsets de ±2 px y vuelve a `{ x: 0, y: 0 }`.
+- [x] Ambos efectos viven en `src/render/` sin tocar `sim/` ni `EffectsLayer`, y no usan `Math.random`.
+- [x] Los rótulos de pausa/salida no tiemblan.
+- [x] La verificación completa pasa.
 
 ## Tests obligatorios
 
@@ -144,3 +144,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-17 — Ficha creada.
+- 2026-12-17 — Implementados `DebrisLayer` y `ScreenShake`, conectados en `GameScene`; tests y verificación completa en verde.
