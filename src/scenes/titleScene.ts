@@ -126,14 +126,7 @@ export class TitleScene implements Scene {
         this.drawMiniTank(ctx, cx - 76, y - 3, Math.floor(this.tick / 6) % 2);
       }
 
-      drawText(
-        ctx,
-        this.items[i] ?? '',
-        cx - 56,
-        y,
-        selected ? '#e8c020' : '#ffffff',
-        'left',
-      );
+      drawText(ctx, this.items[i] ?? '', cx - 56, y, selected ? '#e8c020' : '#ffffff', 'left');
     }
 
     // Pie de pantalla con parpadeo sutil
@@ -190,12 +183,7 @@ export class TitleScene implements Scene {
   }
 
   /** Dibuja un pequeño tanque amarillo mirando a la derecha con orugas animadas. */
-  private drawMiniTank(
-    ctx: CanvasRenderingContext2D,
-    x: number,
-    y: number,
-    frame: number,
-  ): void {
+  private drawMiniTank(ctx: CanvasRenderingContext2D, x: number, y: number, frame: number): void {
     // Oruga superior e inferior
     ctx.fillStyle = '#a07810';
     ctx.fillRect(x + 1, y, 9, 2);
