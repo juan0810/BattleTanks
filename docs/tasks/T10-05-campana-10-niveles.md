@@ -1,6 +1,6 @@
 # T10-05 — Campaña de 10 niveles y determinismo con el nivel 10
 
-> **Estado**: ⬜ Pendiente · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Fase**: [10 — Contenido y pulido](../phases/10-contenido-pulido.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -74,11 +74,11 @@ Comportamiento exacto:
 
 ## Criterios de aceptación
 
-- [ ] `BUILTIN_LEVELS` exporta los 10 niveles en orden.
-- [ ] El test `it.each` de `tests/sim.test.ts` pasa con los 10 niveles (suma 20, puntos libres y camino BFS).
-- [ ] Existe un test de determinismo con el nivel 10: dos ejecuciones con la misma semilla y 600 ticks de entradas dan el mismo hash; con otra semilla, distinto.
-- [ ] La tabla de contadores de oleada de los 10 niveles queda fijada en un test.
-- [ ] La verificación completa pasa.
+- [x] `BUILTIN_LEVELS` exporta los 10 niveles en orden.
+- [x] El test `it.each` de `tests/sim.test.ts` pasa con los 10 niveles (suma 20, puntos libres y camino BFS).
+- [x] Existe un test de determinismo con el nivel 10: dos ejecuciones con la misma semilla y 600 ticks de entradas dan el mismo hash; con otra semilla, distinto.
+- [x] La tabla de contadores de oleada de los 10 niveles queda fijada en un test.
+- [x] La verificación completa pasa.
 
 ## Tests obligatorios
 
@@ -115,3 +115,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-17 — Ficha creada.
+- 2026-12-17 — Campaña enlazada con 10 niveles y tests de orden, oleadas y determinismo nivel 10.
