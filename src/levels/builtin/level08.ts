@@ -1,0 +1,43 @@
+import { levelFromCells } from '../format';
+
+/** Nivel 8 — «Puentes». Diseño propio. */
+export const level08 = levelFromCells(
+  'Puentes',
+  [
+    '.............',
+    '..B.......B..',
+    '..B.G.G.G.B..',
+    '.WWWWW.WWWWW.',
+    '...B.....B...',
+    '.B.B.BBB.B.B.',
+    '.B.B.....B.B.',
+    '...B.....B...',
+    'WW.WWW.WWW.WW',
+    '.G.G.....G.G.',
+    '.G.G.BBB.G.G.',
+    '.G.G.....G.G.',
+    '.............',
+  ],
+  [
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'fast',
+    'basic',
+    'rapid',
+    'armored',
+    'fast',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+  ],
+);

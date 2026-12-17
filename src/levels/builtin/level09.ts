@@ -1,0 +1,43 @@
+import { levelFromCells } from '../format';
+
+/** Nivel 9 — «Acero». Diseño propio. */
+export const level09 = levelFromCells(
+  'Acero',
+  [
+    '.............',
+    '.RRR.RRR.RRR.',
+    '.R.........R.',
+    '.R.RR.R.RR.R.',
+    '.R.R..R..R.R.',
+    '....R...R....',
+    'RR..R.B.R..RR',
+    '....R...R....',
+    '.R.R..R..R.R.',
+    '.R.RR...RR.R.',
+    '.R.........R.',
+    '.RRR.....RRR.',
+    '.............',
+  ],
+  [
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+    'basic',
+    'fast',
+    'rapid',
+    'armored',
+  ],
+);
