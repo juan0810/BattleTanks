@@ -237,6 +237,10 @@ export class EditorScene implements Scene {
     const name = await promptText({ title: 'NOMBRE DEL NIVEL', value: this.model.name });
     this.closeDialog();
     if (name === null) return;
+    if (name === '') {
+      this.showMessage('NOMBRE OBLIGATORIO');
+      return;
+    }
     this.model.name = name;
     saveUserLevel(toLevel(this.model));
     this.dirty = false;

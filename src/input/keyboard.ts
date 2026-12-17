@@ -14,6 +14,17 @@ const DIR_KEYS: Record<string, Dir> = {
 const FIRE_KEYS = new Set(['Space', 'KeyJ']);
 
 /**
+ * ¿El evento de teclado pertenece a un campo editable o a un diálogo abierto?
+ * En ese caso el teclado debe dejarlo escribir con normalidad (sin atajos del juego).
+ */
+export function isTypingTarget(target: EventTarget | null): boolean {
+  if (typeof Element === 'undefined' || !(target instanceof Element)) return false;
+  if (target.closest('dialog[open]')) return true;
+  if (target instanceof HTMLElement && target.isContentEditable) return true;
+  return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT';
+}
+
+/**
  * Traduce el teclado a un InputCmd por tick.
  * Con varias direcciones pulsadas manda la última (no hay diagonales).
  */
@@ -25,6 +36,7 @@ export class Keyboard {
 
   attach(target: Window): void {
     target.addEventListener('keydown', (e) => {
+      if (isTypingTarget(e.target)) return;
       if (e.code in DIR_KEYS || FIRE_KEYS.has(e.code)) e.preventDefault();
       if (e.repeat) return;
       if (e.ctrlKey || e.metaKey) {
