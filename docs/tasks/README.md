@@ -20,6 +20,8 @@ Las reglas que sigue el agente están en [`AGENTS.md`](../../AGENTS.md). Este do
 
 Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 
+Para el prerrequisito técnico A5 el nombre es `TA5-MM-titulo.md` (por ejemplo `TA5-01-tuning.md`), y su documento vive en `docs/backlog/A5-registros-tuning.md`.
+
 ## Ciclo de vida
 
 ```
@@ -53,6 +55,11 @@ Ejemplos: `T04-01-disparo.md`, `TM13-01-nivel-en-url.md`.
 
 | Ficha | Fase | Tipo | Depende de |
 | --- | --- | --- | --- |
+| [TA5-01 Constantes de equilibrio en `tuning.ts`](TA5-01-tuning.md) | A5 | contrato | — |
+| [TA5-02 Reglas de terreno en `TERRAIN_RULES`](TA5-02-reglas-terreno.md) | A5 | paralela | — |
+| [TA5-03 Efectos de power-up en `POWER_UP_EFFECTS`](TA5-03-efectos-powerups.md) | A5 | secuencial | TA5-01 |
+| [TA5-04 Sonido por evento en `EVENT_SFX`](TA5-04-mapa-sonidos.md) | A5 | paralela | — |
+| [TA5-05 Menú del título desde `buildTitleMenu()`](TA5-05-menu-titulo.md) | A5 | paralela | — |
 | [T01-01 ESLint + Prettier](T01-01-lint-prettier.md) | 01 | contrato | — |
 | [T01-02 CI en los PR](T01-02-ci.md) | 01 | secuencial | T01-01 |
 | [T01-03 Utilidades de test](T01-03-test-helpers.md) | 01 | paralela | — |

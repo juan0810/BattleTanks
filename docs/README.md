@@ -38,7 +38,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⬜ pendiente · 💤 futuro, fuera del a
 | 10 | [Contenido y pulido](phases/10-contenido-pulido.md) | ✅ | 06–09 | — |
 | 11 | [Online 2 jugadores](phases/11-online.md) | 💤 | 06 | Prototipo de lockstep |
 
-La versión 1.0 está completa (fases 01–10). Lo siguiente es el [backlog post-1.0](backlog/README.md); la fase 11 queda fuera del alcance actual.
+La versión 1.0 está completa (fases 01–10). Lo siguiente es el [backlog post-1.0](backlog/README.md), empezando por [A5](backlog/A5-registros-tuning.md); la fase 11 queda fuera del alcance actual.
 
 ## Cómo trabajar con estos documentos
 

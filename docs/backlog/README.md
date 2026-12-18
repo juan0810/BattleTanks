@@ -1,6 +1,6 @@
 # Backlog post-1.0
 
-> **Estado**: backlog activo · **Base**: versión 1.0 (fases 01–10 cerradas) · **Actualizado**: 2026-12-17
+> **Estado**: backlog activo · **Base**: versión 1.0 (fases 01–10 cerradas) · **Actualizado**: 2026-12-18
 
 Lista de mejoras para después de la 1.0. No es un plan de fase: cada mejora se convierte en un documento propio (`docs/backlog/Mxx-titulo.md`) y en fichas atómicas cuando se decide abordarla.
 
@@ -8,7 +8,7 @@ Lista de mejoras para después de la 1.0. No es un plan de fase: cada mejora se 
 
 - La versión 1.0 está cerrada: fases 01–10 ✅, las 57 fichas de `docs/tasks/` en ✅ y sin issues abiertos.
 - **Ninguna mejora del backlog ha empezado** (0 de 33).
-- **A5** (refactor a registros y `tuning.ts`) sigue pendiente y es prerrequisito de varias mejoras.
+- **A5** (refactor a registros y `tuning.ts`) está en curso: plan y fichas `TA5-01`…`TA5-05` escritos, pendientes de ejecutar. Es prerrequisito de varias mejoras.
 - La fase 11 (online) está fuera del alcance actual; sus mejoras quedan bloqueadas.
 
 ## Leyenda
@@ -37,7 +37,7 @@ Reglas: una tarea = una ficha = un PR = una sesión. Tamaño máximo S (menos de
 
 | ID | Trabajo | Estado | Por qué |
 | --- | --- | --- | --- |
-| A5 | Refactor a registros y `src/config/tuning.ts` | ⬜ | Hoy el equilibrio está repartido por `sim/` y añadir contenido obliga a tocar archivos centrales. Sin esto, M02, M04, M05 y M06 chocan entre sí y con el código existente. |
+| A5 | [Refactor a registros y `src/config/tuning.ts`](A5-registros-tuning.md) | 🟡 | Hoy el equilibrio está repartido por `sim/` y añadir contenido obliga a tocar archivos centrales. Sin esto, M02, M04, M05 y M06 chocan entre sí y con el código existente. |
 
 Qué incluye:
 
@@ -83,10 +83,10 @@ Orden sugerido. Las olas no son obligatorias: solo evitan dependencias rotas.
 
 | ID | Mejora | Tamaño | Depende de | Estado | Nota |
 | --- | --- | --- | --- | --- | --- |
-| M11 | Generador procedural de niveles con semilla | M | — | ⬜ | El BFS de validación ya existe, pero solo en `tests/sim.test.ts`; hay que llevarlo a `src/` |
+| M11 | Generador procedural de niveles con semilla | M | — | ⬜ | El validador BFS (`hasOpenPath`) ya existe en `src/sim/map.ts` |
 | M12 | Nivel diario (semilla = fecha) | S | M11 | ⬜ | — |
 | M13 | Compartir un nivel por URL | S | — | ⬜ | El nivel ya se exporta a JSON; falta codificarlo en el `#hash` |
-| M14 | Validación de camino en vivo en el editor | S | BFS en `src/` | ⬜ | Reutiliza el BFS de M11 |
+| M14 | Validación de camino en vivo en el editor | S | — | ⬜ | Reutiliza `hasOpenPath` de `src/sim/map.ts` |
 | M15 | Packs de niveles importables | S | — | ⬜ | Hoy se importa y exporta un nivel suelto |
 
 ### Plataforma y controles
@@ -144,3 +144,4 @@ Orden sugerido. Las olas no son obligatorias: solo evitan dependencias rotas.
 - 2026-12-14 — Documento creado a partir del análisis de la sesión de planificación.
 - 2026-12-14 — Sesión de preguntas: se cierran las decisiones del proceso (Parte A) y se crean `AGENTS.md`, `docs/tasks/` y las plantillas de issue y PR.
 - 2026-12-17 — Reescritura como plan de backlog: se retira la Parte A ya completada y la Parte C de archivos ya creados, se actualiza el estado real tras la 1.0, se limpian dependencias muertas y se añaden hoja de ruta y tablero con estado por mejora.
+- 2026-12-18 — A5 pasa a 🟡: creados [A5-registros-tuning.md](A5-registros-tuning.md), ADR-0011 y las fichas TA5-01…TA5-05. Se corrige la nota de M11/M14: `hasOpenPath` ya está en `src/sim/map.ts`.

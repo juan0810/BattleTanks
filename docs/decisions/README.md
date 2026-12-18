@@ -19,3 +19,4 @@ Cada archivo recoge una decisión de diseño o arquitectura: el contexto, lo que
 | [0008](0008-velocidades-punto-fijo.md) | Velocidades en punto fijo (1/16 px) | Aceptada | 04, 05 |
 | [0009](0009-efectos-fuera-de-sim.md) | Efectos visuales fuera de la simulación | Aceptada | 04, 10 |
 | [0010](0010-red-lockstep.md) | Online con lockstep de entradas y servidor de relevo | Propuesta | 11 |
+| [0011](0011-registros-y-tuning.md) | Constantes de equilibrio en `config/` y registros por tipo | Aceptada | A5, M02, M04, M05, M06 |
