@@ -19,8 +19,24 @@ export function setTile(map: TileMap, sx: number, sy: number, terrain: Terrain):
   if (inBounds(sx, sy)) map.tiles[sy * GRID_SUBS + sx] = terrain;
 }
 
+export interface TerrainRule {
+  blocksTank: boolean;
+  blocksBullet: boolean;
+  /** 'bullet': cualquier bala lo destruye; 'strongBullet': solo si breaksRock; 'none': no se destruye. */
+  destroyedBy: 'none' | 'bullet' | 'strongBullet';
+}
+
+export const TERRAIN_RULES: Record<Terrain, TerrainRule> = {
+  [Terrain.Empty]: { blocksTank: false, blocksBullet: false, destroyedBy: 'none' },
+  [Terrain.Brick]: { blocksTank: true, blocksBullet: true, destroyedBy: 'bullet' },
+  [Terrain.Rock]: { blocksTank: true, blocksBullet: true, destroyedBy: 'strongBullet' },
+  [Terrain.Water]: { blocksTank: true, blocksBullet: false, destroyedBy: 'none' },
+  [Terrain.Bush]: { blocksTank: false, blocksBullet: false, destroyedBy: 'none' },
+  [Terrain.Ice]: { blocksTank: false, blocksBullet: false, destroyedBy: 'none' },
+};
+
 export function blocksTank(terrain: Terrain): boolean {
-  return terrain === Terrain.Brick || terrain === Terrain.Rock || terrain === Terrain.Water;
+  return TERRAIN_RULES[terrain].blocksTank;
 }
 
 export interface CellPos {
@@ -79,7 +95,7 @@ export function hasOpenPath(map: TileMap, from: CellPos, goals: readonly CellPos
 }
 
 export function blocksBullet(terrain: Terrain): boolean {
-  return terrain === Terrain.Brick || terrain === Terrain.Rock;
+  return TERRAIN_RULES[terrain].blocksBullet;
 }
 
 /** ¿Hay algo que bloquee a un tanque en el rectángulo (px del campo)? */
@@ -105,15 +121,11 @@ export type HitResult = 'none' | 'brick' | 'rock';
  */
 export function damageTile(map: TileMap, sx: number, sy: number, breaksRock: boolean): HitResult {
   const terrain = getTile(map, sx, sy);
-  if (terrain === Terrain.Brick) {
-    setTile(map, sx, sy, Terrain.Empty);
-    return 'brick';
-  }
-  if (terrain === Terrain.Rock) {
-    if (breaksRock) setTile(map, sx, sy, Terrain.Empty);
-    return 'rock';
-  }
-  return 'none';
+  const rule = TERRAIN_RULES[terrain];
+  if (rule.destroyedBy === 'none') return 'none';
+  if (rule.destroyedBy === 'strongBullet' && !breaksRock) return 'rock';
+  setTile(map, sx, sy, Terrain.Empty);
+  return terrain === Terrain.Brick ? 'brick' : 'rock';
 }
 
 /** Sub-bloques que ocupa la base (2×2). */
