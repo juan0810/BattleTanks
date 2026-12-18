@@ -1,7 +1,7 @@
+import { START_LIVES } from '../src/config/tuning';
 import { levelFromCells } from '../src/levels/format';
 import {
   Dir,
-  START_LIVES,
   type EnemyKind,
   type GameState,
   type InputCmd,

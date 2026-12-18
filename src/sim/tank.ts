@@ -1,3 +1,4 @@
+import { FIRE_COOLDOWN, ICE_SLIDE_TICKS, PLAYER_SPEED16, SPAWN_SHIELD_TICKS } from '../config/tuning';
 import { cellToPx, getTile, rectBlockedForTank } from './map';
 import { WEAPON_STATS } from './bullet';
 import { ENEMY_STATS } from './enemies';
@@ -8,7 +9,6 @@ import {
   DIR_DX,
   DIR_DY,
   Dir,
-  FIRE_COOLDOWN,
   PLAYER_SPAWN_CELLS,
   SUB,
   Terrain,
@@ -17,13 +17,6 @@ import {
   type SimEvent,
   type Tank,
 } from './types';
-
-/** Ticks de escudo al aparecer. */
-export const SPAWN_SHIELD_TICKS = 180;
-/** Velocidad del jugador en 1/16 px por tick (sustituye a PLAYER_SPEED). */
-export const PLAYER_SPEED16 = 16;
-/** Ticks que el tanque sigue resbalando sobre hielo al soltar la dirección. */
-export const ICE_SLIDE_TICKS = 24;
 
 /** Crea el tanque del jugador `playerIndex` en su punto de aparición. */
 export function spawnPlayerTank(state: GameState, playerIndex: number): Tank {

@@ -12,15 +12,14 @@ import {
   rectBlockedForTank,
   setTile,
 } from '../src/sim/map';
+import { ENEMIES_PER_LEVEL, START_LIVES } from '../src/config/tuning';
 import {
   BASE_CELL,
   Dir,
-  ENEMIES_PER_LEVEL,
   ENEMY_SPAWN_CELLS,
   GRID_CELLS,
   GRID_SUBS,
   PLAYER_SPAWN_CELLS,
-  START_LIVES,
   Terrain,
   type InputCmd,
   type TileMap,

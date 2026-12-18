@@ -3,7 +3,8 @@ import { WEAPON_STATS, updateBullets } from '../src/sim/bullet';
 import { getTile } from '../src/sim/map';
 import { tryFire } from '../src/sim/tank';
 import { step } from '../src/sim/world';
-import { BASE_CELL, CELL, Dir, FIRE_COOLDOWN, Terrain } from '../src/sim/types';
+import { BASE_CELL, CELL, Dir, Terrain } from '../src/sim/types';
+import { FIRE_COOLDOWN } from '../src/config/tuning';
 import { addTank, cmd, run, stateWith } from './helpers';
 
 describe('disparo', () => {

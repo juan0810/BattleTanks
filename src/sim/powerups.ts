@@ -1,11 +1,17 @@
+import {
+  FORTIFY_POWERUP_TICKS,
+  FREEZE_POWERUP_TICKS,
+  MAX_WEAPON_LEVEL,
+  POWER_UP_SCORE,
+  POWER_UP_TTL,
+  SHIELD_POWERUP_TICKS,
+} from '../config/tuning';
 import { rngInt } from '../core/rng';
 import { baseRingSubs, setTile } from './map';
-import { POWER_UP_SCORE } from './rules';
 import {
   BASE_CELL,
   CELL,
   FIELD_PX,
-  MAX_WEAPON_LEVEL,
   SUB,
   Terrain,
   type GameState,
@@ -15,11 +21,6 @@ import {
 } from './types';
 
 export const POWER_UP_KINDS: readonly PowerUpKind[] = ['shield', 'weapon', 'freeze', 'fortify', 'bomb', 'life'];
-
-export const POWER_UP_TTL = 1200;
-export const SHIELD_POWERUP_TICKS = 600;
-export const FREEZE_POWERUP_TICKS = 600;
-export const FORTIFY_POWERUP_TICKS = 1200;
 
 const BASE_X0 = BASE_CELL.x * CELL - SUB;
 const BASE_Y0 = BASE_CELL.y * CELL - SUB;

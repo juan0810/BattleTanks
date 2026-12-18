@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { levelFromCells } from '../src/levels/format';
-import { ICE_SLIDE_TICKS } from '../src/sim/tank';
-import { Dir, START_LIVES } from '../src/sim/types';
+import { ICE_SLIDE_TICKS, START_LIVES } from '../src/config/tuning';
+import { Dir } from '../src/sim/types';
 import { createState } from '../src/sim/world';
 import { cmd, run, stateWith } from './helpers';
 

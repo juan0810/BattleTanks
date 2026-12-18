@@ -2,15 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { thinkEnemy } from '../src/sim/ai';
 import { updateBullets } from '../src/sim/bullet';
 import { getTile, setTile } from '../src/sim/map';
-import {
-  FORTIFY_POWERUP_TICKS,
-  FREEZE_POWERUP_TICKS,
-  POWER_UP_KINDS,
-  POWER_UP_TTL,
-  SHIELD_POWERUP_TICKS,
-  spawnPowerUp,
-  updatePowerUps,
-} from '../src/sim/powerups';
+import { FORTIFY_POWERUP_TICKS, FREEZE_POWERUP_TICKS, POWER_UP_TTL, SHIELD_POWERUP_TICKS } from '../src/config/tuning';
+import { POWER_UP_KINDS, spawnPowerUp, updatePowerUps } from '../src/sim/powerups';
 import { updateRules } from '../src/sim/rules';
 import { updateTank } from '../src/sim/tank';
 import { Dir, NO_INPUT, Terrain, type SimEvent } from '../src/sim/types';

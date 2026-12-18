@@ -1,16 +1,8 @@
+import { CARRIER_NUMBERS, MAX_ENEMIES_ON_FIELD, SPAWN_ANIM_TICKS, spawnIntervalFor } from '../config/tuning';
 import { spawnEnemy } from './enemies';
 import { cellToPx } from './map';
 import { isAreaFree } from './tank';
-import {
-  CARRIER_NUMBERS,
-  ENEMY_SPAWN_CELLS,
-  ENEMY_SPAWN_ORDER,
-  MAX_ENEMIES_ON_FIELD,
-  SPAWN_ANIM_TICKS,
-  type GameState,
-  type SimEvent,
-  type Spawn,
-} from './types';
+import { ENEMY_SPAWN_CELLS, ENEMY_SPAWN_ORDER, type GameState, type SimEvent, type Spawn } from './types';
 
 /**
  * Saca enemigos de `spawnQueue` y los coloca en el campo.
@@ -67,7 +59,7 @@ export function updateSpawner(state: GameState, _events: SimEvent[]): void {
       carrier: CARRIER_NUMBERS.some((n) => n === state.enemiesSpawned),
     });
     state.spawnPoint = (orderIdx + 1) % ENEMY_SPAWN_ORDER.length;
-    state.spawnTicks = Math.max(90, 190 - 8 * state.levelIndex);
+    state.spawnTicks = spawnIntervalFor(state.levelIndex);
     return;
   }
 }
