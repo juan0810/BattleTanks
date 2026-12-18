@@ -1,15 +1,7 @@
+import { END_TICKS, EXTRA_LIFE_EVERY, GAME_OVER_TICKS, PLAYER_RESPAWN_TICKS } from '../config/tuning';
 import { cellToPx } from './map';
 import { isAreaFree, spawnPlayerTank } from './tank';
-import {
-  END_TICKS,
-  EXTRA_LIFE_EVERY,
-  GAME_OVER_TICKS,
-  PLAYER_RESPAWN_TICKS,
-  PLAYER_SPAWN_CELLS,
-  type EnemyKind,
-  type GameState,
-  type SimEvent,
-} from './types';
+import { PLAYER_SPAWN_CELLS, type EnemyKind, type GameState, type SimEvent } from './types';
 
 export const SCORE_BY_KIND: Record<EnemyKind, number> = {
   basic: 100,
@@ -17,8 +9,6 @@ export const SCORE_BY_KIND: Record<EnemyKind, number> = {
   rapid: 300,
   armored: 400,
 };
-
-export const POWER_UP_SCORE = 500;
 
 function startDefeat(state: GameState): void {
   if (state.gameOverTicks < 0) state.gameOverTicks = GAME_OVER_TICKS;

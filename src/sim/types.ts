@@ -77,7 +77,6 @@ export interface Tank {
 }
 
 export const BULLET_SIZE = 4; // caja de colisión de 4×4 px
-export const FIRE_COOLDOWN = 8; // ticks tras cada disparo
 
 export interface Bullet {
   id: number;
@@ -186,17 +185,5 @@ export const ENEMY_SPAWN_CELLS = [
   { x: 12, y: 0 },
 ] as const;
 
-export const MAX_ENEMIES_ON_FIELD = 4;
-export const ENEMIES_PER_LEVEL = 20;
-export const START_LIVES = 3;
-export const MAX_WEAPON_LEVEL = 3;
-export const SPAWN_ANIM_TICKS = 60;
-export const SPAWN_INTERVAL = 190;
 /** Índices de ENEMY_SPAWN_CELLS en orden de uso: centro → derecha → izquierda. */
 export const ENEMY_SPAWN_ORDER = [1, 2, 0] as const;
-/** Números (desde 1) de la oleada que llevan power-up. */
-export const CARRIER_NUMBERS = [4, 11, 18] as const;
-export const PLAYER_RESPAWN_TICKS = 60;
-export const END_TICKS = 180;
-export const GAME_OVER_TICKS = 180;
-export const EXTRA_LIFE_EVERY = 20000;

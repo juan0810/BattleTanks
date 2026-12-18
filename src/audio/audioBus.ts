@@ -13,6 +13,23 @@ export interface EngineOutput {
   stopEngine(): void;
 }
 
+export type EventSfxHandler = (event: SimEvent) => SfxName | null;
+
+export const EVENT_SFX: Record<SimEvent['type'], EventSfxHandler> = {
+  shot: (event) => (event.type === 'shot' && event.side === 'player' ? 'shotPlayer' : 'shotEnemy'),
+  brickHit: () => 'brickHit',
+  rockHit: () => 'rockHit',
+  explosion: (event) => (event.type === 'explosion' && event.big ? 'explosionBig' : 'explosionSmall'),
+  enemyKilled: () => null,
+  playerKilled: () => null,
+  powerUpSpawned: () => 'powerUpSpawned',
+  powerUpTaken: () => 'powerUpTaken',
+  baseDestroyed: () => 'baseDestroyed',
+  stageClear: () => null,
+  gameOver: () => null,
+  extraLife: () => 'extraLife',
+};
+
 /**
  * Traduce los eventos de la simulación a sonidos.
  * La simulación nunca toca el audio directamente: así sigue siendo determinista.
@@ -25,34 +42,8 @@ export class AudioBus {
 
   handle(events: readonly SimEvent[]): void {
     for (const event of events) {
-      switch (event.type) {
-        case 'shot':
-          this.play(event.side === 'player' ? 'shotPlayer' : 'shotEnemy');
-          break;
-        case 'brickHit':
-          this.play('brickHit');
-          break;
-        case 'rockHit':
-          this.play('rockHit');
-          break;
-        case 'explosion':
-          this.play(event.big ? 'explosionBig' : 'explosionSmall');
-          break;
-        case 'powerUpSpawned':
-          this.play('powerUpSpawned');
-          break;
-        case 'powerUpTaken':
-          this.play('powerUpTaken');
-          break;
-        case 'extraLife':
-          this.play('extraLife');
-          break;
-        case 'baseDestroyed':
-          this.play('baseDestroyed');
-          break;
-        default:
-          break;
-      }
+      const name = EVENT_SFX[event.type](event);
+      if (name !== null) this.play(name);
     }
   }
 

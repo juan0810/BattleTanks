@@ -1,11 +1,7 @@
+import { AI_MAX_TICKS, AI_MIN_TICKS, ASSAULT_AFTER_TICKS, HUNT_AFTER_TICKS } from '../config/tuning';
 import { rngInt } from '../core/rng';
 import { ENEMY_STATS } from './enemies';
 import { BASE_CELL, CELL, Dir, NO_INPUT, type GameState, type InputCmd, type Tank } from './types';
-
-export const HUNT_AFTER_TICKS = 8 * 60; // desde age: 0–8 s deambular
-export const ASSAULT_AFTER_TICKS = 20 * 60; // desde age: 8–20 s cazar; después, asaltar
-export const AI_MIN_TICKS = 32;
-export const AI_MAX_TICKS = 96;
 
 const ALT_DIRS: Dir[] = [Dir.Up, Dir.Right, Dir.Left];
 

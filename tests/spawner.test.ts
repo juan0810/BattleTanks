@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { updateSpawner } from '../src/sim/spawner';
-import {
-  CARRIER_NUMBERS,
-  ENEMY_SPAWN_CELLS,
-  MAX_ENEMIES_ON_FIELD,
-  SPAWN_ANIM_TICKS,
-  SPAWN_INTERVAL,
-  type EnemyKind,
-} from '../src/sim/types';
+import { CARRIER_NUMBERS, MAX_ENEMIES_ON_FIELD, SPAWN_ANIM_TICKS, SPAWN_INTERVAL } from '../src/config/tuning';
+import { ENEMY_SPAWN_CELLS, type EnemyKind } from '../src/sim/types';
 import { addTank, stateWith } from './helpers';
 
 function withQueue(queue: EnemyKind[]) {

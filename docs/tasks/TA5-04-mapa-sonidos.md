@@ -1,6 +1,6 @@
 # TA5-04 — Sonido por evento en `EVENT_SFX`
 
-> **Estado**: ⬜ Pendiente · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -58,9 +58,9 @@ Mapeo:
 
 ## Criterios de aceptación
 
-- [ ] `EVENT_SFX` tiene una entrada para todos los tipos de `SimEvent`.
-- [ ] `handle()` no contiene ningún `switch` sobre `event.type`.
-- [ ] El mapeo de sonidos es idéntico al actual; todos los tests existentes pasan.
+- [x] `EVENT_SFX` tiene una entrada para todos los tipos de `SimEvent`.
+- [x] `handle()` no contiene ningún `switch` sobre `event.type`.
+- [x] El mapeo de sonidos es idéntico al actual; todos los tests existentes pasan.
 
 ## Tests obligatorios
 
@@ -86,3 +86,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-18 — Ficha creada.
+- 2026-12-18 — `EVENT_SFX` sustituye al `switch` de `AudioBus.handle()`; tests del registro añadidos.

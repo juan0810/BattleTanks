@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { thinkEnemy, AI_MAX_TICKS, AI_MIN_TICKS, ASSAULT_AFTER_TICKS } from '../src/sim/ai';
+import { AI_MAX_TICKS, AI_MIN_TICKS, ASSAULT_AFTER_TICKS } from '../src/config/tuning';
+import { thinkEnemy } from '../src/sim/ai';
 import { BASE_CELL, CELL, Dir, NO_INPUT } from '../src/sim/types';
 import { addTank, stateWith } from './helpers';
 

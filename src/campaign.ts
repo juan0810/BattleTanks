@@ -1,5 +1,6 @@
+import { START_LIVES } from './config/tuning';
 import type { LevelData } from './levels/format';
-import { START_LIVES, type GameState, type PlayerSeed } from './sim/types';
+import type { GameState, PlayerSeed } from './sim/types';
 
 export interface Campaign {
   /** Índice de nivel en la campaña (crece sin volver a 0 al completar la lista). */

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { SCORE_BY_KIND, updateRules } from '../src/sim/rules';
 import { addTank, cmd, run, stateWith } from './helpers';
-import { END_TICKS, GAME_OVER_TICKS, PLAYER_RESPAWN_TICKS, type SimEvent } from '../src/sim/types';
+import { END_TICKS, GAME_OVER_TICKS, PLAYER_RESPAWN_TICKS } from '../src/config/tuning';
+import type { SimEvent } from '../src/sim/types';
 
 describe('reglas: vidas y reaparición', () => {
   it('al morir, pierde una vida, el arma y queda esperando respawn', () => {

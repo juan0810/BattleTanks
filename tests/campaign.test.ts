@@ -8,7 +8,7 @@ import {
   createCampaign,
 } from '../src/campaign';
 import { levelFromCells } from '../src/levels/format';
-import { START_LIVES } from '../src/sim/types';
+import { START_LIVES } from '../src/config/tuning';
 import { createState } from '../src/sim/world';
 
 function makeLevels() {

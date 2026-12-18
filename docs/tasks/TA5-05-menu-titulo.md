@@ -1,6 +1,6 @@
 # TA5-05 — Menú del título desde `buildTitleMenu()`
 
-> **Estado**: ⬜ Pendiente · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -63,10 +63,10 @@ Devuelve, en este orden:
 
 ## Criterios de aceptación
 
-- [ ] `buildTitleMenu` devuelve las tres opciones en el orden y con las etiquetas indicadas.
-- [ ] Cada `action` llama exactamente al callback correspondiente.
-- [ ] `TitleScene` no contiene etiquetas de opciones ni el `if/else` de activación; navega y dibuja desde la lista.
-- [ ] El aspecto y el comportamiento del título no cambian.
+- [x] `buildTitleMenu` devuelve las tres opciones en el orden y con las etiquetas indicadas.
+- [x] Cada `action` llama exactamente al callback correspondiente.
+- [x] `TitleScene` no contiene etiquetas de opciones ni el `if/else` de activación; navega y dibuja desde la lista.
+- [x] El aspecto y el comportamiento del título no cambian.
 
 ## Tests obligatorios
 
@@ -91,3 +91,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-18 — Ficha creada.
+- 2026-12-18 — `buildTitleMenu()` creado y `TitleScene` usa la lista para navegar, dibujar y activar; tests añadidos.

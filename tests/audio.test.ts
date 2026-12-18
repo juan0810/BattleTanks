@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { AudioBus } from '../src/audio/audioBus';
+import { AudioBus, EVENT_SFX } from '../src/audio/audioBus';
 import type { Voice, SoundSink } from '../src/audio/synth';
+import type { SimEvent } from '../src/sim/types';
 
 interface Call {
   method: string;
@@ -62,6 +63,48 @@ function bus(): { audio: AudioBus; synth: FakeSynth } {
   const synth = new FakeSynth();
   return { audio: new AudioBus(synth), synth };
 }
+
+describe('EVENT_SFX', () => {
+  const eventTypes: readonly SimEvent['type'][] = [
+    'shot',
+    'brickHit',
+    'rockHit',
+    'explosion',
+    'enemyKilled',
+    'playerKilled',
+    'powerUpSpawned',
+    'powerUpTaken',
+    'baseDestroyed',
+    'stageClear',
+    'gameOver',
+    'extraLife',
+  ];
+
+  it('contiene las claves de todos los tipos de SimEvent', () => {
+    expect(Object.keys(EVENT_SFX).sort()).toEqual([...eventTypes].sort());
+  });
+
+  it('shot mapea side player y enemy', () => {
+    expect(EVENT_SFX.shot({ type: 'shot', side: 'player' })).toBe('shotPlayer');
+    expect(EVENT_SFX.shot({ type: 'shot', side: 'enemy' })).toBe('shotEnemy');
+  });
+
+  it('explosion mapea big y small', () => {
+    expect(EVENT_SFX.explosion({ type: 'explosion', x: 0, y: 0, big: true })).toBe('explosionBig');
+    expect(EVENT_SFX.explosion({ type: 'explosion', x: 0, y: 0, big: false })).toBe('explosionSmall');
+  });
+
+  it('baseDestroyed devuelve baseDestroyed', () => {
+    expect(EVENT_SFX.baseDestroyed({ type: 'baseDestroyed' })).toBe('baseDestroyed');
+  });
+
+  it('enemyKilled, playerKilled, stageClear y gameOver devuelven null', () => {
+    expect(EVENT_SFX.enemyKilled({ type: 'enemyKilled', kind: 'basic', byPlayer: 0 })).toBeNull();
+    expect(EVENT_SFX.playerKilled({ type: 'playerKilled', playerIndex: 0 })).toBeNull();
+    expect(EVENT_SFX.stageClear({ type: 'stageClear' })).toBeNull();
+    expect(EVENT_SFX.gameOver({ type: 'gameOver' })).toBeNull();
+  });
+});
 
 describe('AudioBus', () => {
   it('distingue el disparo del jugador y el del enemigo', () => {

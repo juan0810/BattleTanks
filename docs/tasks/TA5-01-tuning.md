@@ -1,6 +1,6 @@
 # TA5-01 — Constantes de equilibrio en `src/config/tuning.ts`
 
-> **Estado**: ⬜ Pendiente · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: contrato · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -88,11 +88,11 @@ export function spawnIntervalFor(levelIndex: number): number;
 
 ## Criterios de aceptación
 
-- [ ] `src/config/tuning.ts` existe con todas las constantes y la función del contrato.
-- [ ] Ningún módulo de `src/sim/` declara las constantes movidas.
-- [ ] `spawnIntervalFor(0)` es 190, `spawnIntervalFor(10)` es 110 y `spawnIntervalFor(100)` es 90.
-- [ ] Todos los tests existentes pasan sin cambios de comportamiento.
-- [ ] `src/sim/` sigue sin importar `render/`, `audio/`, `input/`, `scenes/` ni `editor/`.
+- [x] `src/config/tuning.ts` existe con todas las constantes y la función del contrato.
+- [x] Ningún módulo de `src/sim/` declara las constantes movidas.
+- [x] `spawnIntervalFor(0)` es 190, `spawnIntervalFor(10)` es 110 y `spawnIntervalFor(100)` es 90.
+- [x] Todos los tests existentes pasan sin cambios de comportamiento.
+- [x] `src/sim/` sigue sin importar `render/`, `audio/`, `input/`, `scenes/` ni `editor/`.
 
 ## Tests obligatorios
 
@@ -119,3 +119,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-18 — Ficha creada.
+- 2026-12-18 — Constantes movidas a `src/config/tuning.ts`; imports actualizados y tests de `spawnIntervalFor()` añadidos.

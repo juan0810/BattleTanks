@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_LEVELS } from '../src/levels/builtin';
-import { MAX_ENEMIES_ON_FIELD, START_LIVES, type GameState } from '../src/sim/types';
+import { MAX_ENEMIES_ON_FIELD, START_LIVES } from '../src/config/tuning';
+import type { GameState } from '../src/sim/types';
 import { createState, hashState, step } from '../src/sim/world';
 import { cmd, run } from './helpers';
 

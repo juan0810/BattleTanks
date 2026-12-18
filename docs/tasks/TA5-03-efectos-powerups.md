@@ -1,6 +1,6 @@
 # TA5-03 — Efectos de power-up en `POWER_UP_EFFECTS`
 
-> **Estado**: ⬜ Pendiente · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: secuencial · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -61,9 +61,9 @@ Comportamiento que debe conservar cada entrada:
 
 ## Criterios de aceptación
 
-- [ ] No queda ningún `switch (kind)` en `src/sim/powerups.ts`.
-- [ ] `POWER_UP_EFFECTS` tiene una entrada para los seis valores de `PowerUpKind`.
-- [ ] El orden de eventos y los efectos son idénticos a los actuales; todos los tests existentes pasan.
+- [x] No queda ningún `switch (kind)` en `src/sim/powerups.ts`.
+- [x] `POWER_UP_EFFECTS` tiene una entrada para los seis valores de `PowerUpKind`.
+- [x] El orden de eventos y los efectos son idénticos a los actuales; todos los tests existentes pasan.
 
 ## Tests obligatorios
 
@@ -87,3 +87,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-18 — Ficha creada.
+- 2026-12-18 — `POWER_UP_EFFECTS` sustituye al `switch` de `applyPowerUp()`; tests del registro añadidos.

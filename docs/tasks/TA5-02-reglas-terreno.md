@@ -1,6 +1,6 @@
 # TA5-02 — Reglas de terreno en `TERRAIN_RULES`
 
-> **Estado**: ⬜ Pendiente · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
+> **Estado**: ✅ Hecha · **Mejora**: [A5 — Registros y tuning](../backlog/A5-registros-tuning.md) · **Tipo**: paralela · **Tamaño**: S · **Issue**: —
 
 ## Objetivo
 
@@ -71,9 +71,9 @@ Resultados de `damageTile`:
 
 ## Criterios de aceptación
 
-- [ ] `TERRAIN_RULES` tiene una entrada para los seis valores de `Terrain`.
-- [ ] `blocksTank()`, `blocksBullet()` y `damageTile()` no comparan terrenos con `===` para decidir bloqueo o destrucción.
-- [ ] El comportamiento es idéntico al actual y todos los tests existentes pasan.
+- [x] `TERRAIN_RULES` tiene una entrada para los seis valores de `Terrain`.
+- [x] `blocksTank()`, `blocksBullet()` y `damageTile()` no comparan terrenos con `===` para decidir bloqueo o destrucción.
+- [x] El comportamiento es idéntico al actual y todos los tests existentes pasan.
 
 ## Tests obligatorios
 
@@ -100,3 +100,4 @@ npm run typecheck && npm run lint && npm run format:check && npm test && npm run
 ## Registro de cambios
 
 - 2026-12-18 — Ficha creada.
+- 2026-12-18 — `TERRAIN_RULES` añadido en `src/sim/map.ts` y cubierto con `tests/terrain.test.ts`.
