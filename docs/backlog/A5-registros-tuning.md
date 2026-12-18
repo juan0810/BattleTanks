@@ -1,6 +1,6 @@
 # A5 — Registros y tuning
 
-> **Estado**: 🟡 En curso (plan y fichas escritos) · **Tipo**: prerrequisito técnico · **Depende de**: — · **Última revisión**: 2026-12-18
+> **Estado**: ✅ Hecho · **Tipo**: prerrequisito técnico · **Depende de**: — · **Última revisión**: 2026-12-18
 
 ## Objetivo
 
@@ -130,11 +130,11 @@ TA5-02, TA5-03 y TA5-05 pueden ir en paralelo con TA5-01 salvo TA5-03, que toca 
 
 ## Criterios de aceptación
 
-- [ ] `src/config/tuning.ts` existe y ningún módulo de `sim/` conserva las constantes listadas arriba.
-- [ ] Terreno, power-ups, audio y menú se resuelven por registro; no quedan `switch` sobre `PowerUpKind`, `Terrain` ni `SimEvent['type']` para decidir efecto, bloqueo o sonido.
-- [ ] `TitleScene` obtiene sus opciones de `buildTitleMenu()`.
-- [ ] El comportamiento y los valores de equilibrio no cambian: todos los tests existentes pasan.
-- [ ] Cada ficha tiene sus tests nuevos y está en `✅ Hecha`.
+- [x] `src/config/tuning.ts` existe y ningún módulo de `sim/` conserva las constantes listadas arriba.
+- [x] Terreno, power-ups, audio y menú se resuelven por registro; no quedan `switch` sobre `PowerUpKind`, `Terrain` ni `SimEvent['type']` para decidir efecto, bloqueo o sonido.
+- [x] `TitleScene` obtiene sus opciones de `buildTitleMenu()`.
+- [x] El comportamiento y los valores de equilibrio no cambian: todos los tests existentes pasan.
+- [x] Cada ficha tiene sus tests nuevos y está en `✅ Hecha`.
 
 ## Tests
 
@@ -151,3 +151,4 @@ Ninguna. Las decisiones están en [ADR-0011](../decisions/0011-registros-y-tunin
 ## Registro de cambios
 
 - 2026-12-18 — Documento creado: diseño de A5, fichas TA5-01…TA5-05 y ADR-0011.
+- 2026-12-18 — A5 terminado y fusionado (PR #87): fichas TA5-01…TA5-05 ✅ y criterios de aceptación comprobados.
