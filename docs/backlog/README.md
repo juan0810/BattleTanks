@@ -7,8 +7,8 @@ Lista de mejoras para después de la 1.0. No es un plan de fase: cada mejora se 
 ## Situación de partida
 
 - La versión 1.0 está cerrada: fases 01–10 ✅, las 57 fichas de `docs/tasks/` en ✅ y sin issues abiertos.
-- **Ninguna mejora del backlog ha empezado** (0 de 33).
-- **A5** (refactor a registros y `tuning.ts`) está en curso: plan y fichas `TA5-01`…`TA5-05` escritos, pendientes de ejecutar. Es prerrequisito de varias mejoras.
+- El prerrequisito **A5** (refactor a registros y `tuning.ts`) está terminado y fusionado (PR #87).
+- **Ninguna de las 33 mejoras Mxx ha empezado** (0 de 33); M02, M04, M05 y M06 ya tienen A5 resuelto.
 - La fase 11 (online) está fuera del alcance actual; sus mejoras quedan bloqueadas.
 
 ## Leyenda
@@ -37,7 +37,7 @@ Reglas: una tarea = una ficha = un PR = una sesión. Tamaño máximo S (menos de
 
 | ID | Trabajo | Estado | Por qué |
 | --- | --- | --- | --- |
-| A5 | [Refactor a registros y `src/config/tuning.ts`](A5-registros-tuning.md) | 🟡 | Hoy el equilibrio está repartido por `sim/` y añadir contenido obliga a tocar archivos centrales. Sin esto, M02, M04, M05 y M06 chocan entre sí y con el código existente. |
+| A5 | [Refactor a registros y `src/config/tuning.ts`](A5-registros-tuning.md) | ✅ | Hoy el equilibrio está repartido por `sim/` y añadir contenido obliga a tocar archivos centrales. Sin esto, M02, M04, M05 y M06 chocan entre sí y con el código existente. |
 
 Qué incluye:
 
@@ -45,7 +45,7 @@ Qué incluye:
 - Registros de datos: `POWER_UP_EFFECTS` (hoy un `switch` en `powerups.ts`), `TERRAIN_RULES`, mapa de `SimEvent` a sonido y lista de escenas del menú.
 - `ENEMY_STATS` ya es un registro; sirve de modelo.
 
-A5 toca `sim/types.ts`, `sim/ai.ts`, `sim/powerups.ts` y el audio. Necesita sus propias fichas y probablemente un ADR. Es el primer trabajo del backlog.
+A5 tocó `sim/types.ts`, `sim/ai.ts`, `sim/powerups.ts` y el audio. Tuvo sus propias fichas (`TA5-01`…`TA5-05`) y el [ADR-0011](../decisions/0011-registros-y-tuning.md). Fue el primer trabajo del backlog.
 
 ## Hoja de ruta
 
@@ -53,7 +53,7 @@ Orden sugerido. Las olas no son obligatorias: solo evitan dependencias rotas.
 
 | Ola | Contenido | Objetivo |
 | --- | --- | --- |
-| 0 | A5 | Dejar el código preparado para añadir contenido sin conflictos |
+| 0 | A5 ✅ | Dejar el código preparado para añadir contenido sin conflictos |
 | 1 | M13, M16, M19, M26, M28, M30 | Ganancias rápidas, independientes y de tamaño S |
 | 2 | M01, M03, M08, M09, M10 | Jugabilidad local y modos |
 | 3 | M02, M04, M05, M06, M07 | Contenido nuevo sobre A5 |
@@ -145,3 +145,4 @@ Orden sugerido. Las olas no son obligatorias: solo evitan dependencias rotas.
 - 2026-12-14 — Sesión de preguntas: se cierran las decisiones del proceso (Parte A) y se crean `AGENTS.md`, `docs/tasks/` y las plantillas de issue y PR.
 - 2026-12-17 — Reescritura como plan de backlog: se retira la Parte A ya completada y la Parte C de archivos ya creados, se actualiza el estado real tras la 1.0, se limpian dependencias muertas y se añaden hoja de ruta y tablero con estado por mejora.
 - 2026-12-18 — A5 pasa a 🟡: creados [A5-registros-tuning.md](A5-registros-tuning.md), ADR-0011 y las fichas TA5-01…TA5-05. Se corrige la nota de M11/M14: `hasOpenPath` ya está en `src/sim/map.ts`.
+- 2026-12-18 — A5 pasa a ✅ tras fusionar el PR #87 (0 de 33 Mxx empezadas). Las mejoras que dependían de A5 quedan desbloqueadas.
