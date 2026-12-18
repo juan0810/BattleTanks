@@ -15,6 +15,7 @@ import {
   SUB,
   Terrain,
   type GameState,
+  type PlayerState,
   type PowerUpKind,
   type SimEvent,
   type Tank,
@@ -72,40 +73,48 @@ function writeBaseRing(state: GameState, terrain: Terrain): void {
   }
 }
 
+export interface PowerUpContext {
+  state: GameState;
+  tank: Tank;
+  player: PlayerState | undefined;
+  events: SimEvent[];
+}
+
+export type PowerUpEffect = (ctx: PowerUpContext) => void;
+
+export const POWER_UP_EFFECTS: Record<PowerUpKind, PowerUpEffect> = {
+  shield: ({ tank }) => {
+    tank.shieldTicks = SHIELD_POWERUP_TICKS;
+  },
+  weapon: ({ tank, player }) => {
+    const nivel = Math.min(tank.weaponLevel + 1, MAX_WEAPON_LEVEL);
+    tank.weaponLevel = nivel;
+    if (player) player.weaponLevel = nivel;
+  },
+  freeze: ({ state }) => {
+    state.freezeTicks = FREEZE_POWERUP_TICKS;
+  },
+  fortify: ({ state }) => {
+    state.fortifyTicks = FORTIFY_POWERUP_TICKS;
+    writeBaseRing(state, Terrain.Rock);
+  },
+  bomb: ({ state, events }) => {
+    const enemies = state.tanks.filter((t) => t.side === 'enemy');
+    state.tanks = state.tanks.filter((t) => t.side !== 'enemy');
+    for (const enemy of enemies) {
+      events.push({ type: 'explosion', x: enemy.x + CELL / 2, y: enemy.y + CELL / 2, big: true });
+    }
+  },
+  life: ({ player }) => {
+    if (player) player.lives++;
+  },
+};
+
 function applyPowerUp(state: GameState, tank: Tank, kind: PowerUpKind, events: SimEvent[]): void {
   const player = state.players[tank.playerIndex];
   if (player) player.score += POWER_UP_SCORE;
   events.push({ type: 'powerUpTaken', kind, byPlayer: tank.playerIndex });
-
-  switch (kind) {
-    case 'shield':
-      tank.shieldTicks = SHIELD_POWERUP_TICKS;
-      return;
-    case 'weapon': {
-      const nivel = Math.min(tank.weaponLevel + 1, MAX_WEAPON_LEVEL);
-      tank.weaponLevel = nivel;
-      if (player) player.weaponLevel = nivel;
-      return;
-    }
-    case 'freeze':
-      state.freezeTicks = FREEZE_POWERUP_TICKS;
-      return;
-    case 'fortify':
-      state.fortifyTicks = FORTIFY_POWERUP_TICKS;
-      writeBaseRing(state, Terrain.Rock);
-      return;
-    case 'bomb': {
-      const enemies = state.tanks.filter((t) => t.side === 'enemy');
-      state.tanks = state.tanks.filter((t) => t.side !== 'enemy');
-      for (const enemy of enemies) {
-        events.push({ type: 'explosion', x: enemy.x + CELL / 2, y: enemy.y + CELL / 2, big: true });
-      }
-      return;
-    }
-    case 'life':
-      if (player) player.lives++;
-      return;
-  }
+  POWER_UP_EFFECTS[kind]({ state, tank, player, events });
 }
 
 /** Recogida, caducidad y temporizador de fortificación de los power-ups. */
