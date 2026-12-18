@@ -8,13 +8,11 @@ import { drawText, drawScaledText } from '../render/font';
 import { SCREEN_H, SCREEN_W } from '../render/layout';
 import { GameScene } from './gameScene';
 import { StageIntroScene } from './stageIntroScene';
+import { buildTitleMenu, type TitleMenuActions, type TitleMenuItem } from './titleMenu';
 import { UserLevelsScene } from './userLevelsScene';
 
-export interface TitleOptions {
+export interface TitleOptions extends TitleMenuActions {
   hiScore: number;
-  onStart: () => void;
-  onEditor: () => void;
-  onUserLevels: () => void;
 }
 
 // Mapa de píxeles (5x5 por letra) para construir el logo con bloques de ladrillo
@@ -33,7 +31,7 @@ const GLYPHS: Record<string, string[]> = {
 export class TitleScene implements Scene {
   private readonly opts: TitleOptions;
   private cursor = 0;
-  private readonly items = ['1 JUGADOR', 'NIVELES PROPIOS', 'EDITOR'] as const;
+  private readonly items: readonly TitleMenuItem[];
 
   // Animación de subida estilo NES + ticks para orugas/parpadeo
   private scrollY = SCREEN_H;
@@ -64,6 +62,7 @@ export class TitleScene implements Scene {
         onUserLevels: () => this.app.scenes.change(new UserLevelsScene(this.app)),
       };
     }
+    this.items = buildTitleMenu(this.opts);
   }
 
   update(): void {
@@ -96,9 +95,7 @@ export class TitleScene implements Scene {
   }
 
   private activate(): void {
-    if (this.cursor === 0) this.opts.onStart();
-    else if (this.cursor === 1) this.opts.onUserLevels();
-    else this.opts.onEditor();
+    this.items[this.cursor]?.action();
   }
 
   render(ctx: CanvasRenderingContext2D): void {
@@ -127,7 +124,7 @@ export class TitleScene implements Scene {
         this.drawMiniTank(ctx, cx - 76, y - 3, Math.floor(this.tick / 6) % 2);
       }
 
-      drawText(ctx, this.items[i] ?? '', cx - 56, y, selected ? '#e8c020' : '#ffffff', 'left');
+      drawText(ctx, this.items[i]?.label ?? '', cx - 56, y, selected ? '#e8c020' : '#ffffff', 'left');
     }
 
     // Pie de pantalla con parpadeo sutil
