@@ -198,5 +198,10 @@ export class GameScene implements Scene {
       drawText(ctx, 'SALIR?', FIELD_X + 104, FIELD_Y + 94, '#e8c020', 'center');
       drawText(ctx, 'ENTER/ESC', FIELD_X + 104, FIELD_Y + 106, '#ffffff', 'center');
     }
+    if (this.state.gameOverTicks > 0) {
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillRect(FIELD_X, FIELD_Y + 88, 208, 32);
+      drawText(ctx, 'GAME OVER', FIELD_X + 104, FIELD_Y + 100, '#e04040', 'center');
+    }
   }
 }
